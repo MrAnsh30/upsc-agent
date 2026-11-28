@@ -342,8 +342,15 @@ def run(sh, ws_t, ws_n, tabs: dict, today: dt.date) -> int:
     news_rows: list[list] = []
     bundle: list[dict] = []
     sect_records: dict[str, list[dict]] = {}
+    failed_batches = 0
     for i in range(0, len(chosen), BATCH):
-        batch_items = enrich_batch(chosen[i:i + BATCH], threads)
+        try:
+            batch_items = enrich_batch(chosen[i:i + BATCH], threads)
+        except Exception as e:  # noqa: BLE001 - one overloaded/garbled batch must not throw away the whole day
+            failed_batches += 1
+            print(f"[warn] batch {i // BATCH + 1} skipped after all LLM attempts failed: {e}")
+            log_event("error", where=f"enrich batch {i // BATCH + 1}", msg=str(e)[:300])
+            continue
         # upsert per batch so brand-new threads are visible to the next batch (no duplicate threads)
         rows, items, recs = upsert(batch_items, threads, today)
         news_rows.extend(rows)
@@ -353,6 +360,9 @@ def run(sh, ws_t, ws_n, tabs: dict, today: dt.date) -> int:
 
     if not news_rows:
         bundle_path.write_text(json.dumps({"date": today.isoformat(), "sheet_url": sheet_url(sh), "items": []}))
+        if failed_batches:       # nothing could be processed because the LLM kept failing: make the run visibly fail
+            print(f"[error] all {failed_batches} batch(es) failed; try the run again later")
+            return 1
         print("[info] no exam-relevant new stories today; no videos")
         return 0
 
