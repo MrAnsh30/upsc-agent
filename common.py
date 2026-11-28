@@ -190,34 +190,60 @@ def delete_rows(sh, ws, row_numbers: list[int]) -> None:
 
 
 # ----------------------------------------------------------------------------- LLM (Gemini free tier)
-def llm_json(prompt: str, retries: int = 4):
-    """Call Gemini (free tier) over REST and return parsed JSON. Logs every failure."""
+def parse_llm_json(text: str):
+    """Parse the model's reply. Tolerates ``` fences and extra text/objects after the first JSON value
+    (the "Extra data" error): the first complete JSON value wins."""
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", (text or "").strip())
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as first:
+        dec = json.JSONDecoder()
+        for m in re.finditer(r"[\[{]", text):
+            try:
+                return dec.raw_decode(text[m.start():])[0]
+            except json.JSONDecodeError:
+                continue
+        raise first
+
+
+def llm_json(prompt: str, retries: int = 3):
+    """Call Gemini (free tier) over REST and return parsed JSON. Logs every failure.
+
+    Resilience: on 429/5xx ("high demand") it waits and retries with growing pauses, then falls back to the next model in
+    GEMINI_FALLBACK_MODELS (comma list, default gemini-2.5-flash,gemini-2.5-flash-lite). A bad reply (invalid JSON) is retried.
+    """
     key = env("GEMINI_API_KEY", required=True)
-    model = env("GEMINI_MODEL", "gemini-2.5-flash")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    primary = env("GEMINI_MODEL", "gemini-2.5-flash")
+    fallbacks = [m.strip() for m in env("GEMINI_FALLBACK_MODELS", "gemini-2.5-flash,gemini-2.5-flash-lite").split(",") if m.strip()]
+    models = list(dict.fromkeys([primary, *fallbacks]))
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"},
     }
     last: Exception | None = None
-    for attempt in range(retries):
-        try:
-            print(f"[llm] calling {model} (attempt {attempt + 1})", flush=True)
-            r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=90)
-            if r.status_code != 200:
-                print(f"[llm] HTTP {r.status_code}: {r.text[:300]}", flush=True)
-                last = RuntimeError(f"HTTP {r.status_code}")
-                if r.status_code in (400, 401, 403, 404):
-                    break  # a wrong key/model name will not fix itself
-                time.sleep(20 * (attempt + 1))
-                continue
-            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-            data = json.loads(text)
-            time.sleep(float(env("LLM_PACE_SECONDS", "7")))
-            return data
-        except Exception as e:  # noqa: BLE001
-            print(f"[llm] error: {e}", flush=True)
-            last = e
-            time.sleep(5)
-    raise RuntimeError(f"LLM call failed after {retries} attempts: {last}")
+    for model in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(retries):
+            try:
+                print(f"[llm] calling {model} (attempt {attempt + 1}/{retries})", flush=True)
+                r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=90)
+                if r.status_code != 200:
+                    print(f"[llm] HTTP {r.status_code}: {r.text[:200]}", flush=True)
+                    last = RuntimeError(f"{model} HTTP {r.status_code}")
+                    if r.status_code in (400, 401, 403, 404):
+                        break  # this model/key will not fix itself: try the next model
+                    if attempt < retries - 1:
+                        time.sleep(min(15 * 2 ** attempt, 90))   # 15 s, 30 s ... overload spikes are temporary
+                    continue
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                data = parse_llm_json(text)
+                time.sleep(float(env("LLM_PACE_SECONDS", "7")))
+                if model != primary:
+                    print(f"[llm] answered by fallback model {model}", flush=True)
+                return data
+            except Exception as e:  # noqa: BLE001
+                print(f"[llm] error: {e}", flush=True)
+                last = e
+                time.sleep(5)
+        print(f"[llm] {model} gave no usable answer; trying the next model" if model != models[-1] else "[llm] all models failed", flush=True)
+    raise RuntimeError(f"LLM call failed on {models}: {last}")
