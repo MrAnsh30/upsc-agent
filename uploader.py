@@ -68,7 +68,8 @@ def build_description(meta: dict, sheet_url: str, for_ig: bool = False) -> str:
     notes = [f"ℹ️ This video is removed after {days} days — the Sheet always stays online and keeps growing."]
     if for_ig and link:
         notes.append("👉 Instagram captions can't be tapped: copy the link above, or use the link in our bio.")
-    credits = ("Image credits: " + "; ".join(meta["credits"])) if meta.get("credits") else ""
+    safe_credits = [c for c in (re.sub(r"\s{2,}", " ", _URL_IN_TEXT.sub("", c)).strip(" -|/,;:") for c in (meta.get("credits") or [])) if c]
+    credits = ("Image credits: " + "; ".join(safe_credits)) if safe_credits else ""   # credits never carry URLs: only the Sheet link may
     tags = " ".join(dict.fromkeys(list(meta["hashtags"]) + ["#CurrentAffairs", "#UPSC2027", "#IAS"] + ([] if for_ig else ["#Shorts"])))
 
     def assemble(desc_text: str, n_points: int, with_credits: bool) -> str:
@@ -215,7 +216,7 @@ def backfill(links: dict[str, str], thread_links: dict[str, str]) -> None:
         ws_t.batch_update(t_updates, value_input_option="RAW")
     marked = 0
     titles = set(SECTION_TABS.values())
-    for ws in sh.worksheets():                       # GS1..GS4, Constitutional_Articles, International_Relations
+    for ws in sh.worksheets():                       # GS1..GS4, Important_Articles, International_Relations
         if ws.title not in titles:
             continue
         hdr = ws.row_values(1)

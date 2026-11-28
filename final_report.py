@@ -21,15 +21,14 @@ from zoneinfo import ZoneInfo
 # at the top; `common` (which needs `requests`) is imported lazily by the report itself.
 OUT = Path(__file__).resolve().parent / "output"
 START_FILE = OUT / "run_start.json"
-EXPECTED = {1: {"GS1", "GS2"}, 2: {"GS3", "GS4"}, 3: {"ARTICLES"}, 4: {"IR"}}
+EXPECTED = {1: {"GS1", "GS2"}, 2: {"GS3", "GS4"}, 3: {"EDITORIAL"}, 4: {"IR"}}
 RESOLUTIONS = {
     "youtube": "The rendered video is kept in the run artifacts; check the YouTube quota / OAuth token, then run the workflow again.",
     "instagram": "The rendered video is kept in the run artifacts; check the Instagram token / Meta app, then run the workflow again.",
     "duration": "Speaking speed was adjusted automatically; if it still failed, shorten or lengthen ITEMS_PER_VIDEO.",
     "video content": "Fewer stories than needed arrived for that theme today; recap stories are used when available.",
-    "articles": "Video 3 could not be built today; the other videos were not affected.",
     "dedupe": "Duplicate check will run again on the next update.",
-    "purge_articles": "Retention check will run again on the next update; nothing was deleted without being logged.",
+    "purge_records": "Retention check will run again on the next update; nothing was deleted without being logged.",
 }
 
 
@@ -76,7 +75,7 @@ def build_report() -> str:
     errors = [e for e in events if e["kind"] == "error"]
     fixes = [e for e in events if e["kind"] == "fix"]
     fmt, dedupe = _last(events, "format"), _last(events, "dedupe")
-    upd, purged = _last(events, "sheet_update"), _last(events, "purge_articles")
+    upd, purged = _last(events, "sheet_update"), _last(events, "purge_records")
     status = _last(events, "sheet_status")
     link_ok = bool(sheet_url) and sheet_link("", sheet_url) == sheet_url
     try:
@@ -84,6 +83,7 @@ def build_report() -> str:
     except Exception as e:  # noqa: BLE001
         cap_problems = [f"caption check could not run: {e}"]
     expected_n = int(env("MAX_VIDEOS", "4") or 4)
+    preview = env("PREVIEW_MODE", "0") == "1"      # a preview run never touches the Sheet: those checks are "skipped", not failed
 
     # ---------------------------------------------------------------- checklist
     by_video = {int(v["video_number"]): v for v in videos if v.get("video_number")}
@@ -98,11 +98,11 @@ def build_report() -> str:
         (all(v.get("duration_ok") for v in videos) if videos else False, "Every video is between 1 and 2 minutes"),
         (covers[1] if 1 in by_video else False, "Video 1 covers GS1 and GS2 (Polity, Governance, Social Justice)"),
         (covers[2] if 2 in by_video else False, "Video 2 covers GS3 and GS4"),
-        (covers[3] if 3 in by_video else False, "Video 3 covers Constitutional Articles"),
+        (covers[3] if 3 in by_video else False, "Video 3 covers Important Articles & Editorials (newspaper)"),
         (covers[4] if 4 in by_video else False, "Video 4 covers International Relations and International News"),
-        (upd is not None, "Google Sheet updated successfully"),
-        (dedupe is not None, "Duplicate records removed / prevented"),
-        (purged is not None, "Constitutional Article records older than 5 years deleted (checked every run)"),
+        (None if preview else upd is not None, "Google Sheet updated successfully"),
+        (None if preview else dedupe is not None, "Duplicate records removed / prevented"),
+        (None if preview else purged is not None, "News records older than 5 years deleted (checked every run)"),
         (not errors, "Workflow completed without errors"),
     ]
 
@@ -112,7 +112,7 @@ def build_report() -> str:
           "validated, placed on its own line near the top, and never cut off when the text is shortened.",
           "- Sheet formatting is re-applied on every update: frozen centred header, set column widths, wrapping, borders, auto-fitted row heights.",
           "- Content is split into four fixed 1-2 minute videos with title, script, key points and description.",
-          "- Constitutional Article records older than 5 years are deleted and logged on every run."]
+          "- News records older than 5 years are deleted from every Sheet tab and logged on every run."]
     L += [f"- Automatic fix this run: {f['what']}" for f in fixes] + [""]
 
     L += ["## 2. Instagram link status", ""]
@@ -151,9 +151,9 @@ def build_report() -> str:
     L += [""]
 
     L += ["## 6. Deleted records", ""]
-    arts, threads = purge.get("articles", []), purge.get("threads", [])
-    L += [f"- Constitutional Article records older than 5 years: {len(arts)}"]
-    L += [f"  - {a['Article']} ({a['Created_On']}) {a['Topic_Name']}" for a in arts]
+    arts, threads = purge.get("records", []), purge.get("threads", [])
+    L += [f"- News records older than 5 years: {len(arts)}"]
+    L += [f"  - [{a['Section']}] {a['Topic_Name']} ({a['Date']})" for a in arts]
     L += [f"- Expired topic threads purged: {len(threads)}", ""]
 
     L += ["## 7. Processing time", ""]

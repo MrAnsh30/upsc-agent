@@ -63,7 +63,7 @@ jobs:
       CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
       # optional knobs
       MAX_ITEMS: "24"            # stories picked per day; they feed 4 themed videos
-      MAX_VIDEOS: ${{ github.event.inputs.max_videos || '4' }}   # V1 GS1+GS2, V2 GS3+GS4, V3 Constitutional Articles, V4 International Relations
+      MAX_VIDEOS: ${{ github.event.inputs.max_videos || '4' }}   # V1 GS1+GS2, V2 GS3+GS4, V3 Important Articles & Editorials, V4 International Relations
       ITEMS_PER_VIDEO: "5"       # about 5 items fill a 1-2 minute video; a video with fewer than 3 is topped up with recap stories
       SHEET_PUBLIC_URL: ${{ vars.SHEET_PUBLIC_URL }}   # optional: your own short link to the Sheet (repo Variables); empty = use the Sheet's own link
       YT_PRIVACY: ${{ github.event.inputs.privacy || 'private' }}   # the daily run uploads as PRIVATE; to go public change 'private' here to 'public'

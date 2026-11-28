@@ -10,12 +10,12 @@ Formatting is best effort: a failure is logged and the pipeline carries on.
 """
 from __future__ import annotations
 
-from common import (ARTICLE_HEADERS, DELETION_HEADERS, DELETION_SHEET, NEWS_HEADERS, NEWS_SHEET, SECTION_HEADERS,
+from common import (DELETION_HEADERS, DELETION_SHEET, NEWS_HEADERS, NEWS_SHEET, SECTION_HEADERS,
                     SECTION_TABS, TOPIC_HEADERS, TOPIC_SHEET, log_event)
 
 TABS: dict[str, list[str]] = {TOPIC_SHEET: TOPIC_HEADERS, NEWS_SHEET: NEWS_HEADERS, DELETION_SHEET: DELETION_HEADERS}
 for _sec, _title in SECTION_TABS.items():
-    TABS[_title] = ARTICLE_HEADERS if _sec == "ARTICLES" else SECTION_HEADERS
+    TABS[_title] = SECTION_HEADERS
 
 DEFAULT_WIDTH = 150
 WIDTHS = {   # pixels

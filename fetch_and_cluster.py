@@ -15,7 +15,6 @@ from collections import Counter
 import feedparser
 import requests
 
-import articles
 import retention
 import sections
 import sheet_format
@@ -122,7 +121,8 @@ pieces or re-listed articles about events from an earlier year.
 The items feed FOUR videos, so keep a spread instead of the top scores only. Aim for about: 4-5 on polity, governance,
 social justice, society, history or geography (GS1/GS2); 4-5 on economy, environment, science & tech or security (GS3);
 1-2 on ethics/integrity/administration (GS4) if any exist; 4-5 on international relations or world news (India's ties,
-UN, BRICS, QUAD, G20, geopolitics); and any story about a court judgment or constitutional provision.
+UN, BRICS, QUAD, G20, geopolitics); and 4-5 IMPORTANT NEWSPAPER ARTICLES - editorials, opinion/analysis pieces and
+explainers (e.g. from The Hindu editorial page or Indian Express Explained) that a UPSC aspirant should read.
 Return JSON: {{"selected":[{{"i":<index>,"score":<1-10>}}]}} with at most {MAX_ITEMS} items, score >= 6 only.
 
 ITEMS (index|source|published|title|snippet):
@@ -159,9 +159,8 @@ RULES
   science & tech, security, disaster management; GS4 = ethics, integrity, aptitude, public administration values.)
 - is_international=true if the story is mainly about another country, a multilateral body or grouping (UN, BRICS, QUAD,
   G20, SCO, WTO ...), a treaty, or India's bilateral/multilateral relations; otherwise false.
-- constitutional_articles: ONLY if the article text itself clearly involves an Article of the Indian Constitution (a court
-  ruling on Article 21, President's rule under Article 356 ...), list up to 2 as {{"article":"Article 21","title":"<official
-  short name>","relevance":"<=25 words on how this news involves it, from the article text only"}}. Otherwise []. Never guess.
+- is_editorial=true if the piece is an editorial, an opinion/analysis article or an explainer (it argues, analyses or explains
+  an issue) rather than a straight news report; otherwise false. Such pieces are shown in the "Important Articles" video.
 - image_query: 2-4 words for something you can really PHOTOGRAPH that clearly shows THIS story - a building, place,
   landscape, weather, object or crowd (e.g. "Supreme Court of India building", "satellite image cyclone",
   "Delhi smog India Gate", "electronic voting machine"). Never abstract ideas (diplomacy, summit, climate change,
@@ -180,7 +179,7 @@ ARTICLES:
 
 Return JSON: {{"items":[{{"i":0,"keep":true,"thread_id":null,"new_thread_title":"","thread_type":"STANDARD",
 "category":"","sub_topic":"","headline":"<=90 chars","summary":"60-80 words, UPSC angle","key_points":["","",""],
-"prelims_facts":[],"gs_paper":"","syllabus_mapping":"","is_international":false,"constitutional_articles":[],
+"prelims_facts":[],"gs_paper":"","syllabus_mapping":"","is_international":false,"is_editorial":false,
 "is_concluded":false,"is_current":true,"image_query":""}}]}}"""
     res = llm_json(prompt)
     out = []
@@ -218,11 +217,10 @@ def refresh_expiry(t: dict) -> None:
 
 
 def upsert(items: list[dict], threads: dict[str, dict], today: dt.date
-           ) -> tuple[list[list], list[dict], dict[str, list[dict]], list[dict]]:
-    """Returns (News_Log rows, video bundle items, records per section tab, Constitutional Article tags)."""
+           ) -> tuple[list[list], list[dict], dict[str, list[dict]]]:
+    """Returns (News_Log rows, video bundle items, records per section tab)."""
     news_rows, bundle = [], []
     sect_records: dict[str, list[dict]] = {}
-    tags: list[dict] = []
     iso = today.isoformat()
     ts = dt.datetime.now(IST).isoformat(timespec="seconds")
     for it in items:
@@ -264,12 +262,7 @@ def upsert(items: list[dict], threads: dict[str, dict], today: dt.date
             "image_query": (it.get("image_query") or "").strip(), "ongoing": t["Status"] == "ONGOING",
             "section": section, "video": SECTION_VIDEO[section], "recap": False})
         sect_records.setdefault(section, []).append(sections.news_record(section, it, a, iso, ts))
-        for tag in it.get("constitutional_articles") or []:
-            if isinstance(tag, dict):
-                tags.append({"article": tag.get("article"), "title": str(tag.get("title") or ""),
-                             "news_id": a["id"], "news_headline": it["headline"],
-                             "news_note": str(tag.get("relevance") or ""), "source": a["source"], "link": a["link"]})
-    return news_rows, bundle, sect_records, tags
+    return news_rows, bundle, sect_records
 
 
 # ----------------------------------------------------------------------------- lifecycle maintenance
@@ -322,7 +315,7 @@ def run(sh, ws_t, ws_n, tabs: dict, today: dt.date) -> int:
         except Exception as e:  # noqa: BLE001
             print(f"[info] could not auto-share (set 'Anyone with link: Viewer' manually once): {e}")
         maintain_and_purge(sh, ws_t, ws_n, today)
-        sections.purge_old_articles(sh, tabs["ARTICLES"], tabs["LOG"], today)   # records older than 5 years
+        sections.purge_old_records(sh, tabs, today)   # news records older than 5 years, every tab, logged
         sections.dedupe_all(sh, tabs)
 
     threads = read_threads(ws_t)
@@ -349,14 +342,12 @@ def run(sh, ws_t, ws_n, tabs: dict, today: dt.date) -> int:
     news_rows: list[list] = []
     bundle: list[dict] = []
     sect_records: dict[str, list[dict]] = {}
-    tags: list[dict] = []
     for i in range(0, len(chosen), BATCH):
         batch_items = enrich_batch(chosen[i:i + BATCH], threads)
         # upsert per batch so brand-new threads are visible to the next batch (no duplicate threads)
-        rows, items, recs, tg = upsert(batch_items, threads, today)
+        rows, items, recs = upsert(batch_items, threads, today)
         news_rows.extend(rows)
         bundle.extend(items)
-        tags.extend(tg)
         for sec, r in recs.items():
             sect_records.setdefault(sec, []).extend(r)
 
@@ -365,19 +356,6 @@ def run(sh, ws_t, ws_n, tabs: dict, today: dt.date) -> int:
         print("[info] no exam-relevant new stories today; no videos")
         return 0
 
-    # Video 3 - Constitutional Articles: tagged in today's news + a rotating pool of high-yield Articles
-    ts = dt.datetime.now(IST).isoformat(timespec="seconds")
-    try:
-        art_items, art_records = articles.build_article_items(
-            tags, sections.recent_articles(tabs["ARTICLES"], today), today, ts)
-    except Exception as e:  # noqa: BLE001 - the other three videos must not depend on this
-        print(f"[warn] could not build the Constitutional Articles video content: {e}")
-        log_event("error", where="articles", msg=str(e))
-        art_items, art_records = [], []
-    bundle.extend(art_items)
-    if art_records:
-        sect_records["ARTICLES"] = art_records
-
     if not PREVIEW:
         ws_n.append_rows(news_rows, value_input_option="RAW")
         write_threads(ws_t, threads)
@@ -385,20 +363,23 @@ def run(sh, ws_t, ws_n, tabs: dict, today: dt.date) -> int:
 
     # a video with too little new content is topped up with recent stories (not new Sheet rows)
     counts = Counter(b["video"] for b in bundle)
-    need = {v: MIN_ITEMS_PER_VIDEO - counts[v] for v in (1, 2, 4) if counts[v] < MIN_ITEMS_PER_VIDEO}
+    need = {v: MIN_ITEMS_PER_VIDEO - counts[v] for v in (1, 2, 3, 4) if counts[v] < MIN_ITEMS_PER_VIDEO}
     if need:
-        recaps = sections.recap_items(ws_n, need, today, {b["news_id"] for b in bundle})
+        seen = {b["news_id"] for b in bundle}
+        recaps = sections.recap_items(ws_n, {v: n for v, n in need.items() if v != 3}, today, seen)
+        if 3 in need:                                   # Video 3 recaps come from the Important_Articles tab
+            recaps += sections.recap_editorials(tabs["EDITORIAL"], need[3], today, seen)
         if recaps:
             print(f"[info] topped up with {len(recaps)} recap item(s) for video(s) {sorted({r['video'] for r in recaps})}")
         bundle.extend(recaps)
     counts = Counter(b["video"] for b in bundle)
-    log_event("collected", news_items=len(news_rows), article_cards=len(art_items),
+    log_event("collected", news_items=len(news_rows),
               per_video={str(v): counts.get(v, 0) for v in (1, 2, 3, 4)})
 
     bundle_path.write_text(json.dumps({"date": today.isoformat(), "sheet_url": sheet_url(sh),
                                        "items": bundle}, ensure_ascii=False, indent=2))
     print(f"[done] {len(news_rows)} items " + ("prepared (PREVIEW - Sheet unchanged)" if PREVIEW else "added")
-          + f", {len(art_items)} article card(s), {len(threads)} threads tracked; items per video: "
+          + f", {len(threads)} threads tracked; items per video: "
           + ", ".join(f"V{v}={counts.get(v, 0)}" for v in (1, 2, 3, 4)))
     return 0
 

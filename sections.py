@@ -1,6 +1,6 @@
-"""Section tabs of the Master Sheet: GS1, GS2, GS3, GS4, Constitutional_Articles, International_Relations,
-plus the Deletion_Log. Handles classification, duplicate prevention, the 5-year purge of Constitutional
-Article records, and "recap" items used when a video would otherwise have too little content.
+"""Section tabs of the Master Sheet: GS1, GS2, GS3, GS4, Important_Articles (newspaper articles & editorials),
+International_Relations, plus the Deletion_Log. Handles classification, duplicate prevention, the 5-year purge of
+old news records in every tab, and "recap" items used when a video would otherwise have too little content.
 
 Everything that decides something (classification, duplicate detection, expiry) is a pure function so it can be
 tested without Google access; the thin functions around them do the Sheet I/O.
@@ -11,8 +11,8 @@ import datetime as dt
 import re
 
 import retention
-from common import (ARTICLE_HEADERS, DELETION_HEADERS, DELETION_SHEET, SECTION_HEADERS, SECTION_TABS,
-                    SECTION_VIDEO, delete_rows, ensure_ws, log_event, update_purge_log)
+from common import (DELETION_HEADERS, DELETION_SHEET, SECTION_HEADERS, SECTION_TABS,
+                    SECTION_NAMES, SECTION_VIDEO, delete_rows, ensure_ws, log_event, update_purge_log)
 
 # Used when the news writer did not give a usable GS paper (or said "Prelims").
 CATEGORY_TO_GS = {
@@ -26,10 +26,13 @@ CATEGORY_TO_GS = {
 
 # ----------------------------------------------------------------------------- classification (pure)
 def section_for(item: dict) -> str:
-    """GS1 / GS2 / GS3 / GS4 / IR for a news item. International stories always go to IR (Video 4)."""
+    """GS1 / GS2 / GS3 / GS4 / EDITORIAL / IR for a news item. International stories always go to IR (Video 4);
+    editorials and analytical explainers go to EDITORIAL (Video 3, "important newspaper articles")."""
     cat = (item.get("category") or "").strip()
     if cat == "International Relations" or item.get("is_international") is True:
         return "IR"
+    if item.get("is_editorial") is True:
+        return "EDITORIAL"
     gs = re.sub(r"\s+", "", str(item.get("gs_paper") or "")).upper()
     if gs in ("GS1", "GS2", "GS3", "GS4"):
         return gs
@@ -39,16 +42,18 @@ def section_for(item: dict) -> str:
 def category_label(section: str, category: str) -> str:
     if section == "IR":
         return "International Relations & News"
+    if section == "EDITORIAL":
+        return "Important Articles & Editorials"
     return f"{section} - {category}" if category else section
 
 
 def headers_for(section: str) -> list[str]:
-    return ARTICLE_HEADERS if section == "ARTICLES" else SECTION_HEADERS
+    return SECTION_HEADERS
 
 
 def tab_columns(section: str) -> tuple[str, str]:
     """(date column, topic column) that define a duplicate in this tab."""
-    return ("Created_On", "Article") if section == "ARTICLES" else ("Date", "Topic_Name")
+    return ("Date", "Topic_Name")
 
 
 def news_record(section: str, item: dict, art: dict, iso: str, ts: str) -> dict:
@@ -160,63 +165,47 @@ def ensure_section_tabs(sh) -> dict:
     return tabs
 
 
-# ----------------------------------------------------------------------------- 5-year retention for Constitutional Articles
-def find_expired_articles(vals: list[list[str]], today: dt.date) -> list[tuple[int, dict]]:
-    """(sheet row, record) of every Article record older than 5 years, judged by Created_On (Timestamp as backup)."""
+# ----------------------------------------------------------------------------- 5-year retention for news records
+def find_expired_records(vals: list[list[str]], today: dt.date) -> list[tuple[int, dict]]:
+    """(sheet row, record) of every news record older than 5 years, judged by its creation Date (Timestamp as backup)."""
     if not vals:
         return []
     hdr = vals[0]
     out = []
     for r, row in enumerate(vals[1:], start=2):
         rec = dict(zip(hdr, _pad(row, len(hdr))))
-        created = retention.parse(rec.get("Created_On")) or retention.parse(rec.get("Timestamp"))
-        if retention.article_expired(created, today):
+        created = retention.parse(rec.get("Date")) or retention.parse(rec.get("Timestamp"))
+        if retention.record_expired(created, today):
             out.append((r, rec))
     return out
 
 
-def purge_old_articles(sh, ws_articles, ws_log, today: dt.date) -> list[dict]:
-    """Checked on every run. The deletion is logged (Deletion_Log tab + output/purge_log.json) BEFORE rows are removed."""
-    try:
-        expired = find_expired_articles(ws_articles.get_all_values(), today)
-        if not expired:
-            print("[sheet] Constitutional articles: nothing older than 5 years")
-            log_event("purge_articles", deleted=0)
-            return []
-        deleted = [{"Record_ID": rec.get("Record_ID", ""), "Article": rec.get("Article", ""),
-                    "Topic_Name": rec.get("Topic_Name", ""), "Created_On": rec.get("Created_On", "")}
-                   for _, rec in expired]
-        ws_log.append_rows(
-            [[today.isoformat(), "Constitutional Articles", d["Record_ID"], d["Article"], d["Topic_Name"],
-              d["Created_On"], "Older than 5 years"] for d in deleted], value_input_option="RAW")
-        update_purge_log(articles=deleted)
-        delete_rows(sh, ws_articles, [r for r, _ in expired])
-        print(f"[sheet] Constitutional articles: deleted {len(deleted)} record(s) older than 5 years (logged)")
-        log_event("purge_articles", deleted=len(deleted))
-        return deleted
-    except Exception as e:  # noqa: BLE001
-        print(f"[warn] article retention check failed: {e}")
-        log_event("error", where="purge_articles", msg=str(e))
-        return []
-
-
-def recent_articles(ws_articles, today: dt.date, days: int = 60) -> set[str]:
-    """Articles already covered recently, so the daily pool never repeats one."""
-    vals = ws_articles.get_all_values()
-    if not vals:
-        return set()
-    hdr = vals[0]
-    try:
-        i_a, i_c = hdr.index("Article"), hdr.index("Created_On")
-    except ValueError:
-        return set()
-    out = set()
-    for row in vals[1:]:
-        row = _pad(row, len(hdr))
-        d = retention.parse(row[i_c])
-        if d and (today - d).days <= days and row[i_a]:
-            out.add(row[i_a].strip())
-    return out
+def purge_old_records(sh, tabs: dict, today: dt.date) -> list[dict]:
+    """Checked on every run in EVERY section tab. Each deletion is logged (Deletion_Log tab + output/purge_log.json)
+    BEFORE its rows are removed. A failure in one tab never stops the others or the run."""
+    deleted_all: list[dict] = []
+    for section, title in SECTION_TABS.items():
+        try:
+            ws = tabs[section]
+            expired = find_expired_records(ws.get_all_values(), today)
+            if not expired:
+                continue
+            deleted = [{"Section": SECTION_NAMES[section], "Record_ID": rec.get("Record_ID", ""),
+                        "Topic_Name": rec.get("Topic_Name", ""), "Date": rec.get("Date", "")} for _, rec in expired]
+            tabs["LOG"].append_rows(
+                [[today.isoformat(), d["Section"], d["Record_ID"], d["Topic_Name"], d["Date"], "Older than 5 years"]
+                 for d in deleted], value_input_option="RAW")
+            deleted_all += deleted
+            update_purge_log(records=deleted_all)
+            delete_rows(sh, ws, [r for r, _ in expired])
+            print(f"[sheet] {title}: deleted {len(deleted)} record(s) older than 5 years (logged)")
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] 5-year retention check failed for {title}: {e}")
+            log_event("error", where=f"purge_records {title}", msg=str(e))
+    if not deleted_all:
+        print("[sheet] news records: nothing older than 5 years")
+    log_event("purge_records", deleted=len(deleted_all))
+    return deleted_all
 
 
 # ----------------------------------------------------------------------------- recap items
@@ -253,7 +242,33 @@ def recap_items(ws_news, need: dict[int, int], today: dt.date, exclude: set[str]
     return out
 
 
+def recap_editorials(ws_ed, n: int, today: dt.date, exclude: set[str], days: int = 21) -> list[dict]:
+    """Video 3 top-up: recent entries of the Important_Articles tab (newest first). Not new Sheet rows (recap=True)."""
+    vals = ws_ed.get_all_values()
+    if n <= 0 or not vals:
+        return []
+    hdr = vals[0]
+    ix = {h: i for i, h in enumerate(hdr)}
+    if any(c not in ix for c in ("Date", "Topic_Name", "Summary", "Source", "Record_ID")):
+        return []
+    out: list[dict] = []
+    for row in reversed(vals[1:]):
+        row = _pad(row, len(hdr))
+        rid, d = row[ix["Record_ID"]], retention.parse(row[ix["Date"]])
+        if not rid or rid in exclude or d is None or (today - d).days > days:
+            continue
+        out.append({"news_id": rid, "thread_id": "important-articles", "thread_title": row[ix["Topic_Name"]],
+                    "headline": row[ix["Topic_Name"]], "summary": row[ix["Summary"]], "key_points": [],
+                    "prelims_facts": [], "category": "Important Articles & Editorials", "gs_paper": "",
+                    "source": row[ix["Source"]], "image_query": "", "ongoing": True, "recap": True,
+                    "section": "EDITORIAL", "video": SECTION_VIDEO["EDITORIAL"]})
+        if len(out) >= n:
+            break
+    return out
+
+
 if __name__ == "__main__":  # self-test (no network)
+    from common import SECTION_HEADERS as SECTION_HEADERS_T
     # classification
     assert section_for({"category": "International Relations", "gs_paper": "GS2"}) == "IR"
     assert section_for({"category": "Economy", "gs_paper": "GS3", "is_international": True}) == "IR"
@@ -262,19 +277,20 @@ if __name__ == "__main__":  # self-test (no network)
     assert section_for({"category": "Ethics & Misc", "gs_paper": "Prelims"}) == "GS4"
     assert section_for({"category": "Environment & Ecology", "gs_paper": ""}) == "GS3"
     assert section_for({"category": "???", "gs_paper": None}) == "GS2"
-    assert [SECTION_VIDEO[s] for s in ("GS1", "GS2", "GS3", "GS4", "ARTICLES", "IR")] == [1, 1, 2, 2, 3, 4]
+    assert section_for({"category": "Polity & Governance", "gs_paper": "GS2", "is_editorial": True}) == "EDITORIAL"
+    assert section_for({"category": "International Relations", "is_editorial": True}) == "IR"   # IR wins
+    assert [SECTION_VIDEO[s] for s in ("GS1", "GS2", "GS3", "GS4", "EDITORIAL", "IR")] == [1, 1, 2, 2, 3, 4]
     # duplicates
     hdr = ["Date", "Topic_Name", "Record_ID"]
     vals = [hdr, ["2026-11-01", "A story", "id1"], ["2026-11-01", "Other", "id2"], ["2026-11-02", "A story", "id1"],
             ["2026-11-01", "A  Story!", "id9"], ["2026-11-03", "A story", "id3"], ["", "", ""]]
     assert find_duplicate_rows(vals, "Record_ID", "Date", "Topic_Name") == [4, 5]
     assert find_duplicate_rows([], "Record_ID", "Date", "Topic_Name") == []
-    # 5-year article retention
-    ahdr = ["Created_On", "Article", "Topic_Name", "Timestamp", "Record_ID"]
-    avals = [ahdr, ["2021-11-26", "Article 14", "t", "", "a1"], ["2021-11-25", "Article 21", "t", "", "a2"],
-             ["", "Article 32", "t", "2020-01-05T10:00:00+05:30", "a3"], ["", "Article 12", "t", "", "a4"],
-             ["2026-11-20", "Article 19", "t", "", "a5"]]
-    exp = find_expired_articles(avals, dt.date(2026, 11, 26))
+    # 5-year record retention (any tab: judged by Date, Timestamp as backup)
+    ahdr = ["Date", "Topic_Name", "Timestamp", "Record_ID"]
+    avals = [ahdr, ["2021-11-26", "t", "", "a1"], ["2021-11-25", "t", "", "a2"],
+             ["", "t", "2020-01-05T10:00:00+05:30", "a3"], ["", "t", "", "a4"], ["2026-11-20", "t", "", "a5"]]
+    exp = find_expired_records(avals, dt.date(2026, 11, 26))
     assert [(r, rec["Record_ID"]) for r, rec in exp] == [(3, "a2"), (4, "a3")], exp
     # append_unique with a fake worksheet
     class FakeWS:
@@ -299,4 +315,24 @@ if __name__ == "__main__":  # self-test (no network)
     rc = recap_items(FakeWS(nvals), {2: 2, 4: 1}, dt.date(2026, 11, 26), set())
     assert [(x["news_id"], x["video"], x["recap"]) for x in rc] == [("r2", 4, True), ("r1", 2, True)], rc
     assert rc[1]["key_points"] == ["a", "b"]
+    # purge across tabs with fake worksheets: logged first, then deleted, only expired rows
+    class LogWS:
+        def __init__(self): self.rows = []
+        def append_rows(self, rows, value_input_option=None): self.rows.extend(rows)
+    class TabWS(FakeWS):
+        id, title = 5, "GS1"
+    calls = []
+    globals()["delete_rows"] = lambda sh, ws, rows: calls.append((ws.title, rows))
+    globals()["update_purge_log"] = lambda **kw: None
+    tabs = {k: TabWS([SECTION_HEADERS_T]) for k in SECTION_TABS}
+    tabs["GS1"] = TabWS([SECTION_HEADERS_T, ["2020-01-01", "Old", "", "", "", "", "", "", "t", "x1"], ["2026-11-01", "New", "", "", "", "", "", "", "t", "x2"]])
+    tabs["LOG"] = LogWS()
+    gone = purge_old_records(None, tabs, dt.date(2026, 11, 26))
+    assert [g["Record_ID"] for g in gone] == ["x1"] and calls == [("GS1", [2])], (gone, calls)
+    assert tabs["LOG"].rows[0][1:] == ["GS1", "x1", "Old", "2020-01-01", "Older than 5 years"], tabs["LOG"].rows
+    # editorial recap
+    ed = TabWS([SECTION_HEADERS_T, ["2026-11-24", "Editorial A", "", "Sum", "The Hindu", "", "3", "Published", "t", "e1"],
+                ["2026-09-01", "Too old", "", "Sum", "The Hindu", "", "3", "Published", "t", "e2"]])
+    rc2 = recap_editorials(ed, 2, dt.date(2026, 11, 26), set())
+    assert [(x["news_id"], x["video"], x["recap"]) for x in rc2] == [("e1", 3, True)], rc2
     print("sections self-test OK")
