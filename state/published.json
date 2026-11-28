@@ -166,5 +166,89 @@
     "youtube_url": "https://www.youtube.com/shorts/tTTZIr8T00M",
     "instagram_id": "18086175770721365",
     "instagram_url": "https://www.instagram.com/reel/DgR968ORmtN/"
+  },
+  {
+    "published_at": "2026-11-28T10:18:36+00:00",
+    "title": "Lok Sabha Delimitation Bill, Thirupparankundram Hill Lamp and ASHA Workers",
+    "video_number": 1,
+    "file": "output/videos/video_01.mp4",
+    "news_ids": [
+      "84e23dc1b710",
+      "6715bb66cdc9",
+      "f62f8971d27a"
+    ],
+    "thread_ids": [
+      "asha-workers-remuneration-and-service-co-d746",
+      "lok-sabha-delimitation-and-federal-repre-8387",
+      "thirupparankundram-temple-rituals-and-ju-a73f"
+    ],
+    "youtube_id": "PBchGHKqJE0",
+    "youtube_url": "https://www.youtube.com/shorts/PBchGHKqJE0",
+    "instagram_id": "18142715353651175",
+    "instagram_url": "https://www.instagram.com/reel/DgSBfsWhr2X/"
+  },
+  {
+    "published_at": "2026-11-28T10:19:28+00:00",
+    "title": "RBI CRR Cut, ISRO Analog Facility, and CEA Financial Markets",
+    "video_number": 2,
+    "file": "output/videos/video_02.mp4",
+    "news_ids": [
+      "bf471075aad6",
+      "e45520eadfc9",
+      "013f5cfa30cf"
+    ],
+    "thread_ids": [
+      "indian-capital-markets-and-long-term-fin-77b2",
+      "isro-expansion-and-private-sector-partne-23ce",
+      "rbi-cash-reserve-ratio-adjustments-and-b-e255"
+    ],
+    "youtube_id": "",
+    "youtube_url": "",
+    "instagram_id": "18113845781627319",
+    "instagram_url": "https://www.instagram.com/reel/DgSBl78PDbp/"
+  },
+  {
+    "published_at": "2026-11-28T10:20:22+00:00",
+    "title": "SC Front-of-Pack Labelling & Lok Sabha Delimitation",
+    "video_number": 3,
+    "file": "output/videos/video_03.mp4",
+    "news_ids": [
+      "8d7c88f79227",
+      "6c0a9d20995b",
+      "58c8239374b5"
+    ],
+    "thread_ids": [
+      "fiscal-impact-and-sustainability-of-cash-8954",
+      "front-of-pack-nutrition-labelling-and-fo-46a8",
+      "lok-sabha-delimitation-and-federal-repre-8387"
+    ],
+    "youtube_id": "",
+    "youtube_url": "",
+    "instagram_id": "18110943146283756",
+    "instagram_url": "https://www.instagram.com/reel/DgSBshEhTmC/"
+  },
+  {
+    "published_at": "2026-11-28T10:21:26+00:00",
+    "title": "India-Nepal Vision Document and Bangladesh Apparel Shift for UPSC",
+    "video_number": 4,
+    "file": "output/videos/video_04.mp4",
+    "news_ids": [
+      "8d05b10dc546",
+      "9fafe89b7a98",
+      "67d50b8bd448",
+      "c625d046fbbc",
+      "d4d07a519cf1"
+    ],
+    "thread_ids": [
+      "antarctic-ozone-hole-trends-and-montreal-7760",
+      "chandrayaan-5-and-lupex-lunar-mission-c6e7",
+      "global-apparel-sourcing-shifts-from-bang-f7c4",
+      "india-bangladesh-diplomatic-relations-an-a4cd",
+      "india-nepal-bilateral-vision-and-politic-6637"
+    ],
+    "youtube_id": "",
+    "youtube_url": "",
+    "instagram_id": "18162758647507340",
+    "instagram_url": "https://www.instagram.com/reel/DgSB0KtO8He/"
   }
 ]
