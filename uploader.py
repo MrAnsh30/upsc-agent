@@ -40,6 +40,12 @@ def sanitize_caption(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+def _nourl(text: str) -> str:
+    """Only the Sheet link may be a URL in a caption: drop any other URL/www address (from credits, notes, LLM text)."""
+    t = re.sub(r"(?:https?://|www\.)\S+", "", text or "")
+    return re.sub(r"[ \t]{2,}", " ", t).strip()
+
+
 def validate_caption(text: str, link: str, limit: int) -> list[str]:
     """Problems that would make the link broken, hidden or cut off. Empty list = safe to publish."""
     issues: list[str] = []
@@ -62,13 +68,14 @@ def build_description(meta: dict, sheet_url: str, for_ig: bool = False) -> str:
     link = sheet_link(env("SHEET_ID"), sheet_url)          # cleaned + validated; "" means leave the link out
     limit = IG_LIMIT if for_ig else YT_LIMIT
     days = env("VIDEO_RETENTION_DAYS", "10")
-    head = ([LINK_LABEL, link, ""] if link else []) + [meta["title"]]
-    desc = (meta.get("description") or "").strip()
-    points = [p for p in (meta.get("key_points") or []) if p] or [f"{i['headline']} ({i['gs_paper']})" for i in meta["items"]]
+    head = ([LINK_LABEL, link, ""] if link else []) + [_nourl(meta["title"])]
+    desc = _nourl((meta.get("description") or "").strip())
+    points = [_nourl(p) for p in (meta.get("key_points") or []) if p] or [_nourl(f"{i['headline']} ({i['gs_paper']})") for i in meta["items"]]
     notes = [f"ℹ️ This video is removed after {days} days — the Sheet always stays online and keeps growing."]
     if for_ig and link:
         notes.append("👉 Instagram captions can't be tapped: copy the link above, or use the link in our bio.")
-    credits = ("Image credits: " + "; ".join(meta["credits"])) if meta.get("credits") else ""
+    safe_credits = [c for c in (re.sub(r"\s{2,}", " ", _URL_IN_TEXT.sub("", c)).strip(" -|/,;:") for c in (meta.get("credits") or [])) if c]
+    credits = ("Image credits: " + "; ".join(safe_credits)) if safe_credits else ""   # credits never carry URLs: only the Sheet link may
     tags = " ".join(dict.fromkeys(list(meta["hashtags"]) + ["#CurrentAffairs", "#UPSC2027", "#IAS"] + ([] if for_ig else ["#Shorts"])))
 
     def assemble(desc_text: str, n_points: int, with_credits: bool) -> str:
@@ -215,7 +222,7 @@ def backfill(links: dict[str, str], thread_links: dict[str, str]) -> None:
         ws_t.batch_update(t_updates, value_input_option="RAW")
     marked = 0
     titles = set(SECTION_TABS.values())
-    for ws in sh.worksheets():                       # GS1..GS4, Constitutional_Articles, International_Relations
+    for ws in sh.worksheets():                       # GS1..GS4, Important_Articles, International_Relations
         if ws.title not in titles:
             continue
         hdr = ws.row_values(1)

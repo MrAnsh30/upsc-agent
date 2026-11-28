@@ -1,0 +1,8 @@
+# generated at run time - never commit
+output/
+__pycache__/
+*.pyc
+
+# local credentials / helper files
+sa.json
+.env

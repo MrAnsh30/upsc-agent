@@ -31,26 +31,22 @@ NEWS_HEADERS = [
     "Source_URL", "Related_Video_URL", "Added_On",
 ]
 
-# ---- per-section tabs (one tab each for GS1, GS2, GS3, GS4, Constitutional Articles, IR) ----
+# ---- per-section tabs (one tab each for GS1, GS2, GS3, GS4, Important Articles & Editorials, IR) ----
 SECTION_TABS = {          # section key -> worksheet title
     "GS1": "GS1", "GS2": "GS2", "GS3": "GS3", "GS4": "GS4",
-    "ARTICLES": "Constitutional_Articles", "IR": "International_Relations",
+    "EDITORIAL": "Important_Articles", "IR": "International_Relations",
 }
 SECTION_NAMES = {         # human label used in captions / reports
     "GS1": "GS1", "GS2": "GS2", "GS3": "GS3", "GS4": "GS4",
-    "ARTICLES": "Constitutional Articles", "IR": "International Relations & News",
+    "EDITORIAL": "Important Articles & Editorials", "IR": "International Relations & News",
 }
-SECTION_VIDEO = {"GS1": 1, "GS2": 1, "GS3": 2, "GS4": 2, "ARTICLES": 3, "IR": 4}   # which video covers a section
+SECTION_VIDEO = {"GS1": 1, "GS2": 1, "GS3": 2, "GS4": 2, "EDITORIAL": 3, "IR": 4}   # which video covers a section
 SECTION_HEADERS = [
     "Date", "Topic_Name", "Category", "Summary", "Source", "Source_URL",
     "Video_Number", "Status", "Timestamp", "Record_ID",
 ]
-ARTICLE_HEADERS = [       # Created_On is the creation date the 5-year retention rule is measured from
-    "Created_On", "Article", "Topic_Name", "Category", "Summary", "Source", "Source_URL",
-    "Video_Number", "Status", "Timestamp", "Record_ID",
-]
 DELETION_SHEET = "Deletion_Log"
-DELETION_HEADERS = ["Deleted_On", "Section", "Record_ID", "Article", "Topic_Name", "Created_On", "Reason"]
+DELETION_HEADERS = ["Deleted_On", "Section", "Record_ID", "Topic_Name", "Date", "Reason"]   # Date = the record's creation date
 
 
 def env(name: str, default: str | None = None, required: bool = False) -> str:

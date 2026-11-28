@@ -46,8 +46,8 @@ THEMES = {
         "brief": "GS1 (society, history, culture, geography) and GS2 (polity, governance, social justice) current affairs"},
     2: {"label": "GS3 + GS4", "chip": "GS3 • GS4", "tag": "#GS3 #GS4",
         "brief": "GS3 (economy, environment, science & technology, security) and GS4 (ethics, integrity, aptitude) current affairs"},
-    3: {"label": "Constitutional Articles", "chip": "CONSTITUTION", "tag": "#ConstitutionOfIndia #Polity",
-        "brief": "important Articles of the Indian Constitution that matter for UPSC, each with what it provides and why it is exam-relevant"},
+    3: {"label": "Important Articles & Editorials", "chip": "ARTICLES • EDITORIALS", "tag": "#Editorials #UPSCMains",
+        "brief": "the most important newspaper articles, editorials and explainers of the day for UPSC, each with what it argues and why it is exam-relevant"},
     4: {"label": "International Relations", "chip": "IR • WORLD", "tag": "#IR #InternationalRelations",
         "brief": "International Relations and international news: India's bilateral and multilateral ties, global groupings (UN, BRICS, QUAD, G20) and geopolitical developments relevant to UPSC"},
 }
@@ -307,6 +307,15 @@ def _strip(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
 
 
+_URLISH = re.compile(r"(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|in|au|uk|edu|gov|io|co|info)\b(?:/\S*)?", re.I)
+
+
+def _plain_name(s: str) -> str:
+    """Photographer names sometimes hold a website. Keep only the name: a URL in a caption can break the Sheet-link check."""
+    s = _URLISH.sub("", s)
+    return re.sub(r"\s{2,}", " ", s).strip(" -|/,;:()")
+
+
 _STOP = {"the", "and", "for", "with", "from", "photo", "image", "picture", "view", "new", "old",
          # abstract / generic words that match unrelated photos (e.g. "summit" -> a mountain peak)
          "india", "indian", "summit", "climate", "change", "international", "meeting", "diplomatic", "diplomacy",
@@ -346,7 +355,7 @@ def img_wikimedia(q: str):
                           _strip(meta.get("DateTimeOriginal", {}).get("value", ""))])
         if not _relevant(q, about):
             continue
-        artist = _strip(meta.get("Artist", {}).get("value", "")) or "Unknown"
+        artist = _plain_name(_strip(meta.get("Artist", {}).get("value", ""))) or "Unknown"
         return ii["thumburl"], f"{artist[:60]} ({lic}), Wikimedia Commons"
     return None
 
