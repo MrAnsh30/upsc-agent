@@ -12,32 +12,85 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 
 import requests
 
+import sheet_format
 import state_store
-from common import NEWS_SHEET, OUT, ROOT, TOPIC_SHEET, env, open_spreadsheet
+from common import (NEWS_SHEET, OUT, ROOT, SECTION_TABS, TOPIC_SHEET, env, log_event, open_spreadsheet, sheet_link,
+                    strip_invisible)
 
 GRAPH = f"https://graph.facebook.com/{env('GRAPH_VERSION', 'v23.0')}"   # bump if Meta retires the version
 DO_YT, DO_IG = env("UPLOAD_YT", "1") == "1", env("UPLOAD_IG", "1") == "1"
 
 
+LINK_LABEL = "📊 Free UPSC revision Sheet (updated daily) | पूरी रिवीज़न शीट 👇"
+IG_LIMIT, YT_LIMIT = 2150, 4900            # Instagram caption max is 2,200 characters; YouTube description 5,000
+_CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+_URL_IN_TEXT = re.compile(r"https?://\S+")
+
+
+def sanitize_caption(text: str) -> str:
+    """Remove characters that break display (invisible/control chars), trailing spaces and runs of blank lines."""
+    text = _CTRL.sub("", strip_invisible(text))
+    text = "\n".join(line.rstrip() for line in text.split("\n"))
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def validate_caption(text: str, link: str, limit: int) -> list[str]:
+    """Problems that would make the link broken, hidden or cut off. Empty list = safe to publish."""
+    issues: list[str] = []
+    if len(text) > limit:
+        issues.append(f"caption is {len(text)} characters (limit {limit})")
+    urls = _URL_IN_TEXT.findall(text)
+    if link:
+        if urls != [link]:
+            issues.append(f"expected exactly one clean Sheet link, found {urls}")
+        elif not any(line.strip() == link for line in text.split("\n")):
+            issues.append("the Sheet link is not on a line of its own")
+    elif urls:
+        issues.append(f"no valid Sheet link, but the caption contains a URL: {urls}")
+    return issues
+
+
 def build_description(meta: dict, sheet_url: str, for_ig: bool = False) -> str:
-    lines = [f"• {i['headline']} ({i['gs_paper']})" for i in meta["items"]]
-    head = "UPSC Current Affairs – quick revision\n\n" + "\n".join(lines)
+    """Caption / description with the Sheet link on its OWN line near the top (before the 'more' fold), as a clean
+    https URL with nothing attached to it. Lower-priority parts are dropped, never the link, if the text is too long."""
+    link = sheet_link(env("SHEET_ID"), sheet_url)          # cleaned + validated; "" means leave the link out
+    limit = IG_LIMIT if for_ig else YT_LIMIT
     days = env("VIDEO_RETENTION_DAYS", "10")
-    link = (f"\n\n📚 Full thread-wise revision sheet (GS-mapped, updated daily): {sheet_url}"
-            f"\n📚 पूरी रिवीज़न शीट (GS मैपिंग के साथ, रोज़ अपडेट होती है): {sheet_url}"
-            f"\nℹ️ This short is removed after {days} days — the Sheet always stays online and keeps growing."
-            + ("\n(Link in bio too — Instagram captions aren't clickable.)" if for_ig else ""))
-    credits = ("\n\nImage credits: " + "; ".join(meta["credits"])) if meta["credits"] else ""
-    tags = "\n\n" + " ".join(meta["hashtags"] + ["#CurrentAffairs", "#UPSC2027", "#IAS"])
-    if not for_ig:
-        tags += " #Shorts"
-    text = head + link + credits + tags
-    return text[:2150] if for_ig else text[:4900]
+    head = ([LINK_LABEL, link, ""] if link else []) + [meta["title"]]
+    desc = (meta.get("description") or "").strip()
+    points = [p for p in (meta.get("key_points") or []) if p] or [f"{i['headline']} ({i['gs_paper']})" for i in meta["items"]]
+    notes = [f"ℹ️ This video is removed after {days} days — the Sheet always stays online and keeps growing."]
+    if for_ig and link:
+        notes.append("👉 Instagram captions can't be tapped: copy the link above, or use the link in our bio.")
+    credits = ("Image credits: " + "; ".join(meta["credits"])) if meta.get("credits") else ""
+    tags = " ".join(dict.fromkeys(list(meta["hashtags"]) + ["#CurrentAffairs", "#UPSC2027", "#IAS"] + ([] if for_ig else ["#Shorts"])))
+
+    def assemble(desc_text: str, n_points: int, with_credits: bool) -> str:
+        parts = ["\n".join(head)]
+        if desc_text:
+            parts.append(desc_text)
+        if n_points:
+            parts.append("Key points:\n" + "\n".join(f"• {p}" for p in points[:n_points]))
+        parts.append("\n".join(notes))
+        if with_credits and credits:
+            parts.append(credits)
+        parts.append(tags)
+        return sanitize_caption("\n\n".join(parts))
+
+    short = desc[:240].rsplit(" ", 1)[0] if len(desc) > 240 else desc
+    for desc_text in dict.fromkeys((desc, short, "")):
+        for n in range(len(points), -1, -1):
+            for with_credits in (True, False):
+                text = assemble(desc_text, n, with_credits)
+                if len(text) <= limit:
+                    return text
+    return assemble("", 0, False)
 
 
 # ----------------------------------------------------------------------------- YouTube
@@ -117,11 +170,16 @@ def _graph(method: str, path: str, **kw) -> dict:
 def ig_publish(meta: dict, sheet_url: str) -> tuple[str, str]:
     """Publishes the Reel and returns (media_id, permalink)."""
     ig_id, token = env("IG_USER_ID", required=True), env("IG_ACCESS_TOKEN", required=True)
+    caption = build_description(meta, sheet_url, for_ig=True)
+    issues = validate_caption(caption, sheet_link(env("SHEET_ID"), sheet_url), IG_LIMIT)
+    if issues:                                          # never publish a broken or hidden link
+        log_event("error", where=f"instagram caption video {meta.get('video_number')}", msg="; ".join(issues))
+        raise RuntimeError(f"Instagram caption failed validation, not publishing: {issues}")
     video_url, pid = cloudinary_upload(meta["file"])
     try:
         c = _graph("POST", f"{ig_id}/media", data={
             "media_type": "REELS", "video_url": video_url, "share_to_feed": "true",
-            "caption": build_description(meta, sheet_url, for_ig=True), "access_token": token})["id"]
+            "caption": caption, "access_token": token})["id"]
         for _ in range(60):  # up to ~10 min of processing
             st = _graph("GET", c, params={"fields": "status_code,status", "access_token": token})
             if st.get("status_code") == "FINISHED":
@@ -155,6 +213,23 @@ def backfill(links: dict[str, str], thread_links: dict[str, str]) -> None:
         ws_n.batch_update(n_updates, value_input_option="RAW")
     if t_updates:
         ws_t.batch_update(t_updates, value_input_option="RAW")
+    marked = 0
+    titles = set(SECTION_TABS.values())
+    for ws in sh.worksheets():                       # GS1..GS4, Constitutional_Articles, International_Relations
+        if ws.title not in titles:
+            continue
+        hdr = ws.row_values(1)
+        if "Record_ID" not in hdr or "Status" not in hdr:
+            continue
+        col_id, col_st = hdr.index("Record_ID") + 1, hdr.index("Status") + 1
+        updates = [{"range": rowcol_to_a1(i + 1, col_st), "values": [["Published"]]}
+                   for i, rid in enumerate(ws.col_values(col_id)) if i > 0 and rid in links]
+        if updates:
+            ws.batch_update(updates, value_input_option="RAW")
+            marked += len(updates)
+    log_event("sheet_status", published=marked)
+    print(f"[sheet] {marked} section row(s) marked Published")
+    sheet_format.format_all(sh)                      # keep the layout tidy after every update
 
 
 def main() -> int:
@@ -170,7 +245,7 @@ def main() -> int:
     for meta in manifest["videos"]:
         rec = {
             "published_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "title": meta["title"], "file": os.path.relpath(meta["file"], ROOT),
+            "title": meta["title"], "video_number": meta.get("video_number"), "file": os.path.relpath(meta["file"], ROOT),
             "news_ids": [i["news_id"] for i in meta["items"]],
             "thread_ids": sorted({i["thread_id"] for i in meta["items"]}),
             "youtube_id": "", "youtube_url": "", "instagram_id": "", "instagram_url": "",
@@ -180,6 +255,15 @@ def main() -> int:
             if rec not in records:
                 records.append(rec)
             state_store.save(records)
+
+        link = sheet_link(env("SHEET_ID"), manifest["sheet_url"])      # cleaned + validated once per video
+        meta["sheet_link"], meta["link_ok"] = link, bool(link)
+        log_event("ig_link", video=meta.get("video_number"), ok=bool(link), url=link)
+        if link != manifest["sheet_url"]:
+            print(f"[fix] Sheet link normalised for captions: {manifest['sheet_url']!r} -> {link!r}")
+            log_event("fix", what="Sheet link cleaned/normalised before publishing", before=manifest["sheet_url"], after=link)
+        if not link:
+            print("[warn] no valid Sheet link could be built; captions will be published WITHOUT a link (never a broken one)")
 
         if DO_YT and not meta.get("youtube_url"):
             try:
@@ -194,6 +278,7 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001
                 failures += 1
                 print(f"[error] YouTube upload failed: {e}")
+                log_event("error", where=f"youtube upload video {meta.get('video_number')}", msg=str(e)[:300])
         if DO_IG and meta.get("needs_review"):
             print(f"[skip] Instagram NOT posted for '{meta['title'][:50]}': its script has unresolved checks - please review it on YouTube first.")
         elif DO_IG and not meta.get("instagram_url"):
@@ -205,9 +290,12 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001
                 failures += 1
                 print(f"[error] Instagram publish failed: {e}")
+                log_event("error", where=f"instagram publish video {meta.get('video_number')}", msg=str(e)[:300])
         best = rec["youtube_url"] or rec["instagram_url"]
         if best:
             for it in meta["items"]:
+                if it.get("recap"):          # a recap re-uses an older story: keep that story's own video link
+                    continue
                 links[it["news_id"]] = best
                 thread_links[it["thread_id"]] = best
         mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2))

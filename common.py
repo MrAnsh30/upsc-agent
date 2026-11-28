@@ -31,6 +31,27 @@ NEWS_HEADERS = [
     "Source_URL", "Related_Video_URL", "Added_On",
 ]
 
+# ---- per-section tabs (one tab each for GS1, GS2, GS3, GS4, Constitutional Articles, IR) ----
+SECTION_TABS = {          # section key -> worksheet title
+    "GS1": "GS1", "GS2": "GS2", "GS3": "GS3", "GS4": "GS4",
+    "ARTICLES": "Constitutional_Articles", "IR": "International_Relations",
+}
+SECTION_NAMES = {         # human label used in captions / reports
+    "GS1": "GS1", "GS2": "GS2", "GS3": "GS3", "GS4": "GS4",
+    "ARTICLES": "Constitutional Articles", "IR": "International Relations & News",
+}
+SECTION_VIDEO = {"GS1": 1, "GS2": 1, "GS3": 2, "GS4": 2, "ARTICLES": 3, "IR": 4}   # which video covers a section
+SECTION_HEADERS = [
+    "Date", "Topic_Name", "Category", "Summary", "Source", "Source_URL",
+    "Video_Number", "Status", "Timestamp", "Record_ID",
+]
+ARTICLE_HEADERS = [       # Created_On is the creation date the 5-year retention rule is measured from
+    "Created_On", "Article", "Topic_Name", "Category", "Summary", "Source", "Source_URL",
+    "Video_Number", "Status", "Timestamp", "Record_ID",
+]
+DELETION_SHEET = "Deletion_Log"
+DELETION_HEADERS = ["Deleted_On", "Section", "Record_ID", "Article", "Topic_Name", "Created_On", "Reason"]
+
 
 def env(name: str, default: str | None = None, required: bool = False) -> str:
     val = os.environ.get(name, default)
@@ -65,8 +86,82 @@ def open_spreadsheet():
     return gspread.authorize(creds).open_by_key(env("SHEET_ID", required=True))
 
 
+# ----------------------------------------------------------------------------- links
+_INVISIBLE = re.compile(r"[​-‏‪-‮⁠-⁤﻿­]")
+_SHEET_URL = re.compile(r"https://docs\.google\.com/spreadsheets/d/([A-Za-z0-9_-]{20,})")
+_ANY_URL = re.compile(r"^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:/[^\s<>\"'`]*)?$")
+
+
+def strip_invisible(text: str) -> str:
+    """Zero-width / soft-hyphen characters vanish on screen but break links and hashtags; non-breaking spaces become spaces."""
+    return _INVISIBLE.sub("", (text or "").replace("\u00a0", " "))
+
+
+def clean_url(raw: str) -> str:
+    """Remove invisible characters, spaces/newlines and trailing punctuation that break a pasted link."""
+    u = (raw or "").replace(" ", "")
+    u = _INVISIBLE.sub("", u)
+    u = re.sub(r"\s+", "", u)
+    return u.strip(".,;:!?)]}>\"'")
+
+
+def canonical_sheet_url(sheet_id: str) -> str:
+    return f"https://docs.google.com/spreadsheets/d/{sheet_id}/edit"
+
+
+def sheet_link(sheet_id: str = "", raw: str = "") -> str:
+    """The one clean, validated link to the Master Sheet (no ?usp=..., no stray characters).
+
+    Order: optional SHEET_PUBLIC_URL (e.g. your own short link) -> `raw` -> the sheet id.
+    Returns "" when nothing valid can be built, so callers can leave the link out instead of publishing a broken one.
+    """
+    custom = clean_url(env("SHEET_PUBLIC_URL"))
+    if custom:
+        m = _SHEET_URL.match(custom)
+        if m:
+            return canonical_sheet_url(m.group(1))
+        if _ANY_URL.match(custom):
+            return custom
+        print(f"[warn] SHEET_PUBLIC_URL is not a valid https link, ignoring it: {custom[:80]!r}")
+    m = _SHEET_URL.match(clean_url(raw))
+    if m:
+        return canonical_sheet_url(m.group(1))
+    sid = re.sub(r"[^A-Za-z0-9_-]", "", sheet_id or "")
+    return canonical_sheet_url(sid) if len(sid) >= 20 else ""
+
+
 def sheet_url(sh) -> str:
-    return f"https://docs.google.com/spreadsheets/d/{sh.id}/edit?usp=sharing"
+    return sheet_link(sh.id)
+
+
+# ----------------------------------------------------------------------------- run log (feeds final_report.py)
+def log_event(kind: str, **data) -> None:
+    """Append one line to output/events.jsonl. Best effort: logging must never break the pipeline."""
+    try:
+        with open(OUT / "events.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps({"kind": kind, "at": dt.datetime.now(IST).isoformat(timespec="seconds"), **data},
+                               ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def read_events() -> list[dict]:
+    try:
+        return [json.loads(l) for l in (OUT / "events.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def update_purge_log(**parts) -> None:
+    """Merge into output/purge_log.json (kept as a workflow artifact) so thread and article purges share one file."""
+    path = OUT / "purge_log.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        data = {}
+    data.update(parts)
+    data["date"] = today_ist().isoformat()
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def ensure_ws(sh, title: str, headers: list[str]):

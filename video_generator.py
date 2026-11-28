@@ -10,7 +10,6 @@ import asyncio
 import datetime as dt
 import io
 import json
-import math
 import re
 import sys
 import time
@@ -20,7 +19,7 @@ import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from common import OUT, env, llm_json
+from common import OUT, env, llm_json, log_event
 
 try:  # MoviePy 2.x
     from moviepy import AudioFileClip, VideoClip, concatenate_videoclips
@@ -34,9 +33,24 @@ VOICE = env("TTS_VOICE", "hi-IN-SwaraNeural")     # Hindi: hi-IN-SwaraNeural (fe
 FALLBACK_VOICE = "en-IN-NeerjaNeural"             # used only if the Hindi script could not be generated
 RATE = env("TTS_RATE", "-4%")
 ITEMS_PER_VIDEO = int(env("ITEMS_PER_VIDEO", "5"))
-MAX_VIDEOS = int(env("MAX_VIDEOS", "5"))          # YouTube free quota allows ~6 uploads/day
-MAX_SECONDS = 58
+MAX_VIDEOS = int(env("MAX_VIDEOS", "4"))          # 4 themed videos a day (YouTube free quota allows ~6 uploads/day)
+MIN_SECONDS = int(env("MIN_VIDEO_SECONDS", "60"))       # every video must run between 1 and 2 minutes
+MAX_SECONDS = int(env("MAX_VIDEO_SECONDS", "120"))
+TARGET_SECONDS = int(env("TARGET_VIDEO_SECONDS", "88"))  # aim inside the window, not at its edges
 SCENE_PAD = 0.35
+WORDS_PER_SECOND = 2.2 if NARRATION_LANG == "hi" else 2.6   # typical TTS speed at the default rate
+
+# The four fixed videos. `brief` tells the script writer what this video is about.
+THEMES = {
+    1: {"label": "GS1 + GS2", "chip": "GS1 • GS2", "tag": "#GS1 #GS2",
+        "brief": "GS1 (society, history, culture, geography) and GS2 (polity, governance, social justice) current affairs"},
+    2: {"label": "GS3 + GS4", "chip": "GS3 • GS4", "tag": "#GS3 #GS4",
+        "brief": "GS3 (economy, environment, science & technology, security) and GS4 (ethics, integrity, aptitude) current affairs"},
+    3: {"label": "Constitutional Articles", "chip": "CONSTITUTION", "tag": "#ConstitutionOfIndia #Polity",
+        "brief": "important Articles of the Indian Constitution that matter for UPSC, each with what it provides and why it is exam-relevant"},
+    4: {"label": "International Relations", "chip": "IR • WORLD", "tag": "#IR #InternationalRelations",
+        "brief": "International Relations and international news: India's bilateral and multilateral ties, global groupings (UN, BRICS, QUAD, G20) and geopolitical developments relevant to UPSC"},
+}
 UA = {"User-Agent": "UPSC-CA-Agent/1.0 (educational project; set your contact e-mail here)"}
 
 FONT_BOLD = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -46,12 +60,45 @@ FONT_REG = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 
 
 # ----------------------------------------------------------------------------- grouping & script
-def group_items(items: list[dict]) -> list[list[dict]]:
-    items = items[: MAX_VIDEOS * ITEMS_PER_VIDEO]           # leftovers stay in the Sheet only
-    items = sorted(items, key=lambda x: (x.get("category", ""), x.get("gs_paper", "")))
-    n = min(MAX_VIDEOS, max(1, math.ceil(len(items) / ITEMS_PER_VIDEO)))
-    size = math.ceil(len(items) / n)
-    return [items[i:i + size] for i in range(0, len(items), size)]
+def balanced_cap(items: list[dict], cap: int) -> list[dict]:
+    """At most `cap` items, taking turns between sections (e.g. GS1 and GS2 in Video 1) so none is crowded out.
+    Items beyond the cap stay in the Sheet only."""
+    by_sec: dict[str, list[dict]] = {}
+    for it in items:
+        by_sec.setdefault(it.get("section", ""), []).append(it)
+    out: list[dict] = []
+    i = 0
+    while len(out) < cap and any(i < len(v) for v in by_sec.values()):
+        for v in by_sec.values():
+            if i < len(v) and len(out) < cap:
+                out.append(v[i])
+        i += 1
+    return out
+
+
+def group_items(items: list[dict]) -> dict[int, list[dict]]:
+    """{video number: items}. The bundle already assigned every item to Video 1-4 by topic."""
+    groups: dict[int, list[dict]] = {}
+    for it in items:
+        v = int(it.get("video") or 0)
+        if v in THEMES:
+            groups.setdefault(v, []).append(it)
+    return {v: balanced_cap(g, ITEMS_PER_VIDEO) for v, g in sorted(groups.items()) if v <= MAX_VIDEOS}
+
+
+def word_budget(n_items: int) -> tuple[int, int, int]:
+    """(hook words, words per scene, outro words) that put the narration near TARGET_SECONDS."""
+    hook = outro = 14
+    total = int(TARGET_SECONDS * WORDS_PER_SECOND)
+    per_scene = (total - hook - outro) // max(n_items, 1)
+    return hook, max(18, min(70, per_scene)), outro
+
+
+def fit_rate(total: float, pad: float, cur_pct: int, target: float = TARGET_SECONDS) -> int:
+    """Speech-rate % (edge-tts style) that would bring a `total`-second video near `target`, kept in a natural range."""
+    speech, want = max(total - pad, 1.0), max(target - pad, 1.0)
+    speed = (1 + cur_pct / 100) * speech / want
+    return max(-25, min(30, round((speed - 1) * 100)))
 
 
 # ----------------------------------------------------------------------------- script quality guards
@@ -123,7 +170,26 @@ def check_numbers(script: dict, group: list[dict]) -> list[str]:
     return problems
 
 
-def write_script(group: list[dict]) -> dict:
+def with_defaults(s: dict, group: list[dict], theme: dict) -> dict:
+    """Guarantee the outputs every video needs: title, script, key points, description (derived if the LLM omitted them)."""
+    pts = [str(p).strip() for p in (s.get("key_points") or []) if str(p).strip()]
+    if len(pts) < 3:                                    # LLM gave too few: build them from the items themselves
+        for g in group:
+            pts += [p for p in g.get("key_points", [])[:2] if p not in pts]
+        for g in group:
+            if len(pts) >= 3:
+                break
+            if g["headline"] not in pts:
+                pts.append(g["headline"])
+    s["key_points"] = pts[:6]
+    if not str(s.get("description") or "").strip():
+        s["description"] = (f"UPSC revision - {theme['label']}: " + "; ".join(g["headline"] for g in group[:3]) + ".")[:400]
+    return s
+
+
+def write_script(group: list[dict], video_no: int, extra: str = "") -> dict:
+    theme = THEMES[video_no]
+    hook_w, scene_w, outro_w = word_budget(len(group))
     listing = "\n".join(f"[{i}] {g['headline']} | {g['summary']} | Key points: {'; '.join(g.get('key_points', []))} | "
                         f"GS: {g['gs_paper']} | Thread: {g['thread_title']}" for i, g in enumerate(group))
     if NARRATION_LANG == "hi":
@@ -136,15 +202,18 @@ def write_script(group: list[dict]) -> dict:
                      "(4) if a topic has a hard term, explain it in one easy line; (5) sound like a friendly teacher talking, "
                      "not like a news reader. ON-SCREEN TEXT (title, hook.screen, screen_title, bullets) MUST stay in ENGLISH, "
                      "exactly as an English video would show it.")
-        budget = "hook <= 12 words, each scene narration <= 20 words, outro <= 12 words (counted in Hindi words)"
+        budget = f"hook <= {hook_w} words, each scene narration about {scene_w} words, outro <= {outro_w} words (counted in Hindi words)"
         outro_hint = 'e.g. "पूरे नोट्स डिस्क्रिप्शन में हैं। रोज़ की रिवीज़न के लिए फ़ॉलो करें।"'
     else:
         lang_rule = "NARRATION LANGUAGE: plain spoken English. On-screen text is English too."
-        budget = "hook <= 14 words, each scene narration <= 22 words, outro <= 14 words"
+        budget = f"hook <= {hook_w} words, each scene narration about {scene_w} words, outro <= {outro_w} words"
         outro_hint = "telling viewers the full thread-wise notes are in the description"
-    prompt = f"""Write a YouTube Shorts / Instagram Reels script (<= 55 seconds spoken) for UPSC aspirants revising today's
-current affairs. Structure: a curiosity-driven hook, one scene per item below (the fact PLUS why it matters for the exam),
+    prompt = f"""Write a vertical short-video script for UPSC aspirants. It must run about {TARGET_SECONDS} seconds when spoken
+(never under {MIN_SECONDS}, never over {MAX_SECONDS}), so respect the word budget. THEME OF THIS VIDEO (video {video_no} of 4):
+{theme['brief']}. Stay on this theme; the items below are already sorted into it.
+Structure: a curiosity-driven hook, one scene per item below (the fact PLUS why it matters for the exam),
 and an outro {outro_hint}. Word budget: {budget}. No emojis or hashtags inside narration. Do not copy source sentences.
+{extra}
 FACT RULES (very important, this is exam revision): use ONLY facts that are written in the item text above. Do not add outside
 facts, names, years or results. Keep every qualifier: if the item says "proposed", "permitted", "only for special vehicles" or
 "according to a report", say that - never turn a proposal into a done decision or a limited rule into a general one. Do not say
@@ -166,7 +235,8 @@ do not need it (write डीपीडीपी). Do not stack several English ja
 {lang_rule}
 Return JSON: {{"title":"<=70 chars, ENGLISH, specific: name the 2 biggest topics of THIS video (never a generic title like 'Daily Current Affairs Revision')","hook":{{"text":"<narration>","screen":"<=8 words ENGLISH"}},
 "scenes":[{{"i":0,"narration":"<narration>","screen_title":"<=12 words ENGLISH","bullets":["<=9 words ENGLISH"]}}],
-"outro":"<narration>","hashtags":["#UPSC"]}}  (max 3 bullets per scene, max 8 hashtags)
+"outro":"<narration>","key_points":["<=14 words ENGLISH recap point"],"description":"2-3 plain ENGLISH sentences for the video description: what it covers and who it helps, no hashtags, no links",
+"hashtags":["#UPSC"]}}  (max 3 bullets per scene, 4-6 key_points covering the whole video, max 8 hashtags)
 
 ITEMS:
 {listing}"""
@@ -194,16 +264,16 @@ ITEMS:
             s["outro"] = clean_hindi(s.get("outro", ""))
             for x in s["scenes"]:
                 x["narration"] = clean_hindi(x["narration"])
-        return s
+        return with_defaults(s, group, theme)
     except Exception as e:  # noqa: BLE001 - deterministic fallback so the pipeline never stalls
         print(f"[warn] script LLM failed ({e}); using English fallback script + English voice")
-        return {"_voice": FALLBACK_VOICE, "_needs_review": True,
-                "title": f"UPSC Current Affairs: {group[0]['headline'][:50]}",
+        return with_defaults({"_voice": FALLBACK_VOICE, "_needs_review": True, "_fallback": True,
+                "title": f"UPSC {theme['label']}: {group[0]['headline'][:50]}",
                 "hook": {"text": f"{len(group)} UPSC updates you must revise today.", "screen": "UPSC Daily Revision"},
                 "scenes": [{"i": i, "narration": g["headline"] + ". " + (g["key_points"][0] if g["key_points"] else ""),
                             "screen_title": g["headline"], "bullets": g["key_points"][:3]} for i, g in enumerate(group)],
                 "outro": "Full notes are in the description. Follow for daily UPSC revision.",
-                "hashtags": ["#UPSC", "#CurrentAffairs", "#IAS"]}
+                "hashtags": ["#UPSC", "#CurrentAffairs", "#IAS"]}, group, theme)
 
 
 # ----------------------------------------------------------------------------- TTS
@@ -461,29 +531,23 @@ def with_audio(clip, audio):
 _USED_TITLES: set[str] = set()
 
 
-def unique_title(script: dict, group: list[dict]) -> str:
+def unique_title(script: dict, group: list[dict], video_no: int) -> str:
     """Specific, never repeated, never the generic placeholder."""
     title = (script.get("title") or "").strip()
     generic = ("revision in hindi" in title.lower() or "daily current affairs revision" in title.lower() or len(title) < 12)
     if generic or title.lower() in _USED_TITLES:
         head = group[0]["headline"]
         head = head if len(head) <= 45 else head[:45].rsplit(" ", 1)[0]   # cut at a word, not mid-word
-        title = f"UPSC Current Affairs {dt.date.today():%d %b}: {head}"
+        title = f"UPSC {THEMES[video_no]['label']} {dt.date.today():%d %b}: {head}"
         if len(group) > 1:
             title += f" + {len(group) - 1} more"
     _USED_TITLES.add(title.lower())
     return title[:90]
 
 
-def build_video(idx: int, group: list[dict]) -> dict:
-    script = write_script(group)
-    voice = script.get("_voice", VOICE)
-    tmp = OUT / "tmp" / f"v{idx}"
-    tmp.mkdir(parents=True, exist_ok=True)
-
+def make_scenes(script: dict, group: list[dict], theme: dict) -> list[dict]:
     first_q, last_q = group[0]["image_query"], group[-1]["image_query"]
-    gs_tags = sorted({g["gs_paper"] for g in group if g.get("gs_paper")})
-    chip = "UPSC DAILY • " + "/".join(gs_tags) if gs_tags else "UPSC DAILY REVISION"
+    chip = "UPSC DAILY • " + theme["chip"]
     scenes = [{"kind": "hook", "narration": script["hook"]["text"], "screen_title": script["hook"].get("screen", "UPSC Daily Revision"),
                "image_query": first_q, "chip": chip}]
     for sc in script["scenes"]:
@@ -493,48 +557,102 @@ def build_video(idx: int, group: list[dict]) -> dict:
                        "gs": g["gs_paper"], "chip": chip})
     scenes.append({"kind": "outro", "narration": script["outro"], "screen_title": "Revise the full notes",
                    "image_query": last_q, "chip": chip})
+    return scenes
 
-    def synth_all(rate: str) -> float:
+
+def build_video(video_no: int, group: list[dict]) -> dict:
+    theme = THEMES[video_no]
+    script = write_script(group, video_no)
+    voice = script.get("_voice", VOICE)
+    tmp = OUT / "tmp" / f"v{video_no}"
+    tmp.mkdir(parents=True, exist_ok=True)
+    scenes = make_scenes(script, group, theme)
+
+    def synth_all(pct: int) -> float:
         total = 0.0
-        for k, s in enumerate(scenes):
+        for k, sc in enumerate(scenes):
             p = tmp / f"s{k}.mp3"
-            synth(s["narration"], p, rate, voice)
-            s["audio"], s["dur"] = p, audio_len(p) + SCENE_PAD
-            total += s["dur"]
+            synth(sc["narration"], p, f"{pct:+d}%", voice)
+            sc["audio"], sc["dur"] = p, audio_len(p) + SCENE_PAD
+            total += sc["dur"]
         return total
 
-    total = synth_all(RATE)
-    if total > MAX_SECONDS:
-        print(f"[warn] video {idx} is {total:.0f}s; re-voicing faster to fit Shorts limit")
-        total = synth_all("+15%")
+    base_pct = int(re.sub(r"[^0-9+-]", "", RATE) or 0)
+    pct = base_pct
+    total = synth_all(pct)
+    if total < MIN_SECONDS * 0.8 and not script.get("_fallback"):      # far too short: ask for a fuller script once
+        print(f"[warn] video {video_no} script runs only {total:.0f}s; asking for a longer one")
+        script2 = write_script(group, video_no, extra=(
+            f"LENGTH PROBLEM: the previous version spoke for only about {total:.0f} seconds. Make EVERY scene narration longer "
+            f"(one more concrete fact from its item plus one 'why it matters' line) so the video reaches about {TARGET_SECONDS} "
+            "seconds. Facts must still come only from the item text."))
+        if not script2.get("_fallback"):
+            script, voice = script2, script2.get("_voice", VOICE)
+            scenes = make_scenes(script, group, theme)
+            total = synth_all(pct)
+    pad = SCENE_PAD * len(scenes)
+    for _ in range(2):                                                   # nudge the speaking speed into the 1-2 minute window
+        if MIN_SECONDS + 3 <= total <= MAX_SECONDS - 3:
+            break
+        new_pct = fit_rate(total, pad, pct)
+        if new_pct == pct:
+            break
+        print(f"[info] video {video_no} is {total:.0f}s (allowed {MIN_SECONDS}-{MAX_SECONDS}s); re-voicing at {new_pct:+d}%")
+        pct = new_pct
+        total = synth_all(pct)
+    duration_ok = MIN_SECONDS <= total <= MAX_SECONDS
+    if duration_ok:
+        if pct != base_pct:
+            log_event("fix", what=f"video {video_no} speed adjusted to {pct:+d}% to fit {MIN_SECONDS}-{MAX_SECONDS}s", seconds=round(total, 1))
+    else:
+        print(f"[warn] video {video_no} is {total:.0f}s, outside {MIN_SECONDS}-{MAX_SECONDS}s even after adjusting")
+        log_event("error", where=f"video {video_no} duration", msg=f"{total:.0f}s is outside {MIN_SECONDS}-{MAX_SECONDS}s")
 
     used: set[str] = set()
     credits: list[str] = []
     cache: dict[str, tuple[Image.Image, str]] = {}
     clips, audios = [], []
-    for k, s in enumerate(scenes):
-        q = s["image_query"]
+    for k, sc in enumerate(scenes):
+        q = sc["image_query"]
         if q not in cache:
             cache[q] = get_background(q, used)
             if cache[q][1]:
                 credits.append(cache[q][1])
         bg, _ = cache[q]
-        clip = scene_clip(bg, build_layer(s), s["dur"], flip=bool(k % 2))
-        a = AudioFileClip(str(s["audio"]))
+        clip = scene_clip(bg, build_layer(sc), sc["dur"], flip=bool(k % 2))
+        a = AudioFileClip(str(sc["audio"]))
         audios.append(a)
         clips.append(with_audio(clip, a))
 
     final = concatenate_videoclips(clips, method="chain")
-    path = OUT / "videos" / f"video_{idx:02d}.mp4"
+    path = OUT / "videos" / f"video_{video_no:02d}.mp4"
     final.write_videofile(str(path), fps=FPS, codec="libx264", audio_codec="aac", preset="veryfast",
                           threads=2, logger=None, ffmpeg_params=["-pix_fmt", "yuv420p", "-movflags", "+faststart"])
     final.close()
     for a in audios:
         a.close()
-    return {"file": str(path), "title": unique_title(script, group), "hashtags": script.get("hashtags", ["#UPSC"])[:8],
-            "duration": round(total, 1), "voice": voice, "needs_review": bool(script.get("_needs_review")), "narration": [sc["narration"] for sc in scenes], "credits": sorted(set(credits)),
+    narration = [sc["narration"] for sc in scenes]
+    tags = list(dict.fromkeys(list(script.get("hashtags", ["#UPSC"])) + theme["tag"].split()))[:9]
+    return {"video_number": video_no, "theme": theme["label"], "file": str(path),
+            "title": unique_title(script, group, video_no), "hashtags": tags,
+            "description": script["description"], "key_points": script["key_points"],
+            "script": " ".join(narration), "narration": narration,
+            "duration": round(total, 1), "duration_ok": duration_ok, "voice": voice,
+            "needs_review": bool(script.get("_needs_review")), "credits": sorted(set(credits)),
             "items": [{"news_id": g["news_id"], "thread_id": g["thread_id"], "headline": g["headline"],
-                       "gs_paper": g["gs_paper"]} for g in group]}
+                       "gs_paper": g["gs_paper"], "section": g.get("section", ""), "recap": bool(g.get("recap"))}
+                      for g in group]}
+
+
+def write_scripts_md(videos: list[dict]) -> None:
+    """output/video_scripts.md: title, script, key points and description of every video in one readable file."""
+    lines = ["# Today's videos", ""]
+    for v in videos:
+        lines += [f"## Video {v['video_number']} - {v['theme']}  ({v['duration']}s)", "", f"**Title:** {v['title']}", "",
+                  "**Script:**", "", v["script"], "", "**Key points:**", ""]
+        lines += [f"- {p}" for p in v["key_points"]]
+        lines += ["", "**Description:**", "", v["description"], ""]
+    (OUT / "video_scripts.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def main() -> int:
@@ -543,13 +661,27 @@ def main() -> int:
         print("[info] empty bundle; no videos today")
         (OUT / "manifest.json").write_text(json.dumps({"sheet_url": bundle["sheet_url"], "videos": []}))
         return 0
-    videos = []
-    for i, grp in enumerate(group_items(bundle["items"]), start=1):
-        print(f"[info] building video {i} ({len(grp)} items)")
-        videos.append(build_video(i, grp))
+    groups = group_items(bundle["items"])
+    missing = [v for v in THEMES if v <= MAX_VIDEOS and v not in groups]
+    if missing:
+        print(f"[warn] no content for video(s) {missing}; they will not be made today")
+        log_event("error", where="video content", msg=f"no items for video(s) {missing}")
+    videos, failed = [], []
+    for n, grp in groups.items():
+        print(f"[info] building video {n} - {THEMES[n]['label']} ({len(grp)} items)")
+        try:
+            videos.append(build_video(n, grp))
+        except Exception as e:  # noqa: BLE001 - one broken video must not cost the other three
+            failed.append(n)
+            print(f"[error] video {n} failed: {e}")
+            log_event("error", where=f"video {n} build", msg=str(e))
     (OUT / "manifest.json").write_text(json.dumps(
         {"date": bundle["date"], "sheet_url": bundle["sheet_url"], "videos": videos}, ensure_ascii=False, indent=2))
-    return 0
+    if videos:
+        write_scripts_md(videos)
+    log_event("videos", built=[v["video_number"] for v in videos], failed=failed, missing=missing,
+              durations={str(v["video_number"]): v["duration"] for v in videos})
+    return 0 if videos else 1
 
 
 if __name__ == "__main__":

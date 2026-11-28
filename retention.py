@@ -60,6 +60,20 @@ def should_autoclose(thread_type: str, status: str, last_update: date, today: da
     return (today - last_update).days > STALE_DAYS.get(thread_type, STALE_DAYS["STANDARD"])
 
 
+# ----------------------------------------------------------------------------- Constitutional Articles
+ARTICLE_RETENTION_YEARS = 5
+
+
+def article_expiry(created: date) -> date:
+    """Last day a Constitutional Article record is kept (creation date + 5 years)."""
+    return add_years(created, ARTICLE_RETENTION_YEARS)
+
+
+def article_expired(created: date | None, today: date) -> bool:
+    """True once a record is OLDER than 5 years. An unreadable creation date is never a reason to delete."""
+    return created is not None and today > article_expiry(created)
+
+
 if __name__ == "__main__":  # quick self-test
     d = date.fromisoformat
     # Russia-Ukraine: started 2022-02-24, still ongoing in 2027 -> never purged
@@ -74,4 +88,10 @@ if __name__ == "__main__":  # quick self-test
     assert expiry_date(d("2024-02-29"), "ENDED", d("2024-02-29")) == d("2029-02-28")
     assert should_autoclose("STANDARD", "ONGOING", d("2026-01-01"), d("2026-06-01"))
     assert not should_autoclose("LONG_RUNNING", "ONGOING", d("2026-01-01"), d("2026-06-01"))
+    # Constitutional Articles: deleted only when strictly older than 5 years
+    assert not article_expired(d("2021-11-26"), d("2026-11-26"))       # exactly 5 years old: kept
+    assert article_expired(d("2021-11-26"), d("2026-11-27"))           # one day past 5 years: deleted
+    assert not article_expired(d("2024-02-29"), d("2029-02-28"))       # leap day -> 28 Feb, still kept that day
+    assert article_expired(d("2024-02-29"), d("2029-03-01"))
+    assert not article_expired(None, d("2040-01-01"))                  # unparseable date: never delete
     print("retention self-test OK")
