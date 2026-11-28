@@ -23,7 +23,7 @@ OUT = Path(__file__).resolve().parent / "output"
 START_FILE = OUT / "run_start.json"
 EXPECTED = {1: {"GS1", "GS2"}, 2: {"GS3", "GS4"}, 3: {"EDITORIAL"}, 4: {"IR"}}
 RESOLUTIONS = {
-    "youtube": "The rendered video is kept in the run artifacts; check the YouTube quota / OAuth token, then run the workflow again.",
+    "youtube": "The rendered video is kept in the run artifacts. 'uploadLimitExceeded' = the channel's daily upload cap from too many test uploads: wait ~24 h or verify the channel (youtube.com/verify). Otherwise check the YouTube quota / OAuth token, then run again.",
     "instagram": "The rendered video is kept in the run artifacts; check the Instagram token / Meta app, then run the workflow again.",
     "duration": "Speaking speed was adjusted automatically; if it still failed, shorten or lengthen ITEMS_PER_VIDEO.",
     "video content": "Fewer stories than needed arrived for that theme today; recap stories are used when available.",
