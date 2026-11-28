@@ -10,14 +10,18 @@ import html
 import json
 import re
 import sys
+from collections import Counter
 
 import feedparser
 import requests
 
+import articles
 import retention
-from common import (NEWS_HEADERS, NEWS_SHEET, OUT, TOPIC_HEADERS, TOPIC_SHEET, delete_rows,
-                    ensure_ws, env, llm_json, open_spreadsheet, sha, sheet_url, slugify,
-                    today_ist)
+import sections
+import sheet_format
+from common import (IST, NEWS_HEADERS, NEWS_SHEET, OUT, SECTION_VIDEO, TOPIC_HEADERS, TOPIC_SHEET, delete_rows,
+                    ensure_ws, env, llm_json, log_event, open_spreadsheet, sha, sheet_url, slugify,
+                    today_ist, update_purge_log)
 
 # Verify these URLs once; feeds occasionally move. Failed feeds are skipped, not fatal.
 FEEDS = [
@@ -35,7 +39,8 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; UPSC-CA-Agent/1.0)"}
 LOOKBACK_HOURS = int(env("LOOKBACK_HOURS", "30"))
 PREVIEW = env("PREVIEW_MODE", "0") == "1"   # rebuild videos from today's stories WITHOUT touching the Sheet
 STALE_ARTICLE_DAYS = int(env("STALE_ARTICLE_DAYS", "21"))  # drop stories whose page says they are older than this
-MAX_ITEMS = int(env("MAX_ITEMS", "20"))
+MAX_ITEMS = int(env("MAX_ITEMS", "24"))                  # 4 videos x ~5 items + room for ones that are dropped
+MIN_ITEMS_PER_VIDEO = int(env("MIN_ITEMS_PER_VIDEO", "3"))   # a video with less is topped up with recap items
 BATCH = 6
 RUNNING_LOG_CAP = 40_000  # Google Sheets cell limit is 50,000 chars
 
@@ -114,6 +119,10 @@ local-politics trivia, advertorials. Prefer policy, governance, schemes, interna
 data/reforms, environment, science & tech, security, court judgments, reports/indices, analytical editorials.
 Pick only one item per event. Today is {today_ist().isoformat()}: skip stories that look like old news, archive
 pieces or re-listed articles about events from an earlier year.
+The items feed FOUR videos, so keep a spread instead of the top scores only. Aim for about: 4-5 on polity, governance,
+social justice, society, history or geography (GS1/GS2); 4-5 on economy, environment, science & tech or security (GS3);
+1-2 on ethics/integrity/administration (GS4) if any exist; 4-5 on international relations or world news (India's ties,
+UN, BRICS, QUAD, G20, geopolitics); and any story about a court judgment or constitutional provision.
 Return JSON: {{"selected":[{{"i":<index>,"score":<1-10>}}]}} with at most {MAX_ITEMS} items, score >= 6 only.
 
 ITEMS (index|source|published|title|snippet):
@@ -146,6 +155,13 @@ RULES
   event completed). A ceasefire, pause or talks is NOT conclusion.
 - category must be one of: {json.dumps(CATEGORIES)}
 - gs_paper one of GS1, GS2, GS3, GS4, Prelims. syllabus_mapping like "GS2 - International Relations: India and neighbourhood".
+  (GS1 = society, history, culture, geography; GS2 = polity, governance, social justice; GS3 = economy, environment,
+  science & tech, security, disaster management; GS4 = ethics, integrity, aptitude, public administration values.)
+- is_international=true if the story is mainly about another country, a multilateral body or grouping (UN, BRICS, QUAD,
+  G20, SCO, WTO ...), a treaty, or India's bilateral/multilateral relations; otherwise false.
+- constitutional_articles: ONLY if the article text itself clearly involves an Article of the Indian Constitution (a court
+  ruling on Article 21, President's rule under Article 356 ...), list up to 2 as {{"article":"Article 21","title":"<official
+  short name>","relevance":"<=25 words on how this news involves it, from the article text only"}}. Otherwise []. Never guess.
 - image_query: 2-4 words for something you can really PHOTOGRAPH that clearly shows THIS story - a building, place,
   landscape, weather, object or crowd (e.g. "Supreme Court of India building", "satellite image cyclone",
   "Delhi smog India Gate", "electronic voting machine"). Never abstract ideas (diplomacy, summit, climate change,
@@ -164,7 +180,8 @@ ARTICLES:
 
 Return JSON: {{"items":[{{"i":0,"keep":true,"thread_id":null,"new_thread_title":"","thread_type":"STANDARD",
 "category":"","sub_topic":"","headline":"<=90 chars","summary":"60-80 words, UPSC angle","key_points":["","",""],
-"prelims_facts":[],"gs_paper":"","syllabus_mapping":"","is_concluded":false,"is_current":true,"image_query":""}}]}}"""
+"prelims_facts":[],"gs_paper":"","syllabus_mapping":"","is_international":false,"constitutional_articles":[],
+"is_concluded":false,"is_current":true,"image_query":""}}]}}"""
     res = llm_json(prompt)
     out = []
     items_raw = res if isinstance(res, list) else res.get("items", [])
@@ -200,9 +217,14 @@ def refresh_expiry(t: dict) -> None:
     t["Expiry_Date"] = retention.expiry_label(start, t["Status"], retention.parse(t["End_Date"]))
 
 
-def upsert(items: list[dict], threads: dict[str, dict], today: dt.date) -> tuple[list[list], list[dict]]:
+def upsert(items: list[dict], threads: dict[str, dict], today: dt.date
+           ) -> tuple[list[list], list[dict], dict[str, list[dict]], list[dict]]:
+    """Returns (News_Log rows, video bundle items, records per section tab, Constitutional Article tags)."""
     news_rows, bundle = [], []
+    sect_records: dict[str, list[dict]] = {}
+    tags: list[dict] = []
     iso = today.isoformat()
+    ts = dt.datetime.now(IST).isoformat(timespec="seconds")
     for it in items:
         a = it["_art"]
         tid = it.get("thread_id")
@@ -233,13 +255,21 @@ def upsert(items: list[dict], threads: dict[str, dict], today: dt.date) -> tuple
         news_rows.append([a["id"], iso, tid, it.get("category", t["Category"]), it.get("sub_topic", ""),
                           it["headline"], it["summary"], kp, pf, it.get("gs_paper", ""),
                           it.get("syllabus_mapping", ""), a["source"], a["link"], "", iso])
+        section = sections.section_for(it)
         bundle.append({
             "news_id": a["id"], "thread_id": tid, "thread_title": t["Thread_Title"],
             "headline": it["headline"], "summary": it["summary"], "key_points": it.get("key_points", []),
             "prelims_facts": it.get("prelims_facts", []), "category": it.get("category", ""),
             "gs_paper": it.get("gs_paper", ""), "source": a["source"],
-            "image_query": (it.get("image_query") or "").strip(), "ongoing": t["Status"] == "ONGOING"})
-    return news_rows, bundle
+            "image_query": (it.get("image_query") or "").strip(), "ongoing": t["Status"] == "ONGOING",
+            "section": section, "video": SECTION_VIDEO[section], "recap": False})
+        sect_records.setdefault(section, []).append(sections.news_record(section, it, a, iso, ts))
+        for tag in it.get("constitutional_articles") or []:
+            if isinstance(tag, dict):
+                tags.append({"article": tag.get("article"), "title": str(tag.get("title") or ""),
+                             "news_id": a["id"], "news_headline": it["headline"],
+                             "news_note": str(tag.get("relevance") or ""), "source": a["source"], "link": a["link"]})
+    return news_rows, bundle, sect_records, tags
 
 
 # ----------------------------------------------------------------------------- lifecycle maintenance
@@ -259,8 +289,7 @@ def maintain_and_purge(sh, ws_t, ws_n, today: dt.date) -> None:
         news_thread_col = ws_n.col_values(3)  # Thread_ID column
         news_rows = [i + 1 for i, v in enumerate(news_thread_col) if i > 0 and v in expired]
         topic_rows = [i + 2 for i, tid in enumerate(threads) if tid in expired]
-        (OUT / "purge_log.json").write_text(json.dumps(
-            {"date": today.isoformat(), "threads": sorted(expired), "news_rows": len(news_rows)}, indent=2))
+        update_purge_log(threads=sorted(expired), news_rows=len(news_rows))
         if news_rows:
             delete_rows(sh, ws_n, news_rows)
         if topic_rows:
@@ -276,6 +305,15 @@ def main() -> int:
     sh = open_spreadsheet()
     ws_t = ensure_ws(sh, TOPIC_SHEET, TOPIC_HEADERS)
     ws_n = ensure_ws(sh, NEWS_SHEET, NEWS_HEADERS)
+    tabs = sections.ensure_section_tabs(sh)
+    try:
+        return run(sh, ws_t, ws_n, tabs, today)
+    finally:
+        if not PREVIEW:      # tidy the layout on EVERY update, including quiet days; never raises
+            sheet_format.format_all(sh)
+
+
+def run(sh, ws_t, ws_n, tabs: dict, today: dt.date) -> int:
     if PREVIEW:
         print("[preview] PREVIEW MODE: stories already used before are processed again; the Sheet will NOT be changed")
     else:
@@ -284,6 +322,8 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             print(f"[info] could not auto-share (set 'Anyone with link: Viewer' manually once): {e}")
         maintain_and_purge(sh, ws_t, ws_n, today)
+        sections.purge_old_articles(sh, tabs["ARTICLES"], tabs["LOG"], today)   # records older than 5 years
+        sections.dedupe_all(sh, tabs)
 
     threads = read_threads(ws_t)
     known_ids = set() if PREVIEW else set(ws_n.col_values(1))
@@ -308,19 +348,58 @@ def main() -> int:
 
     news_rows: list[list] = []
     bundle: list[dict] = []
+    sect_records: dict[str, list[dict]] = {}
+    tags: list[dict] = []
     for i in range(0, len(chosen), BATCH):
         batch_items = enrich_batch(chosen[i:i + BATCH], threads)
         # upsert per batch so brand-new threads are visible to the next batch (no duplicate threads)
-        rows, items = upsert(batch_items, threads, today)
+        rows, items, recs, tg = upsert(batch_items, threads, today)
         news_rows.extend(rows)
         bundle.extend(items)
+        tags.extend(tg)
+        for sec, r in recs.items():
+            sect_records.setdefault(sec, []).extend(r)
 
-    if news_rows and not PREVIEW:
+    if not news_rows:
+        bundle_path.write_text(json.dumps({"date": today.isoformat(), "sheet_url": sheet_url(sh), "items": []}))
+        print("[info] no exam-relevant new stories today; no videos")
+        return 0
+
+    # Video 3 - Constitutional Articles: tagged in today's news + a rotating pool of high-yield Articles
+    ts = dt.datetime.now(IST).isoformat(timespec="seconds")
+    try:
+        art_items, art_records = articles.build_article_items(
+            tags, sections.recent_articles(tabs["ARTICLES"], today), today, ts)
+    except Exception as e:  # noqa: BLE001 - the other three videos must not depend on this
+        print(f"[warn] could not build the Constitutional Articles video content: {e}")
+        log_event("error", where="articles", msg=str(e))
+        art_items, art_records = [], []
+    bundle.extend(art_items)
+    if art_records:
+        sect_records["ARTICLES"] = art_records
+
+    if not PREVIEW:
         ws_n.append_rows(news_rows, value_input_option="RAW")
         write_threads(ws_t, threads)
+        sections.write_records(tabs, sect_records)
+
+    # a video with too little new content is topped up with recent stories (not new Sheet rows)
+    counts = Counter(b["video"] for b in bundle)
+    need = {v: MIN_ITEMS_PER_VIDEO - counts[v] for v in (1, 2, 4) if counts[v] < MIN_ITEMS_PER_VIDEO}
+    if need:
+        recaps = sections.recap_items(ws_n, need, today, {b["news_id"] for b in bundle})
+        if recaps:
+            print(f"[info] topped up with {len(recaps)} recap item(s) for video(s) {sorted({r['video'] for r in recaps})}")
+        bundle.extend(recaps)
+    counts = Counter(b["video"] for b in bundle)
+    log_event("collected", news_items=len(news_rows), article_cards=len(art_items),
+              per_video={str(v): counts.get(v, 0) for v in (1, 2, 3, 4)})
+
     bundle_path.write_text(json.dumps({"date": today.isoformat(), "sheet_url": sheet_url(sh),
                                        "items": bundle}, ensure_ascii=False, indent=2))
-    print(f"[done] {len(news_rows)} items " + ("prepared (PREVIEW - Sheet unchanged)" if PREVIEW else "added") + f", {len(threads)} threads tracked")
+    print(f"[done] {len(news_rows)} items " + ("prepared (PREVIEW - Sheet unchanged)" if PREVIEW else "added")
+          + f", {len(art_items)} article card(s), {len(threads)} threads tracked; items per video: "
+          + ", ".join(f"V{v}={counts.get(v, 0)}" for v in (1, 2, 3, 4)))
     return 0
 
 
