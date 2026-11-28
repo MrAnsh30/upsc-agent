@@ -249,6 +249,7 @@ def main() -> int:
     links: dict[str, str] = {}
     thread_links: dict[str, str] = {}
     failures = 0
+    yt_blocked = False
     for meta in manifest["videos"]:
         rec = {
             "published_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -272,7 +273,9 @@ def main() -> int:
         if not link:
             print("[warn] no valid Sheet link could be built; captions will be published WITHOUT a link (never a broken one)")
 
-        if DO_YT and not meta.get("youtube_url"):
+        if DO_YT and yt_blocked and not meta.get("youtube_url"):
+            print(f"[skip] YouTube upload skipped for video {meta.get('video_number')}: the channel's daily upload limit was reached earlier in this run.")
+        elif DO_YT and not meta.get("youtube_url"):
             try:
                 rec["youtube_id"], actual = yt_upload(meta, manifest["sheet_url"])
                 rec["youtube_url"] = meta["youtube_url"] = f"https://www.youtube.com/shorts/{rec['youtube_id']}"
@@ -286,6 +289,11 @@ def main() -> int:
                 failures += 1
                 print(f"[error] YouTube upload failed: {e}")
                 log_event("error", where=f"youtube upload video {meta.get('video_number')}", msg=str(e)[:300])
+                if "uploadLimitExceeded" in str(e):     # an account cap, not a glitch: more attempts in this run cannot work
+                    yt_blocked = True
+                    print("[notice] YouTube says this channel reached its daily upload limit (this is NOT the API quota). Too many test "
+                          "uploads in 24 hours cause it. Wait ~24 hours, or verify the channel with a phone number at "
+                          "youtube.com/verify (usually raises the limit). Remaining YouTube uploads are skipped; Instagram continues.")
         if DO_IG and meta.get("needs_review"):
             print(f"[skip] Instagram NOT posted for '{meta['title'][:50]}': its script has unresolved checks - please review it on YouTube first.")
         elif DO_IG and not meta.get("instagram_url"):
