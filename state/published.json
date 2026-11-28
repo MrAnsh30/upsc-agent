@@ -83,5 +83,88 @@
     "youtube_url": "https://www.youtube.com/shorts/VaHB5rNrFlM",
     "instagram_id": "18429799348159106",
     "instagram_url": "https://www.instagram.com/reel/DgR6S8czp5v/"
+  },
+  {
+    "published_at": "2026-11-28T09:45:01+00:00",
+    "title": "Delimitation Bill 2051 & FSSAI Red Labels",
+    "video_number": 1,
+    "file": "output/videos/video_01.mp4",
+    "news_ids": [
+      "36c7914cb653",
+      "8d7c88f79227",
+      "6715bb66cdc9",
+      "f62f8971d27a",
+      "6c0a9d20995b"
+    ],
+    "thread_ids": [
+      "asha-workers-remuneration-and-institutio-97d6",
+      "front-of-pack-nutrition-labelling-and-fo-46a8",
+      "lok-sabha-delimitation-and-federal-repre-8387",
+      "thirupparankundram-deepathoon-dispute-an-a903"
+    ],
+    "youtube_id": "SONiX_7MORo",
+    "youtube_url": "https://www.youtube.com/shorts/SONiX_7MORo",
+    "instagram_id": "",
+    "instagram_url": ""
+  },
+  {
+    "published_at": "2026-11-28T09:45:03+00:00",
+    "title": "RBI CRR Changes and ISRO Analog Facility: GS3 Revision",
+    "video_number": 2,
+    "file": "output/videos/video_02.mp4",
+    "news_ids": [
+      "bf471075aad6",
+      "e45520eadfc9",
+      "013f5cfa30cf"
+    ],
+    "thread_ids": [
+      "indian-capital-markets-and-long-term-fin-77b2",
+      "isro-expansion-and-private-sector-partne-23ce",
+      "rbi-cash-reserve-ratio-maintenance-and-b-c3c5"
+    ],
+    "youtube_id": "z-BqpzrXSSI",
+    "youtube_url": "https://www.youtube.com/shorts/z-BqpzrXSSI",
+    "instagram_id": "18122344939778155",
+    "instagram_url": "https://www.instagram.com/reel/DgR9qCfyiFY/"
+  },
+  {
+    "published_at": "2026-11-28T09:45:59+00:00",
+    "title": "UPSC Revision: Articles 48A, 50, 51, and 51A",
+    "video_number": 3,
+    "file": "output/videos/video_03.mp4",
+    "news_ids": [
+      "art-12d0f07d3827",
+      "art-16cc2c5a80fa",
+      "art-7d629809128b",
+      "art-538493cfa05d"
+    ],
+    "thread_ids": [
+      "constitutional-articles"
+    ],
+    "youtube_id": "asG8uudUr3A",
+    "youtube_url": "https://www.youtube.com/shorts/asG8uudUr3A",
+    "instagram_id": "18345029638272787",
+    "instagram_url": "https://www.instagram.com/reel/DgR9xCthmzC/"
+  },
+  {
+    "published_at": "2026-11-28T09:46:54+00:00",
+    "title": "India-Bangladesh Ties and LUPEX Lunar Mission Updates",
+    "video_number": 4,
+    "file": "output/videos/video_04.mp4",
+    "news_ids": [
+      "9fafe89b7a98",
+      "d4d07a519cf1",
+      "67d50b8bd448",
+      "c625d046fbbc"
+    ],
+    "thread_ids": [
+      "antarctic-ozone-layer-monitoring-and-mon-d874",
+      "india-bangladesh-diplomatic-relations-an-a4cd",
+      "isro-expansion-and-private-sector-partne-23ce"
+    ],
+    "youtube_id": "tTTZIr8T00M",
+    "youtube_url": "https://www.youtube.com/shorts/tTTZIr8T00M",
+    "instagram_id": "18086175770721365",
+    "instagram_url": "https://www.instagram.com/reel/DgR968ORmtN/"
   }
 ]
