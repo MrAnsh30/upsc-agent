@@ -78,5 +78,88 @@
     "youtube_url": "",
     "instagram_id": "18112622390218367",
     "instagram_url": "https://www.instagram.com/reel/DgThPhoOla8/"
+  },
+  {
+    "published_at": "2026-11-29T08:01:51+00:00",
+    "title": "CAG Audits & Lok Sabha Delimitation Bills for UPSC GS",
+    "video_number": 1,
+    "file": "output/videos/video_01.mp4",
+    "news_ids": [
+      "6f59e823ede2",
+      "a669b87857a4",
+      "af011d5d2792",
+      "abb09da7c8c8",
+      "e6e5bbdd2194"
+    ],
+    "thread_ids": [
+      "cag-audits-institutional-reforms-and-pub-51a4",
+      "indian-monsoon-dynamics-and-climate-vari-d781",
+      "lok-sabha-delimitation-and-federal-repre-8387",
+      "uttar-pradesh-mafia-designation-and-lega-11cd"
+    ],
+    "youtube_id": "",
+    "youtube_url": "",
+    "instagram_id": "18140858533645458",
+    "instagram_url": "https://www.instagram.com/reel/DgUWvuiBQ7H/"
+  },
+  {
+    "published_at": "2026-11-29T08:03:49+00:00",
+    "title": "ISRO Mission ANTARIKSH and US AI Chip Export Rules Revision",
+    "video_number": 2,
+    "file": "output/videos/video_02.mp4",
+    "news_ids": [
+      "e45520eadfc9",
+      "013f5cfa30cf",
+      "26cfb2b5bc2a"
+    ],
+    "thread_ids": [
+      "indian-capital-markets-and-long-term-fin-77b2",
+      "isro-expansion-and-private-sector-partne-23ce",
+      "us-export-controls-on-advanced-ai-chips--57f5"
+    ],
+    "youtube_id": "",
+    "youtube_url": "",
+    "instagram_id": "18003737850032533",
+    "instagram_url": "https://www.instagram.com/reel/DgUW3Y9gPIq/"
+  },
+  {
+    "published_at": "2026-11-29T08:04:42+00:00",
+    "title": "Delimitation in Border Regions and National Security for UPSC",
+    "video_number": 3,
+    "file": "output/videos/video_03.mp4",
+    "news_ids": [
+      "c16562e5cd28"
+    ],
+    "thread_ids": [
+      "lok-sabha-delimitation-and-federal-repre-8387"
+    ],
+    "youtube_id": "",
+    "youtube_url": "",
+    "instagram_id": "18076183847494674",
+    "instagram_url": "https://www.instagram.com/reel/DgUW9zcJtPl/"
+  },
+  {
+    "published_at": "2026-11-29T08:05:35+00:00",
+    "title": "U.S. Tariffs, Bangladesh Orders, Ozone Hole, Taiwan Nuclear Policy, Venezuela Oil Shift",
+    "video_number": 4,
+    "file": "output/videos/video_04.mp4",
+    "news_ids": [
+      "2cedebdeda4c",
+      "9fafe89b7a98",
+      "67d50b8bd448",
+      "b15b9d550bfe",
+      "9c2bd36fcdfb"
+    ],
+    "thread_ids": [
+      "antarctic-ozone-hole-trends-and-montreal-7760",
+      "india-bangladesh-diplomatic-relations-an-a4cd",
+      "india-us-bilateral-trade-agreement-and-t-c922",
+      "taiwan-nuclear-energy-policy-and-referen-bf30",
+      "us-venezuela-political-shift-and-oil-dip-ba1c"
+    ],
+    "youtube_id": "",
+    "youtube_url": "",
+    "instagram_id": "18112136273204015",
+    "instagram_url": "https://www.instagram.com/reel/DgUXEh2SZvK/"
   }
 ]
