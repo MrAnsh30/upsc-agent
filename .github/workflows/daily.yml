@@ -5,8 +5,12 @@ on:
     - cron: "30 0 * * *"      # 00:30 UTC = 06:00 IST (GitHub may delay scheduled runs by 10-60+ min)
   workflow_dispatch:           # manual "Run workflow" button for testing
     inputs:
+      bootstrap_drive:
+        description: "First-time setup: only create the Google Drive folder + the 5 PDFs (no videos, no uploads), then stop"
+        type: boolean
+        default: false
       preview:
-        description: "Preview: rebuild videos from today's stories WITHOUT changing the Sheet (tick for tests)"
+        description: "Preview: rebuild videos from today's stories WITHOUT changing stored data or Drive (tick for tests)"
         type: boolean
         default: false
       upload_youtube:
@@ -37,7 +41,7 @@ on:
         default: "10"
 
 permissions:
-  contents: write              # used to save state/published.json + the keep-alive commit
+  contents: write              # used to save state/ + data/ (stored days, cycle, Drive file IDs) and the keep-alive commit
 
 concurrency:
   group: upsc-daily
@@ -48,8 +52,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-      SHEET_ID: ${{ secrets.SHEET_ID }}
+      DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+      DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+      DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+      DRIVE_FOLDER_NAME: ${{ vars.DRIVE_FOLDER_NAME || 'UPSC Current Affairs' }}
+      DRIVE_PUBLIC_LINK: ${{ vars.DRIVE_PUBLIC_LINK || '1' }}   # 1 = "anyone with the link can view" on the folder and PDFs
+      CYCLE_MODE: ${{ vars.CYCLE_MODE || 'tumbling' }}          # tumbling = Day 1-5 then clear; sliding = always the last 5 days
+      WINDOW_DAYS: "5"
+      ARCHIVE_OLD_CYCLES: ${{ vars.ARCHIVE_OLD_CYCLES || '0' }} # 1 = copy the old PDFs into Drive/Archive before a reset
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -62,10 +72,10 @@ jobs:
       CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
       CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
       # optional knobs
-      MAX_ITEMS: "24"            # stories picked per day; they feed 4 themed videos
+      MAX_ITEMS: "150"           # most stories summarised per run (every story is still stored; extras are summarised next run)
+      ITEMS_PER_BATCH: "6"
       MAX_VIDEOS: ${{ github.event.inputs.max_videos || '4' }}   # V1 GS1+GS2, V2 GS3+GS4, V3 Important Articles & Editorials, V4 International Relations
       ITEMS_PER_VIDEO: "5"       # about 5 items fill a 1-2 minute video; a video with fewer than 3 is topped up with recap stories
-      SHEET_PUBLIC_URL: ${{ vars.SHEET_PUBLIC_URL }}   # optional: your own short link to the Sheet (repo Variables); empty = use the Sheet's own link
       YT_PRIVACY: ${{ github.event.inputs.privacy || 'private' }}   # the daily run uploads as PRIVATE; to go public change 'private' here to 'public'
       PYTHONUNBUFFERED: "1"
       GEMINI_MODEL: "gemini-3.5-flash-lite"
@@ -97,16 +107,23 @@ jobs:
       - name: Install Python deps
         run: pip install -r requirements.txt
 
-      - name: 1) Fetch, cluster, update Master Sheet, purge expired
+      - name: 0) First-time setup - create the Drive folder + 5 PDFs only
+        if: github.event.inputs.bootstrap_drive == 'true'
+        run: python fetch_and_cluster.py --bootstrap
+
+      - name: 1) Capture all stories, file them, rebuild the 5 PDFs, upload to Drive
+        if: github.event.inputs.bootstrap_drive != 'true'
         run: python fetch_and_cluster.py
 
       - name: 2) Generate 4 short videos, 1-2 minutes each (Hindi voice-over)
+        if: github.event.inputs.bootstrap_drive != 'true'
         run: python video_generator.py
 
       - name: 3) Upload to YouTube Shorts + Instagram Reels
+        if: github.event.inputs.bootstrap_drive != 'true'
         run: python uploader.py
 
-      - name: 4) Delete videos older than 10 days (never touches the Sheet)
+      - name: 4) Delete videos older than 10 days (never touches the Drive PDFs)
         if: always()
         run: python cleanup.py
 
@@ -124,15 +141,16 @@ jobs:
             output/*.json
             output/*.jsonl
             output/*.md
+            output/pdf/*.pdf
           retention-days: 3
 
       - name: Save state + keep-alive commit
         if: always()
         run: |
-          mkdir -p state && date -u +"%Y-%m-%dT%H:%M:%SZ" > state/last_run.txt
+          mkdir -p state data && date -u +"%Y-%m-%dT%H:%M:%SZ" > state/last_run.txt
           git config user.name  "upsc-agent[bot]"
           git config user.email "upsc-agent@users.noreply.github.com"
-          git add state/
+          git add state/ data/
           git commit -m "chore: save state" || echo "nothing to commit"
           git pull --rebase || true
           git push || true

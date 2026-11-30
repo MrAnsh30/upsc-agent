@@ -6,8 +6,7 @@ Deletes, for every expired record in state/published.json:
   * the Instagram Reel         (Graph API  DELETE /{media-id}; needs the instagram_manage_contents permission)
   * the local video file       (plus any leftover local .mp4 / temp audio older than N days)
 
-It NEVER deletes or clears the Google Sheet. The only thing it touches there is the video-link cell of rows
-whose video was just removed, so students don't click a dead link (the row itself stays forever).
+It never touches the Drive PDFs: those are managed by the 5-day cycle (cycle.py / fetch_and_cluster.py).
 
 Safe by design: a record is kept (and retried every day) until every platform confirms the deletion.
 Set CLEANUP_DRY_RUN=1 to only print what would be deleted.
@@ -22,7 +21,7 @@ from pathlib import Path
 import requests
 
 import state_store
-from common import NEWS_SHEET, OUT, ROOT, TOPIC_SHEET, env, open_spreadsheet
+from common import OUT, ROOT, env
 
 DAYS = int(env("VIDEO_RETENTION_DAYS", "10"))
 DRY = env("CLEANUP_DRY_RUN", "0") == "1"
@@ -101,31 +100,11 @@ def sweep_local(now: dt.datetime) -> None:
                 shutil.rmtree(d, ignore_errors=True)
 
 
-# ----------------------------------------------------------------------------- sheet (links only, never rows)
-def mark_links_removed(removed_urls: set[str]) -> None:
-    if not removed_urls:
-        return
-    from gspread.utils import rowcol_to_a1
-
-    sh = open_spreadsheet()
-    ws_n, ws_t = sh.worksheet(NEWS_SHEET), sh.worksheet(TOPIC_SHEET)
-    msg = "Video expired and removed"   # no day count: test runs use 0 days, which would read oddly
-    for ws, col_name in ((ws_n, "Related_Video_URL"), (ws_t, "Latest_Video_URL")):
-        col = ws.row_values(1).index(col_name) + 1
-        vals = ws.col_values(col)
-        updates = [{"range": rowcol_to_a1(i + 1, col), "values": [[msg]]}
-                   for i, v in enumerate(vals) if i > 0 and v in removed_urls]
-        if updates:
-            ws.batch_update(updates, value_input_option="RAW")
-            print(f"[sheet] {ws.title}: {len(updates)} link cell(s) marked as removed (rows kept)")
-
-
 # ----------------------------------------------------------------------------- main
 def main() -> int:
     now = utcnow()
     records = state_store.load()
     keep: list[dict] = []
-    removed_urls: set[str] = set()
     failures = 0
     manual: list[str] = []
     print(f"[info] {len(records)} published record(s); deleting those older than {DAYS} days"
@@ -146,7 +125,6 @@ def main() -> int:
         if rec.get("youtube_id") and not ONLY_IG:
             try:
                 yt_delete(rec["youtube_id"])
-                removed_urls.add(rec["youtube_url"])
                 rec["youtube_id"] = ""
                 print("      YouTube: deleted")
             except Exception as e:  # noqa: BLE001
@@ -155,7 +133,6 @@ def main() -> int:
         if rec.get("instagram_id"):
             try:
                 ig_delete(rec["instagram_id"])
-                removed_urls.add(rec["instagram_url"])
                 rec["instagram_id"] = ""
                 print("      Instagram: deleted")
             except IGRefused as e:
@@ -178,10 +155,6 @@ def main() -> int:
         state_store.save(keep)
         if not ONLY_IG:
             sweep_local(now)
-        try:
-            mark_links_removed(removed_urls)
-        except Exception as e:  # noqa: BLE001 - a Sheet hiccup must never undo the deletions
-            print(f"[warn] could not update link cells in the Sheet: {e}")
     if manual:
         print(f"[summary] {len(manual)} Instagram Reel(s) must be deleted by hand: " + ", ".join(manual))
     return 1 if (failures or manual) else 0     # a red run = GitHub e-mails you

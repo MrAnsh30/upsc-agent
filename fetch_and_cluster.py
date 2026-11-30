@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Script 1 — Fetch -> triage -> summarise & cluster -> update Master Google Sheet -> purge expired.
+"""Script 1 - Capture ALL current affairs -> classify + summarise -> day file in data/ -> rebuild 5 PDFs -> upload to Drive.
 
-Writes output/bundle.json for the video stage (only NEW items from this run).
+Every story from every feed is stored (nothing is dropped silently): exam-relevant ones go to exactly one of GS1, GS2, GS3,
+GS4 or Newspaper Article with a short own-words summary; the rest go to an "Other stories" headline index; stories the model
+could not summarise are stored as "needs summary" (headline + link) and retried on the next run.
+Writes output/bundle.json (for the video stage) and output/coverage.json (for the final report).
+
+    python fetch_and_cluster.py              # normal daily run
+    python fetch_and_cluster.py --bootstrap  # only create the Drive folder + 5 PDFs from what is stored (first-time setup)
 """
 from __future__ import annotations
 
@@ -10,38 +16,42 @@ import html
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 
 import feedparser
 import requests
 
+import cycle
+import drive_store
+import pdf_builder
 import retention
-import sections
-import sheet_format
-from common import (IST, NEWS_HEADERS, NEWS_SHEET, OUT, SECTION_VIDEO, TOPIC_HEADERS, TOPIC_SHEET, delete_rows,
-                    ensure_ws, env, llm_json, log_event, open_spreadsheet, sha, sheet_url, slugify,
-                    today_ist, update_purge_log)
+import store
+from common import IST, OUT, env, llm_json, log_event, sha, slugify, today_ist
 
-# Verify these URLs once; feeds occasionally move. Failed feeds are skipped, not fatal.
+# Verify these URLs once; feeds occasionally move. Failed feeds are skipped (and shown in the report), not fatal.
 FEEDS = [
     ("The Hindu", "https://www.thehindu.com/news/national/feeder/default.rss"),
     ("The Hindu", "https://www.thehindu.com/news/international/feeder/default.rss"),
     ("The Hindu", "https://www.thehindu.com/business/Economy/feeder/default.rss"),
     ("The Hindu", "https://www.thehindu.com/sci-tech/science/feeder/default.rss"),
     ("The Hindu", "https://www.thehindu.com/opinion/editorial/feeder/default.rss"),
+    ("The Hindu", "https://www.thehindu.com/opinion/lead/feeder/default.rss"),
+    ("The Hindu", "https://www.thehindu.com/news/states/feeder/default.rss"),
     ("Indian Express", "https://indianexpress.com/section/india/feed/"),
     ("Indian Express", "https://indianexpress.com/section/world/feed/"),
     ("Indian Express", "https://indianexpress.com/section/explained/feed/"),
+    ("Indian Express", "https://indianexpress.com/section/opinion/feed/"),
     ("PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
 ]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; UPSC-CA-Agent/1.0)"}
 LOOKBACK_HOURS = int(env("LOOKBACK_HOURS", "30"))
-PREVIEW = env("PREVIEW_MODE", "0") == "1"   # rebuild videos from today's stories WITHOUT touching the Sheet
-STALE_ARTICLE_DAYS = int(env("STALE_ARTICLE_DAYS", "21"))  # drop stories whose page says they are older than this
-MAX_ITEMS = int(env("MAX_ITEMS", "24"))                  # 4 videos x ~5 items + room for ones that are dropped
-MIN_ITEMS_PER_VIDEO = int(env("MIN_ITEMS_PER_VIDEO", "3"))   # a video with less is topped up with recap items
-BATCH = 6
-RUNNING_LOG_CAP = 40_000  # Google Sheets cell limit is 50,000 chars
+PREVIEW = env("PREVIEW_MODE", "0") == "1"   # rebuild videos WITHOUT changing stored data or Drive
+STALE_ARTICLE_DAYS = int(env("STALE_ARTICLE_DAYS", "21"))
+MAX_ITEMS = int(env("MAX_ITEMS", "150"))                  # most stories sent to the model per run; the rest are stored as "needs summary"
+ITEMS_PER_BATCH = int(env("ITEMS_PER_BATCH", "6"))
+TEXT_FETCH_MAX = int(env("TEXT_FETCH_MAX", "60"))         # page-text lookups per run (context for the model only)
+MIN_ITEMS_PER_VIDEO = int(env("MIN_ITEMS_PER_VIDEO", "3"))
+TOPIC_KEEP_DAYS = 120
 
 CATEGORIES = ["Polity & Governance", "Economy", "International Relations", "Environment & Ecology",
               "Science & Technology", "Internal Security & Defence", "Social Issues & Welfare",
@@ -53,16 +63,21 @@ def clean(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 
-def fetch_articles() -> list[dict]:
+def fetch_articles() -> tuple[list[dict], dict[str, dict]]:
+    """All fresh stories from every feed, plus per-feed counts: returned (usable entries), dup_title (same title already
+    taken from another feed) and failed (feed could not be read)."""
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=LOOKBACK_HOURS)
-    arts, seen = [], set()
+    arts, seen, cov = [], set(), {}
     for source, url in FEEDS:
+        c = cov.setdefault(url, {"source": source, "returned": 0, "dup_title": 0, "dup_seen": 0, "stale": 0, "filed": 0, "failed": False})
         try:
             r = requests.get(url, headers=UA, timeout=25)
             r.raise_for_status()
             feed = feedparser.parse(r.content)
         except Exception as e:  # noqa: BLE001
             print(f"[warn] feed failed {url}: {e}")
+            c["failed"] = True
+            log_event("error", where=f"feed {url}", msg=str(e)[:200])
             continue
         for e in feed.entries:
             link, title = (e.get("link") or "").strip(), clean(e.get("title", ""))
@@ -71,29 +86,17 @@ def fetch_articles() -> list[dict]:
             ts = e.get("published_parsed") or e.get("updated_parsed")
             if ts and dt.datetime(*ts[:6], tzinfo=dt.timezone.utc) < cutoff:
                 continue
+            c["returned"] += 1
             key = re.sub(r"[^a-z0-9]", "", title.lower())
             if key in seen:
+                c["dup_title"] += 1
                 continue
             seen.add(key)
-            arts.append({"id": sha(link), "source": source, "title": title, "link": link,
+            arts.append({"id": sha(link), "source": source, "title": title, "link": link, "feed": url,
                          "published": dt.datetime(*ts[:6]).strftime("%Y-%m-%d") if ts else "",
                          "snippet": clean(e.get("summary", ""))[:500]})
-    print(f"[info] fetched {len(arts)} fresh articles")
-    return arts
-
-
-def interleave(arts: list[dict]) -> list[dict]:
-    """Round-robin across sources so one noisy feed can't crowd out PIB / editorials."""
-    by_src: dict[str, list[dict]] = {}
-    for a in arts:
-        by_src.setdefault(a["source"], []).append(a)
-    out, i = [], 0
-    while i < max((len(v) for v in by_src.values()), default=0):
-        for lst in by_src.values():
-            if i < len(lst):
-                out.append(lst[i])
-        i += 1
-    return out
+    print(f"[info] fetched {len(arts)} fresh articles from {len(FEEDS)} feeds")
+    return arts, cov
 
 
 def article_info(url: str) -> tuple[str, str]:
@@ -108,289 +111,283 @@ def article_info(url: str) -> tuple[str, str]:
         return "", ""
 
 
-# ----------------------------------------------------------------------------- LLM stages
-def triage(arts: list[dict]) -> list[dict]:
-    pool = interleave(arts)[:150]
-    lines = "\n".join(f"{i}|{a['source']}|{a['published']}|{a['title']}|{a['snippet'][:140]}" for i, a in enumerate(pool))
-    prompt = f"""You are a UPSC CSE current-affairs editor. From the list below pick the items most useful
-for UPSC Prelims + Mains (GS1-4, Essay). Skip sports results, crime, celebrity news, routine stock moves,
-local-politics trivia, advertorials. Prefer policy, governance, schemes, international relations, economy
-data/reforms, environment, science & tech, security, court judgments, reports/indices, analytical editorials.
-Pick only one item per event. Today is {today_ist().isoformat()}: skip stories that look like old news, archive
-pieces or re-listed articles about events from an earlier year.
-The items feed FOUR videos, so keep a spread instead of the top scores only. Aim for about: 4-5 on polity, governance,
-social justice, society, history or geography (GS1/GS2); 4-5 on economy, environment, science & tech or security (GS3);
-1-2 on ethics/integrity/administration (GS4) if any exist; 4-5 on international relations or world news (India's ties,
-UN, BRICS, QUAD, G20, geopolitics); and 4-5 IMPORTANT NEWSPAPER ARTICLES - editorials, opinion/analysis pieces and
-explainers (e.g. from The Hindu editorial page or Indian Express Explained) that a UPSC aspirant should read.
-Return JSON: {{"selected":[{{"i":<index>,"score":<1-10>}}]}} with at most {MAX_ITEMS} items, score >= 6 only.
-
-ITEMS (index|source|published|title|snippet):
-{lines}"""
-    res = llm_json(prompt)
-    sel_raw = res if isinstance(res, list) else res.get("selected", [])
-    sel = sorted(sel_raw, key=lambda x: -int(x.get("score", 0)))[:MAX_ITEMS]
-    return [pool[s["i"]] for s in sel if isinstance(s.get("i"), int) and 0 <= s["i"] < len(pool)]
-
-
-def enrich_batch(batch: list[dict], threads: dict[str, dict]) -> list[dict]:
-    active = sorted(
-        (t for t in threads.values()
-         if t["Status"] == "ONGOING" or (today_ist() - (retention.parse(t["Last_Update"]) or today_ist())).days < 120),
-        key=lambda t: t["Last_Update"], reverse=True)[:250]
-    thread_list = "\n".join(f"{t['Thread_ID']} | {t['Thread_Title']} | {t['Type']}" for t in active) or "(none yet)"
+# ----------------------------------------------------------------------------- LLM stage
+def classify_batch(batch: list[dict], topics: dict[str, dict]) -> list[dict]:
+    active = sorted(topics.items(), key=lambda kv: kv[1]["last"], reverse=True)[:250]
+    thread_list = "\n".join(f"{k} | {v['title']}" for k, v in active) or "(none yet)"
     arts = "\n\n".join(
-        f"[{i}] SOURCE: {a['source']} | PUBLISHED: {a['published']} | PAGE DATE: {a.get('page_date') or 'unknown'}\nTITLE: {a['title']}\nSNIPPET: {a['snippet']}\nTEXT: {a.get('text', '')}"
-        for i, a in enumerate(batch))
-    prompt = f"""You build UPSC revision notes. For each article decide if it is exam-relevant and produce notes
-in YOUR OWN WORDS (never copy sentences from the source).
+        f"[{i}] SOURCE: {a['source']} | PUBLISHED: {a['published']} | PAGE DATE: {a.get('page_date') or 'unknown'}\n"
+        f"TITLE: {a['title']}\nSNIPPET: {a['snippet']}\nTEXT: {a.get('text', '')}" for i, a in enumerate(batch))
+    prompt = f"""You build UPSC revision notes. For EVERY article below decide where it is filed and, if it is useful for
+the UPSC syllabus, write short notes in YOUR OWN WORDS (never copy sentences from the source).
+
+FILING - choose exactly one value for "file":
+- GS1: Indian heritage and culture, history, society, geography.
+- GS2: polity, governance, constitution, social justice, welfare, health, education, and ALL international relations
+  (India's ties, UN, BRICS, QUAD, G20, geopolitics, world affairs of exam relevance).
+- GS3: economy, agriculture, environment and ecology, science and technology, internal security and defence, disaster management.
+- GS4: ethics, integrity, aptitude, public-administration values, case-study style stories.
+- NEWSPAPER: editorials, opinion/analysis pieces and explainers (they argue, analyse or explain an issue rather than report news).
+- OTHER: not useful for the UPSC syllabus (sports results, crime, celebrity, routine local news, advertorials). For OTHER give
+  only i, file and exam_relevant=false - no notes.
+Each article gets ONE file. Set is_international=true if it is mainly about another country, a multilateral body or India's
+foreign relations (even when file is NEWSPAPER).
 
 RULES
-- Reuse an EXISTING thread if the article continues the same story/conflict/policy/scheme/issue. Thread titles
-  must be broad and durable (e.g. "Russia-Ukraine War", "Manipur Ethnic Violence", "GST Rate Rationalisation"),
-  never date-specific.
-- If no existing thread fits, set thread_id=null and give new_thread_title.
-- thread_type: LONG_RUNNING for wars, conflicts, crises, multi-month negotiations/sagas; else STANDARD.
-- is_concluded=true ONLY for a definitive end (final peace treaty signed, law fully repealed/implemented,
-  event completed). A ceasefire, pause or talks is NOT conclusion.
+- Reuse an EXISTING thread if the article continues the same story/issue; otherwise thread_id=null plus new_thread_title
+  (broad, durable titles such as "Russia-Ukraine War", never date-specific).
 - category must be one of: {json.dumps(CATEGORIES)}
-- gs_paper one of GS1, GS2, GS3, GS4, Prelims. syllabus_mapping like "GS2 - International Relations: India and neighbourhood".
-  (GS1 = society, history, culture, geography; GS2 = polity, governance, social justice; GS3 = economy, environment,
-  science & tech, security, disaster management; GS4 = ethics, integrity, aptitude, public administration values.)
-- is_international=true if the story is mainly about another country, a multilateral body or grouping (UN, BRICS, QUAD,
-  G20, SCO, WTO ...), a treaty, or India's bilateral/multilateral relations; otherwise false.
-- is_editorial=true if the piece is an editorial, an opinion/analysis article or an explainer (it argues, analyses or explains
-  an issue) rather than a straight news report; otherwise false. Such pieces are shown in the "Important Articles" video.
-- image_query: 2-4 words for something you can really PHOTOGRAPH that clearly shows THIS story - a building, place,
-  landscape, weather, object or crowd (e.g. "Supreme Court of India building", "satellite image cyclone",
-  "Delhi smog India Gate", "electronic voting machine"). Never abstract ideas (diplomacy, summit, climate change,
-  vulnerability, relations). If nothing concrete fits, use an EMPTY string "" - a plain background is better than a wrong photo.
-- ACCURACY: use only facts that appear in the article text/snippet. Keep every qualifier (proposed vs approved,
-  permitted vs mandatory, "only for X", "according to a report"). Never turn a limited or optional rule into a general one.
+- syllabus_mapping like "GS2 - International Relations: India and neighbourhood".
+- image_query: 2-4 words for something concrete you can photograph that shows THIS story, or "" if nothing fits.
+- ACCURACY: use only facts in the article text/snippet. Keep every qualifier (proposed vs approved, "according to a report").
   Do not add outside facts, names, numbers or results.
-- FRESHNESS: today is {today_ist().isoformat()}. Set is_current=false if the article mainly describes events from an
-  earlier year (an old election, an old decision) rather than a fresh development; otherwise true.
+- FRESHNESS: today is {today_ist().isoformat()}. Set is_current=false if the article mainly describes events from an earlier
+  year rather than a fresh development.
 
-EXISTING ACTIVE THREADS (id | title | type):
+EXISTING THREADS (id | title):
 {thread_list}
 
 ARTICLES:
 {arts}
 
-Return JSON: {{"items":[{{"i":0,"keep":true,"thread_id":null,"new_thread_title":"","thread_type":"STANDARD",
-"category":"","sub_topic":"","headline":"<=90 chars","summary":"60-80 words, UPSC angle","key_points":["","",""],
-"prelims_facts":[],"gs_paper":"","syllabus_mapping":"","is_international":false,"is_editorial":false,
-"is_concluded":false,"is_current":true,"image_query":""}}]}}"""
+Return JSON: {{"items":[{{"i":0,"file":"GS2","exam_relevant":true,"thread_id":null,"new_thread_title":"","category":"",
+"sub_topic":"","headline":"<=90 chars","summary":"60-80 words, UPSC angle","key_points":["","",""],"prelims_facts":[],
+"gs_paper":"","syllabus_mapping":"","is_international":false,"is_editorial":false,"is_current":true,"image_query":""}}]}}"""
     res = llm_json(prompt)
+    items = res if isinstance(res, list) else res.get("items", [])
     out = []
-    items_raw = res if isinstance(res, list) else res.get("items", [])
-    for it in items_raw:
+    for it in items:
         i = it.get("i")
-        if isinstance(i, int) and 0 <= i < len(batch) and it.get("keep") and it.get("is_current", True) is not False and it.get("headline") and it.get("summary"):
+        if isinstance(i, int) and 0 <= i < len(batch):
             it["_art"] = batch[i]
             out.append(it)
     return out
 
 
-# ----------------------------------------------------------------------------- sheet <-> dict helpers
-def read_threads(ws) -> dict[str, dict]:
-    vals = ws.get_all_values()
-    threads = {}
-    for row in vals[1:]:
-        row = row + [""] * (len(TOPIC_HEADERS) - len(row))
-        t = dict(zip(TOPIC_HEADERS, row))
-        if t["Thread_ID"]:
-            t["Update_Count"] = int(t["Update_Count"] or 0)
-            threads[t["Thread_ID"]] = t
-    return threads
+def assign_thread(it: dict, topics: dict) -> None:
+    tid = it.get("thread_id")
+    if tid in topics:
+        it["_thread_id"], it["_thread_title"] = tid, topics[tid]["title"]
+        return
+    title = (it.get("new_thread_title") or it.get("headline") or "").strip() or "Misc"
+    tid = f"{slugify(title)[:40]}-{sha(title, 4)}"
+    it["_thread_id"], it["_thread_title"] = tid, topics.get(tid, {}).get("title", title)
 
 
-def write_threads(ws, threads: dict[str, dict]) -> None:
-    rows = [[t[h] for h in TOPIC_HEADERS] for t in threads.values()]
-    if rows:
-        ws.update(values=rows, range_name="A2", value_input_option="RAW")
+# ----------------------------------------------------------------------------- video bundle
+def bundle_item(r: dict, recap: bool = False) -> dict | None:
+    v = store.video_for(r)
+    if v is None or r.get("status") != "ok" or not r.get("summary"):
+        return None
+    sec = "EDITORIAL" if r["section"] == "NEWSPAPER" else ("IR" if v == 4 else r["section"])   # names the video stage understands
+    return {"news_id": r["id"], "thread_id": r.get("thread_id") or r["id"], "thread_title": r.get("thread_title") or r["title"],
+            "headline": r.get("headline") or r["title"], "summary": r["summary"], "key_points": r.get("key_points", []),
+            "prelims_facts": r.get("prelims_facts", []), "category": r.get("category", ""),
+            "gs_paper": r["section"] if r["section"].startswith("GS") else "", "source": r["source"],
+            "image_query": r.get("image_query", ""), "ongoing": True, "section": sec, "video": v, "recap": recap}
 
 
-def refresh_expiry(t: dict) -> None:
-    start = retention.parse(t["Start_Date"]) or today_ist()
-    t["Expiry_Date"] = retention.expiry_label(start, t["Status"], retention.parse(t["End_Date"]))
+def recap_items(need: dict[int, int], exclude: set[str]) -> list[dict]:
+    """Recent stored stories (this cycle) used to top a thin video up. Flagged recap so old video links stay untouched."""
+    got: dict[int, int] = defaultdict(int)
+    out: list[dict] = []
+    for day in reversed(store.load_days()):
+        for r in day.get("records", []):
+            b = bundle_item(r, recap=True)
+            if not b or r["id"] in exclude or got[b["video"]] >= need.get(b["video"], 0):
+                continue
+            got[b["video"]] += 1
+            out.append(b)
+    return out
 
 
-def upsert(items: list[dict], threads: dict[str, dict], today: dt.date
-           ) -> tuple[list[list], list[dict], dict[str, list[dict]]]:
-    """Returns (News_Log rows, video bundle items, records per section tab)."""
-    news_rows, bundle = [], []
-    sect_records: dict[str, list[dict]] = {}
-    iso = today.isoformat()
-    ts = dt.datetime.now(IST).isoformat(timespec="seconds")
-    for it in items:
-        a = it["_art"]
-        tid = it.get("thread_id")
-        if tid not in threads:
-            title = (it.get("new_thread_title") or it["headline"]).strip()
-            tid = f"{slugify(title)[:40]}-{sha(title, 4)}"
-            if tid not in threads:
-                threads[tid] = {
-                    "Thread_ID": tid, "Thread_Title": title, "Category": it.get("category", ""),
-                    "GS_Paper": it.get("gs_paper", ""), "Syllabus_Mapping": it.get("syllabus_mapping", ""),
-                    "Type": "LONG_RUNNING" if it.get("thread_type") == "LONG_RUNNING" else "STANDARD",
-                    "Status": "ONGOING", "Start_Date": iso, "Last_Update": iso, "End_Date": "",
-                    "Expiry_Date": "", "Update_Count": 0, "Running_Log": "", "Latest_Video_URL": ""}
-        t = threads[tid]
-        line = f"[{iso}] {it['headline']}"
-        log = (t["Running_Log"] + "\n" + line).strip()
-        while len(log) > RUNNING_LOG_CAP:  # drop oldest lines
-            log = log.split("\n", 1)[1]
-        t.update(Running_Log=log, Last_Update=iso, Update_Count=t["Update_Count"] + 1)
-        if it.get("is_concluded"):
-            t.update(Status="ENDED", End_Date=iso)
-        elif t["Status"] == "ENDED":  # fresh development -> reopen
-            t.update(Status="ONGOING", End_Date="")
-        refresh_expiry(t)
-
-        kp = " | ".join(it.get("key_points", []))
-        pf = " | ".join(it.get("prelims_facts", []))
-        news_rows.append([a["id"], iso, tid, it.get("category", t["Category"]), it.get("sub_topic", ""),
-                          it["headline"], it["summary"], kp, pf, it.get("gs_paper", ""),
-                          it.get("syllabus_mapping", ""), a["source"], a["link"], "", iso])
-        section = sections.section_for(it)
-        bundle.append({
-            "news_id": a["id"], "thread_id": tid, "thread_title": t["Thread_Title"],
-            "headline": it["headline"], "summary": it["summary"], "key_points": it.get("key_points", []),
-            "prelims_facts": it.get("prelims_facts", []), "category": it.get("category", ""),
-            "gs_paper": it.get("gs_paper", ""), "source": a["source"],
-            "image_query": (it.get("image_query") or "").strip(), "ongoing": t["Status"] == "ONGOING",
-            "section": section, "video": SECTION_VIDEO[section], "recap": False})
-        sect_records.setdefault(section, []).append(sections.news_record(section, it, a, iso, ts))
-    return news_rows, bundle, sect_records
-
-
-# ----------------------------------------------------------------------------- lifecycle maintenance
-def maintain_and_purge(sh, ws_t, ws_n, today: dt.date) -> None:
-    threads = read_threads(ws_t)
-    changed = False
-    for t in threads.values():  # auto-close stale threads
-        last = retention.parse(t["Last_Update"]) or today
-        if retention.should_autoclose(t["Type"], t["Status"], last, today):
-            t.update(Status="ENDED", End_Date=last.isoformat())
-            changed = True
-        refresh_expiry(t)
-    expired = {tid for tid, t in threads.items()
-               if retention.should_purge(retention.parse(t["Start_Date"]) or today, t["Status"],
-                                         retention.parse(t["End_Date"]), today)}
-    if expired:
-        news_thread_col = ws_n.col_values(3)  # Thread_ID column
-        news_rows = [i + 1 for i, v in enumerate(news_thread_col) if i > 0 and v in expired]
-        topic_rows = [i + 2 for i, tid in enumerate(threads) if tid in expired]
-        update_purge_log(threads=sorted(expired), news_rows=len(news_rows))
-        if news_rows:
-            delete_rows(sh, ws_n, news_rows)
-        if topic_rows:
-            delete_rows(sh, ws_t, topic_rows)
-        print(f"[info] purged {len(expired)} expired threads, {len(news_rows)} news rows")
-    elif changed:
-        write_threads(ws_t, threads)
+# ----------------------------------------------------------------------------- PDFs + Drive
+def publish_pdfs(cyc: dict) -> dict:
+    """Rebuild the 5 PDFs from stored days and upload them over the same Drive files. Never raises."""
+    rep: dict = {"built": {}, "drive": {"ok": False, "skipped": ""}}
+    try:
+        built = pdf_builder.build_all(cyc)
+        rep["built"] = {s: {k: v for k, v in b.items() if k != "path"} for s, b in built.items()}
+    except Exception as e:  # noqa: BLE001
+        print(f"[error] PDF build failed: {e}")
+        log_event("error", where="pdf build", msg=str(e)[:300])
+        rep["drive"]["skipped"] = "PDF build failed"
+        return rep
+    if PREVIEW:
+        rep["drive"]["skipped"] = "preview mode (PDFs built locally, Drive untouched)"
+    elif not drive_store.configured():
+        rep["drive"]["skipped"] = "DRIVE_CLIENT_ID / DRIVE_CLIENT_SECRET / DRIVE_REFRESH_TOKEN are not set"
+        log_event("error", where="drive upload", msg=rep["drive"]["skipped"])
+        print(f"[warn] Drive not configured: {rep['drive']['skipped']}. PDFs are saved in the run artifacts only.")
+    else:
+        label = ""
+        if cyc.get("reset") and env("ARCHIVE_OLD_CYCLES", "0") == "1":
+            label = f"(cycle ending {cyc.get('cycle_start', '')})"
+        try:
+            rep["drive"] = drive_store.sync(built, pdf_builder.FILES, label)
+        except Exception as e:  # noqa: BLE001
+            print(f"[error] Drive upload failed: {e}")
+            log_event("error", where="drive upload", msg=str(e)[:300])
+            rep["drive"] = {"ok": False, "error": str(e)[:300]}
+    log_event("pdf", built={s: b.get("entries") for s, b in rep["built"].items()}, drive_ok=bool(rep["drive"].get("ok")))
+    return rep
 
 
 # ----------------------------------------------------------------------------- main
+def bootstrap() -> int:
+    cyc = cycle.advance(today_ist(), dry=PREVIEW)
+    rep = publish_pdfs(cyc)
+    (OUT / "coverage.json").write_text(json.dumps({"cycle": cyc, "pdf": rep, "bootstrap": True}, indent=2, default=str))
+    print(f"[bootstrap] Drive folder: {rep['drive'].get('folder_url') or rep['drive'].get('skipped') or rep['drive'].get('error')}")
+    return 0 if rep["drive"].get("ok") else 1
+
+
 def main() -> int:
+    if "--bootstrap" in sys.argv:
+        return bootstrap()
     today = today_ist()
-    sh = open_spreadsheet()
-    ws_t = ensure_ws(sh, TOPIC_SHEET, TOPIC_HEADERS)
-    ws_n = ensure_ws(sh, NEWS_SHEET, NEWS_HEADERS)
-    tabs = sections.ensure_section_tabs(sh)
-    try:
-        return run(sh, ws_t, ws_n, tabs, today)
-    finally:
-        if not PREVIEW:      # tidy the layout on EVERY update, including quiet days; never raises
-            sheet_format.format_all(sh)
+    iso = today.isoformat()
+    ts = dt.datetime.now(IST).isoformat(timespec="seconds")
+    cyc = cycle.advance(today, dry=PREVIEW)
+    print(f"[cycle] {cyc['mode']} mode: day {cyc['day']} of {cyc['window']} (cycle started {cyc['cycle_start']})"
+          + (f"; RESET - cleared {len(cyc['removed'])} stored day(s)" if cyc["reset"] else ""))
+    log_event("cycle", **{k: cyc[k] for k in ("mode", "window", "cycle_start", "day", "reset")}, removed=cyc["removed"])
 
-
-def run(sh, ws_t, ws_n, tabs: dict, today: dt.date) -> int:
+    seen = {} if PREVIEW else store.load_seen()
+    topics = store.load_topics()
+    day = store.load_day(iso) if not PREVIEW else {"date": iso, "records": [], "coverage": {}}
     if PREVIEW:
-        print("[preview] PREVIEW MODE: stories already used before are processed again; the Sheet will NOT be changed")
-    else:
-        try:  # make the Master Sheet readable by students (needs owner/editor rights; harmless if it fails)
-            sh.share(None, perm_type="anyone", role="reader")
-        except Exception as e:  # noqa: BLE001
-            print(f"[info] could not auto-share (set 'Anyone with link: Viewer' manually once): {e}")
-        maintain_and_purge(sh, ws_t, ws_n, today)
-        sections.purge_old_records(sh, tabs, today)   # news records older than 5 years, every tab, logged
-        sections.dedupe_all(sh, tabs)
+        print("[preview] PREVIEW MODE: nothing is saved and Drive is not touched; today's stories are processed again")
 
-    threads = read_threads(ws_t)
-    known_ids = set() if PREVIEW else set(ws_n.col_values(1))
-    arts = [a for a in fetch_articles() if a["id"] not in known_ids]
-    bundle_path = OUT / "bundle.json"
-    if not arts:
-        bundle_path.write_text(json.dumps({"date": today.isoformat(), "sheet_url": sheet_url(sh), "items": []}))
-        print("[info] nothing new")
-        return 0
+    fetched, cov = fetch_articles()
+    new = []
+    for a in fetched:
+        if a["id"] in seen:
+            cov[a["feed"]]["dup_seen"] += 1
+        else:
+            new.append(a)
+    new_ids = {a["id"] for a in new}
+    retry = []
+    if not PREVIEW:                                   # earlier stories that only have headline + link: try to summarise again
+        for d in store.load_days():
+            retry += [{"id": r["id"], "source": r["source"], "title": r["title"], "link": r["link"], "published": "",
+                       "snippet": "", "feed": ""} for r in d.get("records", [])
+                      if r.get("status") == "needs_summary" and r["id"] not in new_ids]
+    retry_ids = {r["id"] for r in retry}
+    work = new + retry
+    print(f"[info] {len(new)} new stories, {len(retry)} earlier 'needs summary' stories to retry")
 
-    chosen = triage(arts)
-    print(f"[info] triage selected {len(chosen)} items")
-    fresh: list[dict] = []
-    for a in chosen:
-        a["text"], a["page_date"] = article_info(a["link"])
-        d = retention.parse(a["page_date"])
-        if d and (today - d).days > STALE_ARTICLE_DAYS:
-            print(f"[skip] page says {a['page_date']} (too old): {a['title'][:70]}")
-            continue
-        fresh.append(a)
-    chosen = fresh
+    keep, feed_of = [], {a["id"]: a["feed"] for a in new}
+    for n, a in enumerate(work):                      # page text (context only) + stale filter
+        if n < TEXT_FETCH_MAX:
+            a["text"], a["page_date"] = article_info(a["link"])
+            d = retention.parse(a.get("page_date"))
+            if d and (today - d).days > STALE_ARTICLE_DAYS and a["id"] not in retry_ids:
+                print(f"[skip] page says {a['page_date']} (too old): {a['title'][:70]}")
+                cov[a["feed"]]["stale"] += 1
+                seen[a["id"]] = iso
+                continue
+        keep.append(a)
 
-    news_rows: list[list] = []
-    bundle: list[dict] = []
-    sect_records: dict[str, list[dict]] = {}
+    records: list[dict] = []
     failed_batches = 0
-    for i in range(0, len(chosen), BATCH):
+    to_llm, overflow = keep[:MAX_ITEMS], keep[MAX_ITEMS:]
+    for i in range(0, len(to_llm), ITEMS_PER_BATCH):
+        batch = to_llm[i:i + ITEMS_PER_BATCH]
         try:
-            batch_items = enrich_batch(chosen[i:i + BATCH], threads)
-        except Exception as e:  # noqa: BLE001 - one overloaded/garbled batch must not throw away the whole day
+            res = classify_batch(batch, topics)
+        except Exception as e:  # noqa: BLE001 - an overloaded batch must not lose stories: they are kept as "needs summary"
             failed_batches += 1
-            print(f"[warn] batch {i // BATCH + 1} skipped after all LLM attempts failed: {e}")
-            log_event("error", where=f"enrich batch {i // BATCH + 1}", msg=str(e)[:300])
-            continue
-        # upsert per batch so brand-new threads are visible to the next batch (no duplicate threads)
-        rows, items, recs = upsert(batch_items, threads, today)
-        news_rows.extend(rows)
-        bundle.extend(items)
-        for sec, r in recs.items():
-            sect_records.setdefault(sec, []).extend(r)
+            print(f"[warn] batch {i // ITEMS_PER_BATCH + 1} failed after all LLM attempts: {e}")
+            log_event("error", where=f"classify batch {i // ITEMS_PER_BATCH + 1}", msg=str(e)[:300])
+            res = []
+        answered = set()
+        for it in res:
+            a = it["_art"]
+            if a["id"] in answered:
+                continue
+            answered.add(a["id"])
+            if it.get("is_current") is False and it.get("exam_relevant") is not False and a["id"] not in retry_ids:
+                cov[a["feed"]]["stale"] += 1
+                seen[a["id"]] = iso
+                continue
+            if it.get("exam_relevant") is not False:
+                assign_thread(it, topics)
+            rec = store.make_record(a, it, iso, ts)
+            records.append(rec)
+            if rec["section"] != "OTHER" and rec["status"] == "ok":
+                store.touch_topic(topics, rec["thread_id"], rec["thread_title"], rec["section"], rec["headline"], iso)
+        records += [store.make_record(a, None, iso, ts) for a in batch if a["id"] not in answered]
+    records += [store.make_record(a, None, iso, ts) for a in overflow]
+    if overflow:
+        print(f"[info] {len(overflow)} stories beyond MAX_ITEMS={MAX_ITEMS} stored as 'needs summary' (summarised on a later run)")
 
-    if not news_rows:
-        bundle_path.write_text(json.dumps({"date": today.isoformat(), "sheet_url": sheet_url(sh), "items": []}))
-        if failed_batches:       # nothing could be processed because the LLM kept failing: make the run visibly fail
-            print(f"[error] all {failed_batches} batch(es) failed; try the run again later")
-            return 1
-        print("[info] no exam-relevant new stories today; no videos")
-        return 0
-
+    # --- save: retries upgrade their stored record in place; new stories join today's day file (never twice)
+    upgraded = 0
+    fresh = []
+    for r in records:
+        if r["id"] in retry_ids:
+            if r["status"] == "ok" and not PREVIEW:
+                for d in store.load_days():
+                    if any(x["id"] == r["id"] for x in d["records"]):
+                        store.upgrade_record(d, r["id"], {k: v for k, v in r.items() if k not in ("id", "date", "added_at")})
+                        store.save_day(d)
+                        upgraded += 1
+                        break
+        else:
+            fresh.append(r)
+    before = {r["id"] for r in day["records"]}
+    added, skipped = store.merge_records(day, fresh)
+    filed_ids = {r["id"] for r in day["records"]} - before
+    for rid in filed_ids:
+        cov[feed_of[rid]]["filed"] += 1
+    for r in fresh:
+        seen[r["id"]] = iso
+        if r["id"] not in filed_ids:                  # same title already filed today -> a duplicate, not a loss
+            cov[feed_of[r["id"]]]["dup_title"] += 1
+    day["coverage"] = {"feeds": cov, "added": added, "duplicates_skipped": skipped}
     if not PREVIEW:
-        ws_n.append_rows(news_rows, value_input_option="RAW")
-        write_threads(ws_t, threads)
-        sections.write_records(tabs, sect_records)
+        store.save_day(day)
+        store.save_seen(seen, today)
+        store.prune_topics(topics, TOPIC_KEEP_DAYS, today)
+        store.save_topics(topics)
 
-    # a video with too little new content is topped up with recent stories (not new Sheet rows)
+    # --- coverage check: every entry a feed returned is filed, a duplicate, or skipped as old news
+    unmatched = []
+    for url, c in cov.items():
+        accounted = c["filed"] + c["dup_title"] + c["dup_seen"] + c["stale"]
+        if c["returned"] != accounted and not c["failed"]:
+            unmatched.append(f"{c['source']} {url.split('//')[1][:45]}: returned {c['returned']} but accounted for {accounted}")
+    sec_count = Counter(r["section"] for r in day["records"])
+    pending = sum(1 for r in day["records"] if r.get("status") == "needs_summary")
+    cover = {"cycle": cyc, "feeds": cov, "added": added, "duplicates_skipped": skipped, "upgraded": upgraded,
+             "sections_today": dict(sec_count), "needs_summary": pending, "failed_batches": failed_batches,
+             "check_ok": not unmatched, "check_issues": unmatched}
+    if unmatched:
+        log_event("error", where="coverage check", msg="; ".join(unmatched)[:300])
+
+    pdf = publish_pdfs(cyc)
+    cover["pdf"] = pdf
+    (OUT / "coverage.json").write_text(json.dumps(cover, ensure_ascii=False, indent=2, default=str))
+
+    # --- video bundle: today's summarised stories (+ recaps from this cycle for thin videos)
+    bundle = [b for r in day["records"] if r["id"] in filed_ids for b in [bundle_item(r)] if b]
     counts = Counter(b["video"] for b in bundle)
     need = {v: MIN_ITEMS_PER_VIDEO - counts[v] for v in (1, 2, 3, 4) if counts[v] < MIN_ITEMS_PER_VIDEO}
     if need:
-        seen = {b["news_id"] for b in bundle}
-        recaps = sections.recap_items(ws_n, {v: n for v, n in need.items() if v != 3}, today, seen)
-        if 3 in need:                                   # Video 3 recaps come from the Important_Articles tab
-            recaps += sections.recap_editorials(tabs["EDITORIAL"], need[3], today, seen)
+        recaps = recap_items(need, {b["news_id"] for b in bundle})
         if recaps:
             print(f"[info] topped up with {len(recaps)} recap item(s) for video(s) {sorted({r['video'] for r in recaps})}")
-        bundle.extend(recaps)
+        bundle += recaps
     counts = Counter(b["video"] for b in bundle)
-    log_event("collected", news_items=len(news_rows),
-              per_video={str(v): counts.get(v, 0) for v in (1, 2, 3, 4)})
-
-    bundle_path.write_text(json.dumps({"date": today.isoformat(), "sheet_url": sheet_url(sh),
-                                       "items": bundle}, ensure_ascii=False, indent=2))
-    print(f"[done] {len(news_rows)} items " + ("prepared (PREVIEW - Sheet unchanged)" if PREVIEW else "added")
-          + f", {len(threads)} threads tracked; items per video: "
-          + ", ".join(f"V{v}={counts.get(v, 0)}" for v in (1, 2, 3, 4)))
+    log_event("collected", added=added, per_section=dict(sec_count), per_video={str(v): counts.get(v, 0) for v in (1, 2, 3, 4)})
+    (OUT / "bundle.json").write_text(json.dumps({"date": iso, "drive_url": drive_store.folder_url(), "items": bundle},
+                                                ensure_ascii=False, indent=2))
+    print(f"[done] {added} stories stored today ({dict(sec_count)}), {pending} awaiting summary, {upgraded} upgraded; "
+          "items per video: " + ", ".join(f"V{v}={counts.get(v, 0)}" for v in (1, 2, 3, 4)))
+    if failed_batches and not added and not upgraded:
+        print(f"[error] all LLM batches failed; try the run again later")
+        return 1
     return 0
 
 
