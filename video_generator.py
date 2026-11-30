@@ -62,7 +62,7 @@ FONT_REG = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 # ----------------------------------------------------------------------------- grouping & script
 def balanced_cap(items: list[dict], cap: int) -> list[dict]:
     """At most `cap` items, taking turns between sections (e.g. GS1 and GS2 in Video 1) so none is crowded out.
-    Items beyond the cap stay in the Sheet only."""
+    Items beyond the cap stay in the PDFs only."""
     by_sec: dict[str, list[dict]] = {}
     for it in items:
         by_sec.setdefault(it.get("section", ""), []).append(it)
@@ -311,7 +311,7 @@ _URLISH = re.compile(r"(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|
 
 
 def _plain_name(s: str) -> str:
-    """Photographer names sometimes hold a website. Keep only the name: a URL in a caption can break the Sheet-link check."""
+    """Photographer names sometimes hold a website. Keep only the name: a URL in a caption can break the Drive-link check."""
     s = _URLISH.sub("", s)
     return re.sub(r"\s{2,}", " ", s).strip(" -|/,;:()")
 
@@ -474,7 +474,7 @@ def build_layer(scene: dict) -> Image.Image:
             y += 108
         if scene["kind"] == "outro":
             sf = font(44, False)
-            for l in wrap(d, "Thread-wise notes + GS mapping: Master Sheet link in the description", sf, maxw, 3):
+            for l in wrap(d, "Free GS1-GS4 + newspaper PDFs: Drive link in the description", sf, maxw, 3):
                 text_with_shadow(d, (mx, y + 30), l, sf, (255, 214, 153, 255))
                 y += 58
         return layer
@@ -668,7 +668,7 @@ def main() -> int:
     bundle = json.loads((OUT / "bundle.json").read_text())
     if not bundle["items"]:
         print("[info] empty bundle; no videos today")
-        (OUT / "manifest.json").write_text(json.dumps({"sheet_url": bundle["sheet_url"], "videos": []}))
+        (OUT / "manifest.json").write_text(json.dumps({"drive_url": bundle.get("drive_url", ""), "videos": []}))
         return 0
     groups = group_items(bundle["items"])
     missing = [v for v in THEMES if v <= MAX_VIDEOS and v not in groups]
@@ -685,7 +685,7 @@ def main() -> int:
             print(f"[error] video {n} failed: {e}")
             log_event("error", where=f"video {n} build", msg=str(e))
     (OUT / "manifest.json").write_text(json.dumps(
-        {"date": bundle["date"], "sheet_url": bundle["sheet_url"], "videos": videos}, ensure_ascii=False, indent=2))
+        {"date": bundle["date"], "drive_url": bundle.get("drive_url", ""), "videos": videos}, ensure_ascii=False, indent=2))
     if videos:
         write_scripts_md(videos)
     log_event("videos", built=[v["video_number"] for v in videos], failed=failed, missing=missing,

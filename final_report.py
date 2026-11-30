@@ -4,8 +4,8 @@
     python final_report.py --start   # first workflow step: remember when the run began
     python final_report.py           # last workflow step: print + save output/run_report.md
 
-The report has the eight parts of the spec (fixes, Instagram link, formatting, videos, Sheet update, deleted
-records, processing time, errors) followed by the final validation checklist. It never fails the workflow.
+The report covers fixes, link status, PDF + Drive status, videos, coverage, the 5-day cycle, processing time and
+errors, followed by the final validation checklist. It never fails the workflow.
 """
 from __future__ import annotations
 
@@ -21,14 +21,17 @@ from zoneinfo import ZoneInfo
 # at the top; `common` (which needs `requests`) is imported lazily by the report itself.
 OUT = Path(__file__).resolve().parent / "output"
 START_FILE = OUT / "run_start.json"
-EXPECTED = {1: {"GS1", "GS2"}, 2: {"GS3", "GS4"}, 3: {"EDITORIAL"}, 4: {"IR"}}
+EXPECTED = {1: {"GS1", "GS2"}, 2: {"GS3", "GS4"}, 3: {"EDITORIAL"}, 4: {"IR"}}   # section names the video stage uses
 RESOLUTIONS = {
     "youtube": "The rendered video is kept in the run artifacts. 'uploadLimitExceeded' = the channel's daily upload cap from too many test uploads: wait ~24 h or verify the channel (youtube.com/verify). Otherwise check the YouTube quota / OAuth token, then run again.",
     "instagram": "The rendered video is kept in the run artifacts; check the Instagram token / Meta app, then run the workflow again.",
     "duration": "Speaking speed was adjusted automatically; if it still failed, shorten or lengthen ITEMS_PER_VIDEO.",
     "video content": "Fewer stories than needed arrived for that theme today; recap stories are used when available.",
-    "dedupe": "Duplicate check will run again on the next update.",
-    "purge_records": "Retention check will run again on the next update; nothing was deleted without being logged.",
+    "drive": "Check the three DRIVE_* secrets. invalid_grant = publish the Google OAuth app (not 'Testing') and create a new refresh token with get_drive_refresh_token.py. The PDFs are kept in the run artifacts.",
+    "pdf": "Run the workflow again; the PDFs are rebuilt in full from the stored days, so nothing is lost.",
+    "classify": "The AI service was busy; those stories were stored as 'needs summary' (headline + link) and are retried on the next run.",
+    "feed": "That news feed was unreachable today; check its URL in fetch_and_cluster.py FEEDS.",
+    "coverage": "A feed returned stories that were not accounted for; see the coverage table above.",
 }
 
 
@@ -54,80 +57,87 @@ def _mark(ok: bool | None) -> str:
     return "➖" if ok is None else ("✅" if ok else "❌")
 
 
-def caption_issues(videos: list[dict], sheet_url: str) -> list[str]:
+def caption_issues(videos: list[dict], drive_url: str) -> list[str]:
     """Rebuild each video's Instagram caption exactly as the uploader does and validate it."""
     import uploader
-    from common import env, sheet_link
     problems = []
-    link = sheet_link(env("SHEET_ID"), sheet_url)
+    link = uploader.drive_link(drive_url)
     for v in videos:
-        text = uploader.build_description(v, sheet_url, for_ig=True)
+        text = uploader.build_description(v, drive_url, for_ig=True)
         problems += [f"video {v.get('video_number')}: {i}" for i in uploader.validate_caption(text, link, uploader.IG_LIMIT)]
     return problems
 
 
 def build_report() -> str:
-    from common import env, read_events, sheet_link
-    manifest, bundle = _load(OUT / "manifest.json"), _load(OUT / "bundle.json")
-    purge, events = _load(OUT / "purge_log.json"), read_events()
+    from common import env, read_events
+    import uploader
+    manifest, bundle, cover = _load(OUT / "manifest.json"), _load(OUT / "bundle.json"), _load(OUT / "coverage.json")
+    events = read_events()
     videos = manifest.get("videos", [])
-    sheet_url = manifest.get("sheet_url") or bundle.get("sheet_url") or ""
+    drive_url = manifest.get("drive_url") or bundle.get("drive_url") or ""
     errors = [e for e in events if e["kind"] == "error"]
     fixes = [e for e in events if e["kind"] == "fix"]
-    fmt, dedupe = _last(events, "format"), _last(events, "dedupe")
-    upd, purged = _last(events, "sheet_update"), _last(events, "purge_records")
-    status = _last(events, "sheet_status")
-    link_ok = bool(sheet_url) and sheet_link("", sheet_url) == sheet_url
+    link = uploader.drive_link(drive_url)
+    link_ok = bool(link)
     try:
-        cap_problems = caption_issues(videos, sheet_url) if videos else ["no videos"]
+        cap_problems = caption_issues(videos, drive_url) if videos else ["no videos"]
     except Exception as e:  # noqa: BLE001
         cap_problems = [f"caption check could not run: {e}"]
     expected_n = int(env("MAX_VIDEOS", "4") or 4)
-    preview = env("PREVIEW_MODE", "0") == "1"      # a preview run never touches the Sheet: those checks are "skipped", not failed
+    preview = env("PREVIEW_MODE", "0") == "1"      # a preview run never touches stored data or Drive: those checks are "skipped"
+    pdf = cover.get("pdf", {})
+    built, drive = pdf.get("built", {}), pdf.get("drive", {})
+    cyc = cover.get("cycle", {})
+    names = ["GS1", "GS2", "GS3", "GS4", "NEWSPAPER"]
 
     # ---------------------------------------------------------------- checklist
     by_video = {int(v["video_number"]): v for v in videos if v.get("video_number")}
     secs = {n: {i.get("section", "") for i in v["items"]} for n, v in by_video.items()}
     covers = {n: bool(secs.get(n)) and secs[n] <= EXPECTED[n] for n in EXPECTED}
+    files = drive.get("files", {})
     checks = [
-        (link_ok, "Google Sheet link is correctly formatted"),
+        (link_ok, "Google Drive folder link is correctly formatted"),
         (not cap_problems if videos else None, "Instagram description generated successfully (link on its own line, valid length)"),
-        (fmt["ok"] if fmt else None, "Sheet formatting issues fixed (frozen header, widths, borders, wrapping, row heights)"),
-        (fmt["ok"] if fmt else None, "Data visible properly (readability check passed)"),
+        (all(n in built for n in names) if built else False, "All 5 PDFs rebuilt (GS1, GS2, GS3, GS4, Newspaper Article)"),
+        (None if preview else (bool(drive.get("ok")) and all(files.get(n, {}).get("ok") for n in names)),
+         "All 5 PDFs uploaded to Google Drive and verified (same file IDs, size matches)"),
+        (cover.get("check_ok") if cover else None, "Coverage check: every story each feed returned was filed, was a duplicate, or was skipped as old news"),
+        (None if preview else bool(cyc), "5-day cycle position recorded (and any reset logged)"),
         (len(videos) >= min(4, expected_n), f"{len(videos)} of {min(4, expected_n)} videos generated"),
         (all(v.get("duration_ok") for v in videos) if videos else False, "Every video is between 1 and 2 minutes"),
-        (covers[1] if 1 in by_video else False, "Video 1 covers GS1 and GS2 (Polity, Governance, Social Justice)"),
+        (covers[1] if 1 in by_video else False, "Video 1 covers GS1 and GS2 (without international relations)"),
         (covers[2] if 2 in by_video else False, "Video 2 covers GS3 and GS4"),
-        (covers[3] if 3 in by_video else False, "Video 3 covers Important Articles & Editorials (newspaper)"),
-        (covers[4] if 4 in by_video else False, "Video 4 covers International Relations and International News"),
-        (None if preview else upd is not None, "Google Sheet updated successfully"),
-        (None if preview else dedupe is not None, "Duplicate records removed / prevented"),
-        (None if preview else purged is not None, "News records older than 5 years deleted (checked every run)"),
+        (covers[3] if 3 in by_video else False, "Video 3 covers Newspaper Articles (editorials, opinion, explainers)"),
+        (covers[4] if 4 in by_video else False, "Video 4 covers International Relations"),
         (not errors, "Workflow completed without errors"),
     ]
 
     L: list[str] = ["# Daily run report", ""]
-    L += ["## 1. Fixes applied", ""]
-    L += ["- Instagram/YouTube description: the Sheet link is cleaned (invisible characters, `?usp=` tails, trailing punctuation), "
-          "validated, placed on its own line near the top, and never cut off when the text is shortened.",
-          "- Sheet formatting is re-applied on every update: frozen centred header, set column widths, wrapping, borders, auto-fitted row heights.",
-          "- Content is split into four fixed 1-2 minute videos with title, script, key points and description.",
-          "- News records older than 5 years are deleted from every Sheet tab and logged on every run."]
+    L += ["## 1. What this run does", ""]
+    L += ["- Every story from every feed is stored in data/ and filed under exactly one of GS1, GS2, GS3, GS4 or Newspaper Article "
+          "(non-syllabus stories go to the 'Other stories' headline index).",
+          "- The five PDFs are rebuilt from the stored days and uploaded over the same Google Drive files (the share link never changes).",
+          "- Four 1-2 minute videos are made; the Drive folder link is cleaned, validated and placed on its own line in every caption.",
+          "- No Google Sheet is used any more."]
     L += [f"- Automatic fix this run: {f['what']}" for f in fixes] + [""]
 
-    L += ["## 2. Instagram link status", ""]
-    L += [f"- Link: `{sheet_url or '(none)'}` - {'valid' if link_ok else 'NOT valid'}"]
+    L += ["## 2. Instagram / YouTube link status", ""]
+    L += [f"- Drive folder link: `{link or '(none yet - run the workflow once with bootstrap_drive)'}` - {'valid' if link_ok else 'NOT available'}"]
     for v in videos:
         L.append(f"- Video {v.get('video_number')}: link {'ok' if v.get('link_ok', link_ok) else 'missing'}; "
                  f"Instagram: {v.get('instagram_url') or 'not posted this run'}")
     L += [f"- Caption check: {'passed' if not cap_problems else cap_problems}", ""]
 
-    L += ["## 3. Google Sheet formatting status", ""]
-    if fmt:
-        L += [f"- Tabs formatted: {', '.join(fmt['tabs']) or 'none'}",
-              f"- Readability check: {'passed' if fmt['ok'] else 'issues: ' + '; '.join(fmt['issues'])}", ""]
+    L += ["## 3. PDF + Google Drive status", ""]
+    if built:
+        for n in names:
+            b, f = built.get(n, {}), files.get(n, {})
+            state = ("not uploaded (" + (drive.get("skipped") or "see errors") + ")") if not f else \
+                (f"uploaded, {f.get('size')} bytes, modified {f.get('modified')}" if f.get("ok") else f"FAILED {f.get('error', 'size mismatch')}")
+            L.append(f"- {n}: {b.get('entries', 0)} entries ({b.get('pending', 0)} awaiting summary) - {state}")
+        L += [f"- Drive folder: {drive.get('folder_url') or '(not available)'}", ""]
     else:
-        L += ["- Not run (preview mode or the run stopped early).", ""]
+        L += ["- PDFs were not built (the run stopped early).", ""]
 
     L += ["## 4. Video generation summary", ""]
     for v in sorted(videos, key=lambda x: x.get("video_number", 0)):
@@ -142,19 +152,27 @@ def build_report() -> str:
     if not videos:
         L += ["- No videos were generated.", ""]
 
-    L += ["## 5. Google Sheet update summary", ""]
-    if upd:
-        L += [f"- New rows: " + (", ".join(f"{k}: {n}" for k, n in upd['added'].items()) or "none")]
-    L += [f"- Duplicates removed: " + (", ".join(f"{k}: {n}" for k, n in dedupe['removed'].items() if n) or "none") if dedupe else "- Duplicate check: not run"]
-    if status:
-        L += [f"- Rows marked Published: {status['published']}"]
-    L += [""]
+    L += ["## 5. Daily update and coverage", ""]
+    if cover.get("feeds"):
+        L += [f"- Stories added today: {cover.get('added', 0)}; duplicates skipped: {cover.get('duplicates_skipped', 0)}; "
+              f"earlier 'needs summary' stories now summarised: {cover.get('upgraded', 0)}; still awaiting summary: {cover.get('needs_summary', 0)}",
+              "- Filed today: " + (", ".join(f"{k}: {n}" for k, n in sorted(cover.get('sections_today', {}).items())) or "nothing"),
+              "", "| Feed | Returned | Filed | Duplicate | Old news | Status |", "|---|---|---|---|---|---|"]
+        for url, c in cover["feeds"].items():
+            L.append(f"| {c['source']} {url.split('//')[1][:38]} | {c['returned']} | {c['filed']} | {c['dup_title'] + c['dup_seen']} | {c['stale']} | "
+                     f"{'FEED FAILED' if c['failed'] else 'ok'} |")
+        L += ["", f"- Coverage check: {'passed - nothing was lost' if cover.get('check_ok') else 'ISSUES: ' + '; '.join(cover.get('check_issues', []))}", ""]
+    else:
+        L += ["- Not run (the run stopped early).", ""]
 
-    L += ["## 6. Deleted records", ""]
-    arts, threads = purge.get("records", []), purge.get("threads", [])
-    L += [f"- News records older than 5 years: {len(arts)}"]
-    L += [f"  - [{a['Section']}] {a['Topic_Name']} ({a['Date']})" for a in arts]
-    L += [f"- Expired topic threads purged: {len(threads)}", ""]
+    L += ["## 6. 5-day cycle", ""]
+    if cyc:
+        L += [f"- Mode: {cyc.get('mode')}; today is Day {cyc.get('day')} of {cyc.get('window')} (cycle started {cyc.get('cycle_start')})"]
+        L += [f"- RESET today: cleared {len(cyc.get('removed', []))} stored day(s): {', '.join(cyc.get('removed', []))}" if cyc.get("reset")
+              else "- No reset today."]
+        L += [""]
+    else:
+        L += ["- Cycle information not available.", ""]
 
     L += ["## 7. Processing time", ""]
     start = _load(START_FILE)
