@@ -1,0 +1,6 @@
+{
+  "cycle_start": "2026-11-30",
+  "window_days": 5,
+  "mode": "tumbling",
+  "last_run": "2026-11-30"
+}

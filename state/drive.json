@@ -1,0 +1,18 @@
+{
+  "folder_id": "1MQ4sW1FwJoFUuGuQLk0e_AQHGYo-jNj_",
+  "files": {
+    "GS1": "10mNtuxWidELO8A1ekznCjDGofxgAkcW3",
+    "GS2": "1mhartM9YUM5yX5Al9FWEBf-e48B_A5_f",
+    "GS3": "1RizMjNTDFzn1t--MWD9X3nuDWTy6xpGw",
+    "GS4": "1TVsoNfwwKLDbGGRxgOu2X5GAO0C3spAB",
+    "NEWSPAPER": "1kpHYVmHI72UtKX6xgfvUM3GfNljZtaqc"
+  },
+  "public": {
+    "GS1": true,
+    "GS2": true,
+    "GS3": true,
+    "GS4": true,
+    "NEWSPAPER": true
+  },
+  "folder_public": true
+}
