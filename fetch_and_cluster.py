@@ -43,10 +43,7 @@ FEEDS = [
     ("Indian Express", "https://indianexpress.com/section/opinion/feed/"),
     ("PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
 ]
-UA = {   # browser-like headers: some sites answer 403 to anything that does not look like a normal browser
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-    "Accept": "application/rss+xml, application/xml, text/xml, */*;q=0.8", "Accept-Language": "en-IN,en;q=0.9",
-}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; UPSC-CA-Agent/1.0)"}
 LOOKBACK_HOURS = int(env("LOOKBACK_HOURS", "30"))
 PREVIEW = env("PREVIEW_MODE", "0") == "1"   # rebuild videos WITHOUT changing stored data or Drive
 STALE_ARTICLE_DAYS = int(env("STALE_ARTICLE_DAYS", "21"))
@@ -80,7 +77,7 @@ def fetch_articles() -> tuple[list[dict], dict[str, dict]]:
         except Exception as e:  # noqa: BLE001
             print(f"[warn] feed failed {url}: {e}")
             c["failed"] = True
-            log_event("warn", where=f"feed {url}", msg=str(e)[:200])   # a blocked feed is a warning, not a failed run
+            log_event("error", where=f"feed {url}", msg=str(e)[:200])
             continue
         for e in feed.entries:
             link, title = (e.get("link") or "").strip(), clean(e.get("title", ""))
