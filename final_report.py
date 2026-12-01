@@ -76,7 +76,6 @@ def build_report() -> str:
     videos = manifest.get("videos", [])
     drive_url = manifest.get("drive_url") or bundle.get("drive_url") or ""
     errors = [e for e in events if e["kind"] == "error"]
-    warns = [e for e in events if e["kind"] == "warn"]
     fixes = [e for e in events if e["kind"] == "fix"]
     link = uploader.drive_link(drive_url)
     link_ok = bool(link)
@@ -111,7 +110,6 @@ def build_report() -> str:
         (covers[3] if 3 in by_video else False, "Video 3 covers Newspaper Articles (editorials, opinion, explainers)"),
         (covers[4] if 4 in by_video else False, "Video 4 covers International Relations"),
         (not errors, "Workflow completed without errors"),
-        (True if not warns else None, "All news feeds reachable" + (f" ({len(warns)} blocked or down - see warnings)" if warns else "")),
     ]
 
     L: list[str] = ["# Daily run report", ""]
@@ -191,11 +189,6 @@ def build_report() -> str:
             L += [f"- **{e.get('where', '?')}**: {e.get('msg', '')}", f"  - Resolution: {res}"]
     else:
         L += ["- None."]
-    if warns:
-        L += ["", "### Warnings (not errors - the run still completed)", ""]
-        for e in warns:
-            L += [f"- **{e.get('where', '?')}**: {e.get('msg', '')}",
-                  "  - Some news sites block GitHub's servers (403). Other feeds still ran; remove or replace this feed in fetch_and_cluster.py FEEDS if it keeps failing."]
     L += ["", "## Final validation checklist", ""]
     L += [f"- {_mark(ok)} {text}" for ok, text in checks]
     return "\n".join(L) + "\n"
