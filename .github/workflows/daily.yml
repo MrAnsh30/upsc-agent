@@ -35,10 +35,19 @@ on:
         type: choice
         options: [all, instagram]
         default: all
-      retention_days:
-        description: "Days before videos are deleted (normal = 10; type 0 to test deletion right now)"
+      delete_mode:
+        description: "Deletion: normal = only videos past the retention days | older = delete OLDER videos, keep the newest | all = delete EVERYTHING"
+        type: choice
+        options: [normal, older, all]
+        default: normal
+      older_than_days:
+        description: "Mode 'older': delete videos published MORE than this many days ago (2 = keeps today's and yesterday's)"
         type: string
-        default: "10"
+        default: "2"
+      delete_confirm:
+        description: "Safety: type DELETE for mode 'older', or DELETE ALL for mode 'all'. Left empty = dry run (only prints what would go)"
+        type: string
+        default: ""
 
 permissions:
   contents: write              # used to save state/ + data/ (stored days, cycle, Drive file IDs) and the keep-alive commit
@@ -84,9 +93,12 @@ jobs:
       NARRATION_LANG: "hi"       # Hindi voice-over (on-screen text stays English); "en" = English voice
       TTS_VOICE: "hi-IN-SwaraNeural"
       TTS_RATE: "-4%"
-      VIDEO_RETENTION_DAYS: ${{ github.event.inputs.retention_days || '10' }}   # videos are deleted after this many days
+      VIDEO_RETENTION_DAYS: "10"   # in 'normal' mode videos are deleted after this many days (the daily run)
       CLEANUP_DRY_RUN: "0"       # set to "1" to only PRINT what would be deleted
       CLEANUP_ONLY: ${{ github.event.inputs.cleanup_only || 'all' }}
+      CLEANUP_MODE: ${{ github.event.inputs.delete_mode || 'normal' }}       # the daily scheduled run is always 'normal'
+      OLDER_THAN_DAYS: ${{ github.event.inputs.older_than_days || '2' }}
+      DELETE_CONFIRM: ${{ github.event.inputs.delete_confirm || '' }}
       PREVIEW_MODE: ${{ github.event.inputs.preview == 'true' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
