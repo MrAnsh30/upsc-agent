@@ -69,10 +69,21 @@ Repo *Variables*: `DRIVE_FOLDER_NAME`, `DRIVE_PUBLIC_LINK`, `CYCLE_MODE` (`tumbl
 Workflow env: `WINDOW_DAYS` (5), `MAX_ITEMS` (150), `ITEMS_PER_BATCH` (6), `LOOKBACK_HOURS` (30), `MAX_VIDEOS` (4), `ITEMS_PER_VIDEO`,
 `TTS_VOICE`, `GEMINI_MODEL`, `YT_PRIVACY`, `UPLOAD_YT`, `UPLOAD_IG`.
 
+## 4b. Deleting videos by hand (Actions -> Run workflow)
+| delete_mode | What it does | Needs `delete_confirm` |
+|---|---|---|
+| `normal` (default; always used by the daily run) | deletes only videos older than 10 days | nothing |
+| `older` | **Delete older videos**: deletes videos published more than `older_than_days` days ago (default 2) and **keeps the newer ones** | `DELETE` |
+| `all` | **Delete all videos** | `DELETE ALL` |
+
+Safety: with the confirmation box empty or wrong, `older` and `all` only print what *would* be deleted (a dry run). `older` refuses if it
+would delete every video (the newest included). Times are compared in UTC, so IST/UTC differences cannot shift the cutoff; a video with an
+unreadable time is never deleted. Instagram may refuse API deletes; the log then lists the Reel links to delete by hand.
+
 ## 5. Local test
 ```bash
 pip install -r requirements.txt
-for m in cycle store pdf_builder drive_store retention; do python $m.py; done      # offline self-tests
+for m in cycle store pdf_builder drive_store retention; do python $m.py; done; python cleanup.py --selftest      # offline self-tests
 GEMINI_API_KEY=... PREVIEW_MODE=1 python fetch_and_cluster.py   # PDFs are built into output/pdf, Drive untouched
 ```
 
