@@ -159,17 +159,23 @@
       "source": "The Hindu",
       "title": "Banks to remain closed in four mandals of Visakhapatnam on December 2",
       "link": "https://www.thehindu.com/news/national/andhra-pradesh/banks-to-remain-closed-in-four-mandals-of-visakhapatnam-on-december-2/article71761066.ece",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The Visakhapatnam district administration declared a public holiday under the Negotiable Instruments Act, 1881, ordering bank closures in four rural mandals to facilitate the third phase of Gram Panchayat elections.",
+      "key_points": [
+        "Public holiday and bank closures announced in Anandapuram, Padmanabham, Pendurthi, and Bheemunipatnam mandals.",
+        "Action executed under the Negotiable Instruments Act, 1881, by the District Collector and District Election Officer."
+      ],
+      "prelims_facts": [
+        "Negotiable Instruments Act, 1881 empowers authorities to declare public holidays for elections."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Panchayati Raj and Local Government Elections.",
+      "thread_id": "municipal-elections-and-state-election-c-3d4e",
+      "thread_title": "Municipal Elections and State Election Commission Oversight",
+      "image_query": "voting queue rural election India",
+      "headline": "Visakhapatnam District Administration Declares Bank Holiday for Panchayat Polls"
     },
     {
       "id": "6e307b4246b0",
@@ -399,17 +405,24 @@
       "source": "The Hindu",
       "title": "Bus carrying voters back to Hyderabad rams lorry near Tuni; 19 injured",
       "link": "https://www.thehindu.com/news/national/andhra-pradesh/bus-carrying-voters-back-to-hyderabad-rams-lorry-near-tuni-19-injured/article71759762.ece",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "At least 19 passengers suffered serious injuries when a private bus carrying migrant workers back to Hyderabad after casting votes in local panchayat elections collided with a stationary lorry on National Highway 16 near Tuni, Kakinada district.",
+      "key_points": [
+        "Accident involved a speeding private bus crashing into a parked lorry on NH-16.",
+        "Victims were daily-wage workers returning from Srikakulam district after participating in local panchayat polls.",
+        "Injured passengers were shifted to Tuni Area Hospital for emergency medical care."
+      ],
+      "prelims_facts": [
+        "National Highway 16 passes through regions in Andhra Pradesh including Kakinada district."
+      ],
+      "category": "Economy",
+      "syllabus": "GS3 - Infrastructure: Roads, Transport and Associated Safety Issues.",
+      "thread_id": "road-safety-and-driver-competence-in-ind-6cc3",
+      "thread_title": "Road Safety and Driver Competence in India",
+      "image_query": "road accident highway India",
+      "headline": "Bus Collision Near Tuni Injures 19 Returning Voters"
     },
     {
       "id": "79a521d37b7f",

@@ -13,24 +13,24 @@
     "title": "Delimitation Exercise and Electoral Reforms in India",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 66,
+    "count": 76,
     "section": "NEWSPAPER",
     "headlines": [
-      "[2026-12-02] Kerala Leaders Criticize Passage of Delimitation Bill",
-      "[2026-12-02] 132nd Constitutional Amendment Bill reaches Rajya Sabha",
-      "[2026-12-02] Parliament passes key bills including Lok Sabha delimitation",
-      "[2026-12-02] Amit Shah defends delimitation and women's reservation bills in Lok Sabha",
-      "[2026-12-02] Shatrughan Sinha praises cross-party leaders following delimitation debate",
-      "[2026-12-02] Digvijaya Singh Praises Shashi Tharoor on Delimitation and DMK",
-      "[2026-12-02] Projections of 850 Lok Sabha members: Historical context and MPs' roles",
-      "[2026-12-02] Delimitation Bills Expected in Rajya Sabha Amid Concerns Over Upper House Dynamics",
-      "[2026-12-02] Historical Context of Delimitation Freezes Under Indira Gandhi and Atal Bihari Vajpayee",
-      "[2026-12-02] Evolution of RJD and JD(U) Stances on Delimitation and Women's Reservation",
       "[2026-12-02] Scope of Judicial Intervention in Challenging Delimitation Exercises",
       "[2026-12-02] A landmark passage in Lok Sabha and challenges on road ahead",
       "[2026-12-02] After delimitation, a deeper cynicism – and a ray of melancholy hope",
       "[2026-12-02] Why we, the DMK, supported delimitation this time",
-      "[2026-12-02] Delimitation Bill needs a path to fairness"
+      "[2026-12-02] Delimitation Bill needs a path to fairness",
+      "[2026-12-02] Digvijaya Singh Praises Shashi Tharoor on Delimitation Argument",
+      "[2026-12-02] Implications of an Expanded Lok Sabha Strength",
+      "[2026-12-02] Delimitation Bills set to clear Rajya Sabha amidst concerns of Upper House losing weight",
+      "[2026-12-02] Historical context: Why Indira Gandhi and Vajpayee froze delimitation",
+      "[2026-12-02] Evolution of RJD and JD(U) stances on delimitation and women's reservation",
+      "[2026-12-02] Judicial scope and limitations in challenging delimitation exercises",
+      "[2026-12-02] After delimitation, a deeper cynicism - and a ray of melancholy hope",
+      "[2026-12-02] Why we, the DMK, supported delimitation this time",
+      "[2026-12-02] Delimitation Bill needs a path to fairness",
+      "[2026-12-02] Critiquing the Political Motives Behind Proposed Delimitation Bills"
     ]
   },
   "constitutional-rights-and-national-symbo-d81e": {
@@ -240,12 +240,13 @@
     "title": "Public Service Commission Reforms and University Appointments",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 3,
-    "section": "NEWSPAPER",
+    "count": 4,
+    "section": "GS2",
     "headlines": [
       "[2026-11-30] Kerala tables PSC amendment Bill for university non-teaching posts",
       "[2026-12-02] Wayanad school principal suspended following disciplinary inquiry into tour conduct",
-      "[2026-12-02] UPPSC Exam Results Scrapped Amid Aspirant Protests and Recruitment Row"
+      "[2026-12-02] UPPSC Exam Results Scrapped Amid Aspirant Protests and Recruitment Row",
+      "[2026-12-02] Allahabad HC Quashes UPPSC Exam Results Over Reservation Discrepancies"
     ]
   },
   "food-safety-and-packaging-standards-in-i-66a9": {
@@ -283,13 +284,14 @@
     "title": "Corruption and Prevention of Money Laundering",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 4,
-    "section": "GS3",
+    "count": 5,
+    "section": "GS2",
     "headlines": [
       "[2026-11-30] ED files supplementary complaint against former Delhi Minister",
       "[2026-12-02] Enforcement Directorate attaches assets worth Rs 75.08 crore in Unitech case",
       "[2026-12-02] Zakir Naik Branded as Economic Fugitive: Implications for Assets",
-      "[2026-12-02] Zakir Naik Declared Fugitive Economic Offender in Money Laundering Case"
+      "[2026-12-02] Zakir Naik Declared Fugitive Economic Offender in Money Laundering Case",
+      "[2026-12-02] Mumbai Court Declares Zakir Naik Fugitive Economic Offender"
     ]
   },
   "wildlife-conservation-and-human-wildlife-747c": {
@@ -308,24 +310,26 @@
     "title": "Political Controversies and Criminal Investigations",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 5,
+    "count": 6,
     "section": "GS2",
     "headlines": [
       "[2026-11-30] Police arrest individuals in connection with political sting operation",
       "[2026-12-01] Supreme Court seeks Madhya Pradesh response on bail plea of retired judge",
       "[2026-12-01] Former Calcutta High Court judge and BJP MP Abhijit Gangopadhyay passes away",
       "[2026-12-01] Accused in Mahim jewellery shop firing and extortion arrested in Surat",
-      "[2026-12-02] Kannada TV Channel Head Arrested in Siddaramaiah Sting Case"
+      "[2026-12-02] Kannada TV Channel Head Arrested in Siddaramaiah Sting Case",
+      "[2026-12-02] Tamil Nadu CM to Challenge Madras HC Order on Election Petition in Supreme Court"
     ]
   },
   "traditional-festivals-and-temple-heritag-8554": {
     "title": "Traditional Festivals and Temple Heritage in India",
     "first": "2026-11-30",
-    "last": "2026-11-30",
-    "count": 1,
+    "last": "2026-12-02",
+    "count": 2,
     "section": "GS1",
     "headlines": [
-      "[2026-11-30] North Andhra Siva temples witness heavy rush on Karthika Masam"
+      "[2026-11-30] North Andhra Siva temples witness heavy rush on Karthika Masam",
+      "[2026-12-02] President of India Inaugurates the 27th Hornbill Festival in Kisama, Nagaland"
     ]
   },
   "agricultural-pricing-and-farmers-protest-0f6d": {
@@ -384,12 +388,13 @@
     "title": "Accessibility and Welfare Measures for Persons with Disabilities",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 3,
+    "count": 4,
     "section": "GS2",
     "headlines": [
       "[2026-11-30] Kozhikode district wins seven State Disability awards",
       "[2026-12-01] Over 1,600 reserved posts for persons with disabilities unfilled in Kerala aided schools",
-      "[2026-12-02] ADAPT Honours Disability Rights Advocates in Mumbai"
+      "[2026-12-02] ADAPT Honours Disability Rights Advocates in Mumbai",
+      "[2026-12-02] Kerala Government Announces CM Kaaval Mission for Lifelong Care of Persons with Disabilities"
     ]
   },
   "global-anti-corruption-and-judicial-acco-60eb": {
@@ -428,13 +433,14 @@
     "title": "International Criminal Court and Human Rights Trials",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 4,
+    "count": 5,
     "section": "NEWSPAPER",
     "headlines": [
       "[2026-11-30] Ex-Philippines President Duterte pleads not guilty to crimes against humanity at ICC",
       "[2026-12-01] Blow to rights-based order in Shenzhen",
       "[2026-12-01] ICJ and Genocide Convention Cases",
-      "[2026-12-02] Significance of ICJ Genocide Ruling"
+      "[2026-12-02] Significance of ICJ Genocide Ruling",
+      "[2026-12-02] ICJ ruling in Gambia vs Myanmar genocide case hailed as historic"
     ]
   },
   "democratic-elections-and-political-trans-e4e5": {
@@ -465,7 +471,7 @@
     "title": "Israel-Palestine Conflict and Human Rights",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 9,
+    "count": 10,
     "section": "GS2",
     "headlines": [
       "[2026-11-30] Israel opens investigations into alleged attacks on foreign journalists",
@@ -476,7 +482,8 @@
       "[2026-12-01] Germany and Luxembourg condemn attack on journalists in West Bank",
       "[2026-12-02] Trump Notes Alignment with Eisenkot on Iran; Netanyahu Strike Discouraged",
       "[2026-12-02] UN report suggests Israel may have committed crimes against humanity in Lebanon",
-      "[2026-12-02] Outcry Over Israeli Settler Attacks on West Bank Churches"
+      "[2026-12-02] Outcry Over Israeli Settler Attacks on West Bank Churches",
+      "[2026-12-02] Israeli settler attacks on West Bank churches draw global condemnation"
     ]
   },
   "china-north-korea-strategic-and-economic-1a77": {
@@ -496,15 +503,16 @@
     "title": "European Politics and Democratic Elections",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 6,
-    "section": "NEWSPAPER",
+    "count": 7,
+    "section": "GS2",
     "headlines": [
       "[2026-11-30] Spain's conservative leader Feijoo remains quiet on coalition plans",
       "[2026-11-30] Analyzing the downfall of Spain's leftist government",
       "[2026-11-30] Spain Election Results: Defeat of Prime Minister Pedro Sanchez",
       "[2026-11-30] Spain Election Voter Turnout Rises Amid Housing and Far-Right Focus",
       "[2026-12-01] Rightward shift: on Spain’s election results",
-      "[2026-12-02] Implications of Right-Wing Electoral Victory in Spain for Domestic and Global Politics"
+      "[2026-12-02] Implications of Right-Wing Electoral Victory in Spain for Domestic and Global Politics",
+      "[2026-12-02] Spain election: Right-wing victory and its implications for Europe"
     ]
   },
   "artificial-intelligence-sector-governanc-ddc2": {
@@ -584,12 +592,13 @@
     "title": "Russia-Ukraine War",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 3,
+    "count": 4,
     "section": "GS2",
     "headlines": [
       "[2026-11-30] Attacks kill four in Ukraine and Russia amidst heavy drone warfare",
       "[2026-12-02] UK Diplomatic Residence Damaged in Kyiv Amid Intensified Russian Missile and Drone Strikes",
-      "[2026-12-02] Russian Missile Strikes on Kyiv Result in Fatalities"
+      "[2026-12-02] Russian Missile Strikes on Kyiv Result in Fatalities",
+      "[2026-12-02] Russian daytime missile strikes on Kyiv kill multiple civilians"
     ]
   },
   "indian-industrial-production-trends-581e": {
@@ -607,7 +616,7 @@
     "title": "India's Economic Growth and GDP Trends",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 6,
+    "count": 8,
     "section": "NEWSPAPER",
     "headlines": [
       "[2026-11-30] India’s GDP grows 7.9% in July-September",
@@ -615,6 +624,8 @@
       "[2026-11-30] Q2 GDP Estimates for 2026-27 Released",
       "[2026-12-01] UPI transactions ease from festive high to ₹31.13 lakh crore in November",
       "[2026-12-02] Exports Provide Momentum to September Quarter GDP Growth",
+      "[2026-12-02] GDP message: Problems are transient, not structural",
+      "[2026-12-02] Export performance and its role in September quarter GDP growth",
       "[2026-12-02] GDP message: Problems are transient, not structural"
     ]
   },
@@ -704,11 +715,12 @@
     "title": "Ek Bharat Shreshtha Bharat Cultural Exchanges",
     "first": "2026-11-30",
     "last": "2026-12-02",
-    "count": 2,
+    "count": 3,
     "section": "GS1",
     "headlines": [
       "[2026-11-30] Student delegation from Tamil Nadu visits Prayagraj historical sites",
-      "[2026-12-02] Kashi Tamil Sangamam highlights cultural and civilisational links"
+      "[2026-12-02] Kashi Tamil Sangamam highlights cultural and civilisational links",
+      "[2026-12-02] Prime Minister Greets the People of Assam on Assam Day"
     ]
   },
   "national-book-trust-promotion-and-youth--20ca": {
@@ -876,25 +888,28 @@
     "title": "Women's Reservation and Legislative Empowerment in India",
     "first": "2026-12-01",
     "last": "2026-12-02",
-    "count": 5,
+    "count": 7,
     "section": "NEWSPAPER",
     "headlines": [
       "[2026-12-01] Andhra Pradesh plans grand Nari Shakti reception for PM Modi in Tirupati",
       "[2026-12-02] Prime Minister hails passage of women's quota Bills in Lok Sabha as a historic milestone",
       "[2026-12-02] Delimitation and Women’s Representation in Legislatures",
       "[2026-12-02] Debate on Women's Reservation Bill in Parliament",
-      "[2026-12-02] Nirmala Sitharaman writes: A watershed for the women of India"
+      "[2026-12-02] Nirmala Sitharaman writes: A watershed for the women of India",
+      "[2026-12-02] Nirmala Sitharaman writes: A watershed for women",
+      "[2026-12-02] A landmark passage in Lok Sabha and challenges on road ahead"
     ]
   },
   "infrastructure-projects-and-land-acquisi-6d7f": {
     "title": "Infrastructure Projects and Land Acquisition Disputed Surveys",
     "first": "2026-12-01",
     "last": "2026-12-02",
-    "count": 2,
+    "count": 3,
     "section": "GS3",
     "headlines": [
       "[2026-12-01] Maharashtra farmers protest Shaktipeeth Expressway survey",
-      "[2026-12-02] Highway Ministry Proposes Heavy Penalties at Barrier-Free Toll Plazas"
+      "[2026-12-02] Highway Ministry Proposes Heavy Penalties at Barrier-Free Toll Plazas",
+      "[2026-12-02] Highway ministry proposes steep penalties at barrier-free toll plazas"
     ]
   },
   "aircraft-accident-investigations-and-avi-f84d": {
@@ -911,14 +926,15 @@
     "title": "Public Health Initiatives and HIV Awareness Campaigns",
     "first": "2026-12-01",
     "last": "2026-12-02",
-    "count": 5,
+    "count": 6,
     "section": "GS2",
     "headlines": [
       "[2026-12-01] Karnataka AIDS Prevention Society plans dating apps for HIV awareness",
       "[2026-12-02] Mizoram State AIDS Control Society releases film sequel for HIV awareness",
       "[2026-12-02] India's Progress and Persistent Challenges in HIV Mitigation",
       "[2026-12-02] India's progress on global HIV targets and World AIDS Day 2026",
-      "[2026-12-02] Over 47,600 Participants Join 'Nasha Mukt Yuva' Campaign's 11th Week"
+      "[2026-12-02] Over 47,600 Participants Join 'Nasha Mukt Yuva' Campaign's 11th Week",
+      "[2026-12-02] Over 47,600 participate in Viksit Bharat youth anti-drug campaign"
     ]
   },
   "mental-health-ai-chatbots-safety-and-gov-76a2": {
@@ -989,13 +1005,14 @@
     "title": "US Congressional Oversight and Corporate Governance Scandals",
     "first": "2026-12-01",
     "last": "2026-12-02",
-    "count": 4,
+    "count": 5,
     "section": "GS2",
     "headlines": [
       "[2026-12-01] Nvidia CEO faces U.S. Congress grilling amid political controversy",
       "[2026-12-02] U.S. House Passes Bill to Force Release of Epstein Files",
       "[2026-12-02] Nvidia chief faces congressional questioning over alleged willful blindness",
-      "[2026-12-02] GOP Senate chair threatens subpoena following official's withdrawal"
+      "[2026-12-02] GOP Senate chair threatens subpoena following official's withdrawal",
+      "[2026-12-02] Nvidia CEO testifies before US House panels over export controls"
     ]
   },
   "opec-production-quotas-and-middle-east-e-0175": {
@@ -1247,11 +1264,12 @@
     "title": "Municipal Elections and State Election Commission Oversight",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 2,
+    "count": 3,
     "section": "GS2",
     "headlines": [
       "[2026-12-02] Tripura municipal polls: CPI(M) and Congress boycott vote counting over rigging allegations",
-      "[2026-12-02] TDP wins Amadalavalasa chairperson post and JSP secures Rajam municipality in urban polls"
+      "[2026-12-02] TDP wins Amadalavalasa chairperson post and JSP secures Rajam municipality in urban polls",
+      "[2026-12-02] Visakhapatnam District Administration Declares Bank Holiday for Panchayat Polls"
     ]
   },
   "russia-pakistan-bilateral-relations-and--925d": {
@@ -1302,10 +1320,11 @@
     "title": "AI Capabilities and Cryptographic Security Vulnerabilities",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 1,
-    "section": "NEWSPAPER",
+    "count": 2,
+    "section": "GS3",
     "headlines": [
-      "[2026-12-02] Concerns raised over AI capabilities impacting classical cryptographic systems"
+      "[2026-12-02] Concerns raised over AI capabilities impacting classical cryptographic systems",
+      "[2026-12-02] Anthropic finds new method to crack post-quantum encryption math problems"
     ]
   },
   "european-maritime-security-and-sanctions-6486": {
@@ -1353,11 +1372,12 @@
     "title": "US-Iran Diplomatic Relations and Strategic Posture",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 2,
+    "count": 3,
     "section": "GS2",
     "headlines": [
       "[2026-12-02] U.S. President Trump States No Agreement Sought with Iran",
-      "[2026-12-02] Trump asserts shared wavelength with Eisenkot on Iran policy"
+      "[2026-12-02] Trump asserts shared wavelength with Eisenkot on Iran policy",
+      "[2026-12-02] Trump notes alignment with Eisenkot on Iran policy"
     ]
   },
   "taiwan-india-direct-air-connectivity-and-ff1d": {
@@ -1384,11 +1404,12 @@
     "title": "Fuel Consumption Trends and Petroleum Product Demand in India",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 2,
+    "count": 3,
     "section": "GS3",
     "headlines": [
       "[2026-12-02] Diesel consumption falls 3.2% in November; petrol demand rises 9.7%",
-      "[2026-12-02] Aviation Turbine Fuel Prices Reduced by 17 Percent, But Air Fares Remain Stable"
+      "[2026-12-02] Aviation Turbine Fuel Prices Reduced by 17 Percent, But Air Fares Remain Stable",
+      "[2026-12-02] Jet fuel prices slashed by 17%, but airfares remain sticky"
     ]
   },
   "public-sector-bank-privatisation-and-tra-1d28": {
@@ -1455,21 +1476,23 @@
     "title": "Road Safety and Driver Competence in India",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 1,
-    "section": "NEWSPAPER",
+    "count": 2,
+    "section": "GS3",
     "headlines": [
-      "[2026-12-02] Addressing driver competence as a core pillar of Indian road safety"
+      "[2026-12-02] Addressing driver competence as a core pillar of Indian road safety",
+      "[2026-12-02] Bus Collision Near Tuni Injures 19 Returning Voters"
     ]
   },
   "india-tibet-historical-and-cultural-rela-17be": {
     "title": "India-Tibet Historical and Cultural Relations",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 2,
+    "count": 3,
     "section": "NEWSPAPER",
     "headlines": [
       "[2026-12-02] Examining India's enduring historical and cultural ties with Tibet",
-      "[2026-12-02] Navigating Truth and Propaganda in Shaping Tibet's Future"
+      "[2026-12-02] Navigating Truth and Propaganda in Shaping Tibet's Future",
+      "[2026-12-02] Imperatives of truth and historical context in shaping Tibet's future"
     ]
   },
   "police-leadership-appointments-and-supre-6afa": {
@@ -1496,14 +1519,15 @@
     "title": "Parliamentary Dynamics and Inter-Party Alliances in Lok Sabha",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 5,
+    "count": 6,
     "section": "GS2",
     "headlines": [
       "[2026-12-02] Shifting political alignments and new equations visible inside Lok Sabha",
       "[2026-12-02] Sharad Pawar Watches Daughter's Lok Sabha Speech from Hospital",
       "[2026-12-02] Political alliances debated in Lok Sabha",
       "[2026-12-02] MP prioritizes parliamentary duty over personal ceremony",
-      "[2026-12-02] Informal Political Interactions Surface in Parliament"
+      "[2026-12-02] Informal Political Interactions Surface in Parliament",
+      "[2026-12-02] Informal Parliamentary Interactions Highlighted in Political Banter"
     ]
   },
   "aravalli-range-conservation-and-ecologic-2c8e": {
@@ -1631,10 +1655,11 @@
     "title": "Member of Parliament Demises and Vacancies",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 1,
+    "count": 2,
     "section": "GS2",
     "headlines": [
-      "[2026-12-02] West Bengal BJP MP Abhijit Gangopadhyay passes away in Delhi"
+      "[2026-12-02] West Bengal BJP MP Abhijit Gangopadhyay passes away in Delhi",
+      "[2026-12-02] BJP Lok Sabha MP and Former High Court Judge Passes Away"
     ]
   },
   "congress-mp-prashant-padole-injured-in-n-ac0f": {
@@ -1751,19 +1776,21 @@
     "title": "Political Discourse and Cultural Tropes in Indian Parliamentary Democracy",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 1,
+    "count": 2,
     "section": "NEWSPAPER",
     "headlines": [
-      "[2026-12-02] The Evolution of 'Abdul' as a Trope in Indian Political Lexicon and Parliamentary Debates"
+      "[2026-12-02] The Evolution of 'Abdul' as a Trope in Indian Political Lexicon and Parliamentary Debates",
+      "[2026-12-02] Evolution of 'Abdul' as a political trope in India's lexicon"
     ]
   },
   "us-china-strategic-relations-and-global--59c9": {
     "title": "US-China Strategic Relations and Global Geopolitics",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 1,
+    "count": 2,
     "section": "NEWSPAPER",
     "headlines": [
+      "[2026-12-02] America does have a special relationship — with China",
       "[2026-12-02] America does have a special relationship — with China"
     ]
   },
@@ -1771,9 +1798,10 @@
     "title": "Urban Cleanliness and Municipal Governance Initiatives",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 1,
-    "section": "GS3",
+    "count": 2,
+    "section": "NEWSPAPER",
     "headlines": [
+      "[2026-12-02] From Navi Mumbai, and for it, lessons in cleanliness",
       "[2026-12-02] From Navi Mumbai, and for it, lessons in cleanliness"
     ]
   },
@@ -1781,9 +1809,10 @@
     "title": "Geopolitics of Artificial Intelligence and Global Governance",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 1,
+    "count": 2,
     "section": "NEWSPAPER",
     "headlines": [
+      "[2026-12-02] Geopolitics is shaping the evolution of AI, not the other way around",
       "[2026-12-02] Geopolitics is shaping the evolution of AI, not the other way around"
     ]
   },
@@ -1791,10 +1820,11 @@
     "title": "Constitutional Philosophy and Dr. B.R. Ambedkar's Legacy",
     "first": "2026-12-02",
     "last": "2026-12-02",
-    "count": 1,
+    "count": 2,
     "section": "NEWSPAPER",
     "headlines": [
-      "[2026-12-02] What do we talk about when we talk about the Constitution and Ambedkar?"
+      "[2026-12-02] What do we talk about when we talk about the Constitution and Ambedkar?",
+      "[2026-12-02] Reflecting on the Constitution and Dr. B.R. Ambedkar's Legacy"
     ]
   },
   "air-quality-management-and-pollution-con-d20f": {
@@ -1815,6 +1845,100 @@
     "section": "GS3",
     "headlines": [
       "[2026-12-02] Paddy Stubble Burning Incidents Drop by Over 90% in NCR Compared to 2021"
+    ]
+  },
+  "warren-buffett-s-legacy-and-value-invest-448b": {
+    "title": "Warren Buffett's Legacy and Value Investing Principles",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 4,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-02] Investing legend Warren Buffett passes away at 96",
+      "[2026-12-02] Exploring Warren Buffett's wealth and philanthropic distribution",
+      "[2026-12-02] Legendary investor Warren Buffett passes away at age 96",
+      "[2026-12-02] Billionaire philanthropist and investor Warren Buffett dies at 96"
+    ]
+  },
+  "bangladesh-political-transition-and-post-2026": {
+    "title": "Bangladesh Political Transition and Post-Hasina Stability",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 2,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-02] Bangladesh PM Tarique Rahman warns against destabilisation amid Hasina return tensions",
+      "[2026-12-02] Hasina expresses readiness to return to Bangladesh through land"
+    ]
+  },
+  "extreme-weather-events-and-flash-floods-33f0": {
+    "title": "Extreme Weather Events and Flash Floods",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 1,
+    "section": "GS1",
+    "headlines": [
+      "[2026-12-02] Southern California storm triggers flash floods and emergency rescues"
+    ]
+  },
+  "gold-loan-sector-trends-and-asset-qualit-0649": {
+    "title": "Gold Loan Sector Trends and Asset Quality Risks",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-02] Gold loan boom loses sheen as falling prices trigger auctions"
+    ]
+  },
+  "regional-freedom-fighters-and-colonial-h-f125": {
+    "title": "Regional Freedom Fighters and Colonial History in South India",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 1,
+    "section": "GS1",
+    "headlines": [
+      "[2026-12-02] Stalin’s ‘betrayal’ jibe revives legacy of Kattabomman and Ettappan"
+    ]
+  },
+  "digital-information-quality-and-propagan-e964": {
+    "title": "Digital Information Quality and Propaganda Dynamics",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 1,
+    "section": "NEWSPAPER",
+    "headlines": [
+      "[2026-12-02] In age of slopaganda, scroll, think, repeat"
+    ]
+  },
+  "corporate-governance-and-leadership-cont-36a4": {
+    "title": "Corporate Governance and Leadership Controversies in Conglomerates",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 1,
+    "section": "NEWSPAPER",
+    "headlines": [
+      "[2026-12-02] Tatas' governance crisis is ungainly and unsustainable"
+    ]
+  },
+  "regional-cinema-distribution-and-infrast-6718": {
+    "title": "Regional Cinema Distribution and Infrastructure Challenges in India",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 1,
+    "section": "NEWSPAPER",
+    "headlines": [
+      "[2026-12-02] The Crisis of Screen Infrastructure for Regional Cinema in India"
+    ]
+  },
+  "historic-parliamentary-legislation-and-l-6827": {
+    "title": "Historic Parliamentary Legislation and Long-Pending Policy Reforms",
+    "first": "2026-12-02",
+    "last": "2026-12-02",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-02] Prime Minister Welcomes Passage of Historic Bills in Parliament"
     ]
   }
 }

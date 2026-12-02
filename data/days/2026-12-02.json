@@ -4962,6 +4962,59 @@
       "thread_id": "religious-controversies-and-heritage-sit-796b",
       "thread_title": "Religious Controversies and Heritage Sites in South India",
       "image_query": "Thirupparankundram temple hill Madurai"
+    },
+    {
+      "id": "fbae4859857c",
+      "date": "2026-12-02",
+      "added_at": "2026-12-02T15:00:03+05:30",
+      "source": "The Hindu",
+      "title": "Keralam CM announces mission for lifelong care for persons with disabilities",
+      "link": "https://www.thehindu.com/news/national/kerala/keralam-cm-satheesan-announces-mission-for-lifelong-personalised-care-for-persons-with-disabilities/article71768399.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "Kerala Government Announces CM Kaaval Mission for Lifelong Care of Persons with Disabilities",
+      "ir": false,
+      "summary": "The Kerala government is set to launch the CM Kaaval Mission to provide lifelong, individual care for persons with disabilities using a 'one person, one record, one care plan' framework. Chaired by the Chief Minister, the initiative focuses on early detection, universal issuance of Unique Disability ID (UDID) cards, and establishing permanent and temporary residential care facilities from the State down to the ward level.",
+      "key_points": [
+        "Based on a 'one person, one record, one care plan' approach for holistic disability support.",
+        "Aims to bridge gaps in UDID card coverage for the estimated 8.73 lakh persons with disabilities in the State.",
+        "Involves setting up permanent and temporary care homes at the local level with funding from State, Union, and CSR sources."
+      ],
+      "prelims_facts": [
+        "CM Kaaval Mission was launched by the Kerala government for lifelong care of persons with disabilities.",
+        "The mission uses a 'one person, one record, one care plan' approach."
+      ],
+      "category": "Social Issues & Welfare",
+      "syllabus": "GS2 - Social Justice: Welfare schemes for vulnerable sections of the population by the Centre and States.",
+      "thread_id": "accessibility-and-welfare-measures-for-p-6330",
+      "thread_title": "Accessibility and Welfare Measures for Persons with Disabilities",
+      "image_query": "disability support welfare meeting"
+    },
+    {
+      "id": "0952d4a07675",
+      "date": "2026-12-02",
+      "added_at": "2026-12-02T15:00:03+05:30",
+      "source": "The Hindu",
+      "title": "CM Vijay to move Supreme Court against order dismissing his plea to reject election petition, Madras HC told",
+      "link": "https://www.thehindu.com/news/national/tamil-nadu/cm-vijay-to-move-supreme-court-against-order-dismissing-his-plea-to-reject-election-petition-madras-hc-told/article71768216.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "Tamil Nadu CM to Challenge Madras HC Order on Election Petition in Supreme Court",
+      "ir": false,
+      "summary": "Tamil Nadu Chief Minister C. Joseph Vijay informed the Madras High Court of his intention to approach the Supreme Court to challenge an order dismissing his application to reject an election petition. The petition challenges his victory from the Perambur Assembly constituency in recent general elections.",
+      "key_points": [
+        "The Madras High Court previously dismissed an application to reject an election petition against the Chief Minister's victory.",
+        "Senior counsel representing the Chief Minister confirmed plans to appeal the dismissal order before the Supreme Court.",
+        "Pending the potential Supreme Court intervention, related proceedings to strike off specific paragraphs of the petition remain subject to judicial discretion."
+      ],
+      "prelims_facts": [
+        "Election petitions challenging assembly election victories can be appealed in higher judicial forums including the Supreme Court."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Structure, organization and functioning of the Judiciary.",
+      "thread_id": "political-controversies-and-criminal-inv-7473",
+      "thread_title": "Political Controversies and Criminal Investigations",
+      "image_query": "Madras High Court building"
     }
   ],
   "coverage": {
@@ -4970,9 +5023,9 @@
         "source": "The Hindu",
         "returned": 60,
         "dup_title": 0,
-        "dup_seen": 51,
+        "dup_seen": 58,
         "stale": 0,
-        "filed": 9,
+        "filed": 2,
         "failed": false
       },
       "https://www.thehindu.com/news/international/feeder/default.rss": {
@@ -5068,14 +5121,14 @@
       "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3": {
         "source": "PIB",
         "returned": 20,
-        "dup_title": 11,
-        "dup_seen": 9,
-        "stale": 0,
+        "dup_title": 12,
+        "dup_seen": 7,
+        "stale": 1,
         "filed": 0,
         "failed": false
       }
     },
-    "added": 9,
+    "added": 2,
     "duplicates_skipped": 0
   }
 }
