@@ -83,7 +83,12 @@ def build_report() -> str:
         cap_problems = caption_issues(videos, drive_url) if videos else ["no videos"]
     except Exception as e:  # noqa: BLE001
         cap_problems = [f"caption check could not run: {e}"]
-    expected_n = int(env("MAX_VIDEOS", "4") or 4)
+    raw_mv = (env("MAX_VIDEOS", "4") or "4").strip().lower().replace(" ", "")     # "4", "2" or "only2" (redo one video)
+    if raw_mv.startswith("only") and any(c.isdigit() for c in raw_mv[4:]):
+        wanted = {int(c) for c in raw_mv[4:] if c in "1234"}
+    else:
+        wanted = set(range(1, (int(raw_mv) if raw_mv.isdigit() and 1 <= int(raw_mv) <= 4 else 4) + 1))
+    expected_n = len(wanted)
     preview = env("PREVIEW_MODE", "0") == "1"      # a preview run never touches stored data or Drive: those checks are "skipped"
     pdf = cover.get("pdf", {})
     built, drive = pdf.get("built", {}), pdf.get("drive", {})
@@ -103,12 +108,12 @@ def build_report() -> str:
          "All 5 PDFs uploaded to Google Drive and verified (same file IDs, size matches)"),
         (cover.get("check_ok") if cover else None, "Coverage check: every story each feed returned was filed, was a duplicate, or was skipped as old news"),
         (None if preview else bool(cyc), "5-day cycle position recorded (and any reset logged)"),
-        (len(videos) >= min(4, expected_n), f"{len(videos)} of {min(4, expected_n)} videos generated"),
+        (len(videos) >= expected_n, f"{len(videos)} of {expected_n} videos generated"),
         (all(v.get("duration_ok") for v in videos) if videos else False, "Every video is between 1 and 2 minutes"),
-        (covers[1] if 1 in by_video else False, "Video 1 covers GS1 and GS2 (without international relations)"),
-        (covers[2] if 2 in by_video else False, "Video 2 covers GS3 and GS4"),
-        (covers[3] if 3 in by_video else False, "Video 3 covers Newspaper Articles (editorials, opinion, explainers)"),
-        (covers[4] if 4 in by_video else False, "Video 4 covers International Relations"),
+        ((covers[1] if 1 in by_video else False) if 1 in wanted else None, "Video 1 covers GS1 and GS2 (without international relations)"),
+        ((covers[2] if 2 in by_video else False) if 2 in wanted else None, "Video 2 covers GS3 and GS4"),
+        ((covers[3] if 3 in by_video else False) if 3 in wanted else None, "Video 3 covers Newspaper Articles (editorials, opinion, explainers)"),
+        ((covers[4] if 4 in by_video else False) if 4 in wanted else None, "Video 4 covers International Relations"),
         (not errors, "Workflow completed without errors"),
     ]
 
