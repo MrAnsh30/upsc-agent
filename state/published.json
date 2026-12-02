@@ -91,5 +91,48 @@
     "youtube_url": "https://www.youtube.com/shorts/Sb6tUB459g4",
     "instagram_id": "18403580911163691",
     "instagram_url": "https://www.instagram.com/reel/DgcKWcIv3vd/"
+  },
+  {
+    "published_at": "2026-12-02T09:19:01+00:00",
+    "title": "Disability Awards, Belagavi Protest & Delimitation Bill",
+    "video_number": 1,
+    "file": "output/videos/video_01.mp4",
+    "news_ids": [
+      "43b58d860f49",
+      "e13f00c0af6f",
+      "590caa0dac06",
+      "f17f8079d776",
+      "f70898b5f315"
+    ],
+    "thread_ids": [
+      "accessibility-and-welfare-measures-for-p-6330",
+      "delimitation-exercise-and-electoral-refo-0335",
+      "inter-state-border-disputes-and-administ-a407",
+      "religious-controversies-and-heritage-sit-796b"
+    ],
+    "youtube_id": "2ikVviBuibU",
+    "youtube_url": "https://www.youtube.com/shorts/2ikVviBuibU",
+    "instagram_id": "18403231915163035",
+    "instagram_url": "https://www.instagram.com/reel/DgcN3ShhJTv/"
+  },
+  {
+    "published_at": "2026-12-02T09:20:09+00:00",
+    "title": "Maharashtra Food Safety Crackdown and Andhra Public Finance Goals",
+    "video_number": 2,
+    "file": "output/videos/video_02.mp4",
+    "news_ids": [
+      "1570a0f9a058",
+      "5140c7011edc",
+      "611c37cc8b3e"
+    ],
+    "thread_ids": [
+      "food-safety-and-packaging-standards-in-i-66a9",
+      "inflation-and-consumer-price-trends-in-i-d0f6",
+      "state-level-economic-development-and-for-8c26"
+    ],
+    "youtube_id": "QPsWr4ZrKJM",
+    "youtube_url": "https://www.youtube.com/shorts/QPsWr4ZrKJM",
+    "instagram_id": "18083049746584819",
+    "instagram_url": "https://www.instagram.com/reel/DgcN_RfIwWB/"
   }
 ]
