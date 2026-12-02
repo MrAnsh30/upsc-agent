@@ -33,7 +33,18 @@ VOICE = env("TTS_VOICE", "hi-IN-SwaraNeural")     # Hindi: hi-IN-SwaraNeural (fe
 FALLBACK_VOICE = "en-IN-NeerjaNeural"             # used only if the Hindi script could not be generated
 RATE = env("TTS_RATE", "-4%")
 ITEMS_PER_VIDEO = int(env("ITEMS_PER_VIDEO", "5"))
-MAX_VIDEOS = int(env("MAX_VIDEOS", "4"))          # 4 themed videos a day (YouTube free quota allows ~6 uploads/day)
+def _parse_videos(raw: str) -> tuple[int, set[int]]:
+    """'4' = videos 1-4 | '2' = videos 1-2 | 'only2' or 'only2,3' = just those videos (to redo a video that failed)."""
+    raw = (raw or "4").strip().lower().replace(" ", "")
+    if raw.startswith("only"):
+        wanted = {int(x) for x in raw[4:].replace(",", " ").split() if x.isdigit() and 1 <= int(x) <= 4}
+        if wanted:
+            return 4, wanted
+    return (int(raw) if raw.isdigit() and 1 <= int(raw) <= 4 else 4), set()
+
+
+MAX_VIDEOS, ONLY_VIDEOS = _parse_videos(env("MAX_VIDEOS", "4"))   # 4 themed videos a day (YouTube free quota allows ~6 uploads/day)
+SCRIPT_TRIES = int(env("SCRIPT_TRIES", "3"))
 MIN_SECONDS = int(env("MIN_VIDEO_SECONDS", "60"))       # every video must run between 1 and 2 minutes
 MAX_SECONDS = int(env("MAX_VIDEO_SECONDS", "120"))
 TARGET_SECONDS = int(env("TARGET_VIDEO_SECONDS", "88"))  # aim inside the window, not at its edges
@@ -83,7 +94,7 @@ def group_items(items: list[dict]) -> dict[int, list[dict]]:
         v = int(it.get("video") or 0)
         if v in THEMES:
             groups.setdefault(v, []).append(it)
-    return {v: balanced_cap(g, ITEMS_PER_VIDEO) for v, g in sorted(groups.items()) if v <= MAX_VIDEOS}
+    return {v: balanced_cap(g, ITEMS_PER_VIDEO) for v, g in sorted(groups.items()) if v <= MAX_VIDEOS and (not ONLY_VIDEOS or v in ONLY_VIDEOS)}
 
 
 def word_budget(n_items: int) -> tuple[int, int, int]:
@@ -187,6 +198,24 @@ def with_defaults(s: dict, group: list[dict], theme: dict) -> dict:
     return s
 
 
+def usable_script(raw) -> dict | None:
+    """Accept the model's answer if it has a hook and scenes with narration. Tolerates a list wrapper, a {"script": {...}}
+    wrapper and a plain-string hook; returns None when it is not usable (then the caller asks again)."""
+    if isinstance(raw, list):
+        raw = next((x for x in raw if isinstance(x, dict)), None)
+    if isinstance(raw, dict) and "scenes" not in raw:
+        raw = next((v for v in raw.values() if isinstance(v, dict) and "scenes" in v), raw)
+    if not isinstance(raw, dict) or not raw.get("hook") or not isinstance(raw.get("scenes"), list) or not raw["scenes"]:
+        return None
+    if isinstance(raw["hook"], str):
+        raw["hook"] = {"text": raw["hook"], "screen": ""}
+    if not isinstance(raw["hook"], dict) or not raw["hook"].get("text"):
+        return None
+    if not all(isinstance(x, dict) and x.get("narration") for x in raw["scenes"]):
+        return None
+    return raw
+
+
 def write_script(group: list[dict], video_no: int, extra: str = "") -> dict:
     theme = THEMES[video_no]
     hook_w, scene_w, outro_w = word_budget(len(group))
@@ -241,8 +270,18 @@ Return JSON: {{"title":"<=70 chars, ENGLISH, specific: name the 2 biggest topics
 ITEMS:
 {listing}"""
     try:
-        s = llm_json(prompt)
-        assert s.get("scenes") and s.get("hook")
+        s = None
+        for attempt in range(SCRIPT_TRIES):          # a slow/odd AI answer is usually fine on the next try
+            raw = llm_json(prompt if attempt == 0 else prompt + "\n\nIMPORTANT: your last answer did not follow the format. Return ONLY "
+                           "one JSON object with the keys title, hook{text,screen}, scenes[{i,narration,screen_title,bullets}], outro, "
+                           "key_points, description, hashtags.")
+            s = usable_script(raw)
+            if s:
+                break
+            keys = list(raw)[:6] if isinstance(raw, dict) else type(raw).__name__
+            print(f"[warn] script attempt {attempt + 1}/{SCRIPT_TRIES} for video {video_no}: answer had no usable hook/scenes (got {keys}); retrying")
+        if not s:
+            raise ValueError(f"the AI did not return a usable script after {SCRIPT_TRIES} tries (no hook/scenes)")
         if NARRATION_LANG == "hi":
             spoken = " ".join([s["hook"]["text"], s.get("outro", "")] + [x["narration"] for x in s["scenes"]])
             assert re.search(r"[\u0900-\u097F]", spoken), "narration is not Hindi"
@@ -671,7 +710,7 @@ def main() -> int:
         (OUT / "manifest.json").write_text(json.dumps({"drive_url": bundle.get("drive_url", ""), "videos": []}))
         return 0
     groups = group_items(bundle["items"])
-    missing = [v for v in THEMES if v <= MAX_VIDEOS and v not in groups]
+    missing = [v for v in THEMES if v <= MAX_VIDEOS and (not ONLY_VIDEOS or v in ONLY_VIDEOS) and v not in groups]
     if missing:
         print(f"[warn] no content for video(s) {missing}; they will not be made today")
         log_event("error", where="video content", msg=f"no items for video(s) {missing}")
