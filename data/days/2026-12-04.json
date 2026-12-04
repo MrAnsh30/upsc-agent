@@ -5594,6 +5594,82 @@
       "thread_id": "national-human-rights-commission-and-hum-2378",
       "thread_title": "National Human Rights Commission and Human Rights Protection",
       "image_query": "National Human Rights Commission India"
+    },
+    {
+      "id": "a31c3c233ce4",
+      "date": "2026-12-04",
+      "added_at": "2026-12-04T17:15:53+05:30",
+      "source": "The Hindu",
+      "title": "LVPEI receives national award for empowering persons with disabilities",
+      "link": "https://www.thehindu.com/news/cities/Hyderabad/lvpei-receives-national-award-for-empowering-persons-with-disabilities/article71776845.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "LVPEI Receives National Award for Empowering Persons with Disabilities",
+      "ir": false,
+      "summary": "The Institute for Vision Rehabilitation of the L.V. Prasad Eye Institute (LVPEI) has been honoured with the National Award for the Empowerment of Persons with Disabilities 2026. Conferred by the President of India on the International Day of Persons with Disabilities, the recognition highlights LVPEI's comprehensive approach, integrating rehabilitation into eye care through early intervention, low vision care, livelihood training, and job placement services across its extensive network.",
+      "key_points": [
+        "LVPEI received the National Award for the Empowerment of Persons with Disabilities 2026 at Vigyan Bhavan, New Delhi.",
+        "The award was presented by President Droupadi Murmu on the International Day of Persons with Disabilities.",
+        "LVPEI is noted as the sole eye institute in India offering integrated rehabilitation services for incurable visual impairments, spanning over 320 centres."
+      ],
+      "prelims_facts": [
+        "The National Award for the Empowerment of Persons with Disabilities is organised by the Department of Empowerment of Persons with Disabilities (Divyangjan), Ministry of Social Justice and Empowerment."
+      ],
+      "category": "Social Issues & Welfare",
+      "syllabus": "GS2 - Social Justice: Welfare schemes for vulnerable sections and persons with disabilities",
+      "thread_id": "accessibility-and-welfare-measures-for-p-6330",
+      "thread_title": "Accessibility and Welfare Measures for Persons with Disabilities",
+      "image_query": "eye institute rehabilitation award"
+    },
+    {
+      "id": "9df9741ef9b4",
+      "date": "2026-12-04",
+      "added_at": "2026-12-04T17:15:53+05:30",
+      "source": "The Hindu",
+      "title": "LDF MPs seek expunction of Amit Shah’s controversial remark from Rajya Sabha records, demand apology",
+      "link": "https://www.thehindu.com/news/national/ldf-mps-seek-expunction-of-amit-shahs-controversial-remark-from-rajya-sabha-records-demand-apology/article71776808.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "LDF MPs Demand Expunction and Apology for Amit Shah's Rajya Sabha Remark",
+      "ir": false,
+      "summary": "Left Democratic Front MPs have written to the Rajya Sabha Chairman demanding the expunction of a controversial expression used by Union Home Minister Amit Shah during parliamentary deliberations. The lawmakers characterised the remark as derogatory and communally offensive, arguing that it violates constitutional values of secularism, equality, and fraternity, and urged invocation of Rule 261 of the Rules of Procedure and Conduct of Business in the Council of States.",
+      "key_points": [
+        "Six LDF MPs wrote to the Rajya Sabha Chairman protesting the Union Home Minister's expression during House proceedings.",
+        "The MPs asserted that disparaging a religious community violates constitutional values of secularism, equality, and fraternity.",
+        "The representation invokes Rule 261 of the Rules of Procedure and Conduct of Business in the Council of States to demand expunction and an apology."
+      ],
+      "prelims_facts": [
+        "Rule 261 of the Rules of Procedure and Conduct of Business in the Council of States governs the expunction of words from proceedings."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity: Parliament and State Legislatures—structure, functioning, conduct of business and privileges",
+      "thread_id": "political-discourse-and-parliamentary-de-7eff",
+      "thread_title": "Political Discourse and Parliamentary Debates on Minority Rights",
+      "image_query": "parliament house new delhi"
+    },
+    {
+      "id": "07ad53b6b612",
+      "date": "2026-12-04",
+      "added_at": "2026-12-04T17:15:53+05:30",
+      "source": "Indian Express",
+      "title": "After missing delimitation vote, Congress MP Padole drops Rs 5 crore bribery bomb",
+      "link": "https://indianexpress.com/article/india/delimitation-vote-support-congress-mp-padole-5-crore-bribery-bomb-fake-accident-10991673/",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "Congress MP Prashant Padole Alleges Bribery Attempt Ahead of Delimitation Vote",
+      "ir": false,
+      "summary": "Congress MP Prashant Padole has claimed he was offered Rs 5 crore by an intermediary several months prior to support the Delimitation Bill vote. The revelation follows an internal party inquiry into a vehicular accident that delayed his travel to Delhi. Padole stated that he had informed senior party leadership about the alleged approach at the time and called for an official investigation into the circumstances surrounding his repeated accidents.",
+      "key_points": [
+        "Congress MP Prashant Padole alleged an intermediary offered him Rs 5 crore to support the Delimitation Bill months prior to the vote.",
+        "Padole stated he had previously notified party leadership regarding the bribe offer.",
+        "The MP also demanded a formal inquiry into his recent road accident which delayed his travel for the legislative vote."
+      ],
+      "prelims_facts": [],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity: Representation of People's Act and Electoral Reforms",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "indian parliament building exterior"
     }
   ],
   "coverage": {
@@ -5602,18 +5678,18 @@
         "source": "The Hindu",
         "returned": 60,
         "dup_title": 0,
-        "dup_seen": 46,
+        "dup_seen": 58,
         "stale": 0,
-        "filed": 14,
+        "filed": 2,
         "failed": false
       },
       "https://www.thehindu.com/news/international/feeder/default.rss": {
         "source": "The Hindu",
         "returned": 31,
         "dup_title": 0,
-        "dup_seen": 28,
+        "dup_seen": 31,
         "stale": 0,
-        "filed": 3,
+        "filed": 0,
         "failed": false
       },
       "https://www.thehindu.com/business/Economy/feeder/default.rss": {
@@ -5665,49 +5741,49 @@
         "source": "Indian Express",
         "returned": 49,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 48,
         "stale": 0,
-        "filed": 49,
+        "filed": 1,
         "failed": false
       },
       "https://indianexpress.com/section/world/feed/": {
         "source": "Indian Express",
         "returned": 12,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 12,
         "stale": 0,
-        "filed": 12,
+        "filed": 0,
         "failed": false
       },
       "https://indianexpress.com/section/explained/feed/": {
         "source": "Indian Express",
-        "returned": 15,
+        "returned": 14,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 14,
         "stale": 0,
-        "filed": 15,
+        "filed": 0,
         "failed": false
       },
       "https://indianexpress.com/section/opinion/feed/": {
         "source": "Indian Express",
         "returned": 15,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 15,
         "stale": 0,
-        "filed": 15,
+        "filed": 0,
         "failed": false
       },
       "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3": {
         "source": "PIB",
         "returned": 20,
-        "dup_title": 12,
-        "dup_seen": 4,
-        "stale": 0,
-        "filed": 4,
+        "dup_title": 10,
+        "dup_seen": 5,
+        "stale": 5,
+        "filed": 0,
         "failed": false
       }
     },
-    "added": 112,
+    "added": 3,
     "duplicates_skipped": 0
   }
 }

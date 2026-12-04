@@ -2055,17 +2055,22 @@
       "source": "The Hindu",
       "title": "Three Indians in custody in London after violent crime",
       "link": "https://www.thehindu.com/news/international/three-indians-in-custody-in-london-after-violent-crime/article71766148.ece",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
+      "section": "GS2",
+      "status": "ok",
+      "ir": true,
+      "summary": "Three young Indian men in London have been remanded in custody after being charged with causing grievous bodily harm following a stabbing incident outside an East London hotel. The Indian High Commission in London stated it is coordinating with local authorities to ascertain details and provide necessary assistance.",
+      "key_points": [
+        "Three Indian nationals charged with grievous bodily harm after a London stabbing.",
+        "Defendants appeared at Westminster Magistrates' Court and remain in custody.",
+        "Indian High Commission in London is in touch with local authorities for consular assistance."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations: Indian Diaspora",
+      "thread_id": "overseas-indian-diaspora-welfare-and-ass-73a9",
+      "thread_title": "Overseas Indian Diaspora Welfare and Assistance",
+      "image_query": "Indian High Commission London",
+      "headline": "Three Indian nationals held in London over violent assault"
     },
     {
       "id": "88ef308af67d",
@@ -2126,17 +2131,22 @@
       "source": "The Hindu",
       "title": "Nvidia’s Jensen Huang tells House panels he did not believe woman with whom he had affair was spy",
       "link": "https://www.thehindu.com/news/international/nvidias-jensen-huang-appears-for-questioning-on-capitol-hill-plans-to-apologise-for-affairs/article71766144.ece",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
+      "section": "GS3",
+      "status": "ok",
+      "ir": true,
+      "summary": "Nvidia CEO Jensen Huang testified before US House panels, asserting that he did not believe a former associate was a spy and maintaining that his company complied with export control laws without knowingly diverting advanced AI chips to China. Huang also argued against overly stringent US export controls while acknowledging the need for regulatory boundaries.",
+      "key_points": [
+        "Nvidia CEO Jensen Huang appeared before US lawmakers in closed-door hearings.",
+        "Defended company compliance with US export controls on high-powered computer chips.",
+        "Voiced opposition to overly restrictive export rules while supporting regulatory boundaries for national security."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "Economy",
+      "syllabus": "GS3 - Economy: Technology and Export Controls",
+      "thread_id": "us-congressional-oversight-and-corporate-c6ac",
+      "thread_title": "US Congressional Oversight and Corporate Governance Scandals",
+      "image_query": "US Capitol building Washington",
+      "headline": "Nvidia CEO testifies before US House panels over export rules"
     },
     {
       "id": "c1e4f89224c4",
@@ -2767,17 +2777,24 @@
       "source": "Indian Express",
       "title": "Gold Rate Today, December 2: Check 18, 22 and 24 carat gold prices in Chennai, Mumbai, Delhi, Kolkata and other cities",
       "link": "https://indianexpress.com/article/india/gold-rate-today-december-2-check-18-22-and-24-carat-gold-prices-in-chennai-mumbai-delhi-kolkata-and-other-cities-10987718/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Gold prices in India dipped across purities, with 24-carat gold trading at Rs 12,535 per gram and 22-carat gold at Rs 11,490 per gram, reflecting recent decreases. Market experts note that domestic bullion prices are influenced by international futures trends alongside currency movements between the Indian rupee and the US dollar.",
+      "key_points": [
+        "24-carat gold price stands at Rs 12,535 per gram and 22-carat at Rs 11,490 per gram.",
+        "MCX gold futures opened lower at the start of December trading.",
+        "Rupee-dollar exchange rate plays a vital cushioning role for domestic bullion prices."
+      ],
+      "prelims_facts": [
+        "Gold prices in India for 24K stand at Rs 12,535 per gram."
+      ],
+      "category": "Economy",
+      "syllabus": "GS3 - Economy: Indian Economy and Commodity Markets",
+      "thread_id": "gold-price-trends-safe-haven-demand-and--998a",
+      "thread_title": "Gold Price Trends, Safe-Haven Demand and Commodity Markets",
+      "image_query": "Gold bullion bars market",
+      "headline": "Gold rates decline across major Indian cities in early December"
     },
     {
       "id": "b6bdb3ecf072",
@@ -2834,17 +2851,22 @@
       "source": "Indian Express",
       "title": "Another LoC story: A returned ex-militant, a divided family, and death by drowning",
       "link": "https://indianexpress.com/article/india/another-loc-story-a-returned-ex-militant-a-divided-family-and-death-by-drowning-10987384/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
+      "summary": "A 54-year-old returned ex-militant drowned in the Kishenganga river while allegedly attempting to cross the highly fortified Line of Control to visit his family in Pakistan Occupied Kashmir. His family had been deported following policy crackdowns, and local authorities noted he was under regular monitoring by security forces as part of rehabilitation protocols.",
+      "key_points": [
+        "A returned ex-militant drowned while attempting to cross the Kishenganga river across the LoC.",
+        "Family members had been deported following security measures implemented after the April 2025 Pahalgam attack.",
+        "Returned ex-militants in Jammu and Kashmir are mandated to periodically report to security forces."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "Internal Security & Defence",
+      "syllabus": "GS3 - Internal Security: Border Area Security and Management",
+      "thread_id": "nia-counter-terrorism-raids-in-jammu-and-dab6",
+      "thread_title": "NIA Counter-Terrorism Raids in Jammu and Kashmir",
+      "image_query": "Line of Control Kashmir river",
+      "headline": "Returned ex-militant drowns while crossing LoC in Kashmir"
     },
     {
       "id": "ffbf30ff96be",
@@ -3399,17 +3421,22 @@
       "source": "Indian Express",
       "title": "Congress MP Padole flies to Delhi after hours on Nagpur runway, ‘vote chori’ charge",
       "link": "https://indianexpress.com/article/india/prashant-padole-congress-supreme-court-nagpur-police-delimitation-vote-10986445/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
+      "summary": "Lok Sabha proceedings witnessed sharp exchanges after opposition leaders alleged that Congress MP Prashant Padole was deliberately prevented from travelling from Nagpur to Delhi to cast his vote on the Delimitation Bill. While opposition benches accused the government of undermining parliamentary voting rights, treasury benches denied issuing any restrictive orders.",
+      "key_points": [
+        "Controversy arose over delayed chartered flight carrying injured MP Prashant Padole to Delhi.",
+        "Opposition alleged a deliberate attempt to block a crucial vote on the Delimitation Bill.",
+        "Union Home Minister denied government interference or orders to stop any parliamentarian."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Parliament and State Legislatures - structure, functioning, conduct of business.",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "Indian Parliament building New Delhi",
+      "headline": "Congress MP Prashant Padole's travel delay sparks parliamentary uproar"
     },
     {
       "id": "733385dddf31",
@@ -3653,17 +3680,24 @@
       "source": "Indian Express",
       "title": "Gold Rate Today, December 1: Check 18, 22 and 24 carat gold prices in Chennai, Mumbai, Delhi, Kolkata and other cities",
       "link": "https://indianexpress.com/article/india/gold-rate-today-december-1-check-18-22-and-24-carat-gold-prices-in-chennai-mumbai-delhi-kolkata-and-other-cities-10985929/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Gold prices in India saw a downward revision, with 24-carat gold trading at Rs 12,600 per gram. Precious metals entered December under downward pressure following significant monthly declines, as global markets anticipated critical US employment data and upcoming Federal Reserve monetary policy decisions.",
+      "key_points": [
+        "24-carat gold price stood at Rs 12,600 per gram, reflecting a minor drop from previous days.",
+        "Global gold prices traded near $3,620/oz following a weak November performance.",
+        "Market sentiment remains tied to upcoming US jobs data and Federal Reserve policy announcements."
+      ],
+      "prelims_facts": [
+        "24-carat gold price in India stood at Rs 12,600 per gram."
+      ],
+      "category": "Economy",
+      "syllabus": "GS3 - Economy: Indian Economy and issues relating to planning, mobilization of resources, growth and development.",
+      "thread_id": "gold-price-trends-safe-haven-demand-and--998a",
+      "thread_title": "Gold Price Trends, Safe-Haven Demand and Commodity Markets",
+      "image_query": "gold bars and coins",
+      "headline": "Gold prices decline across Indian cities amid global market pressures"
     },
     {
       "id": "0a7f57a5ce17",
@@ -3723,17 +3757,22 @@
       "source": "Indian Express",
       "title": "‘Our guy on the wrong side’: Rahul Gandhi’s midnight banter with Kiren Rijiju",
       "link": "https://indianexpress.com/article/india/rahul-gandhi-kiren-rijiju-delimitation-debate-outside-lok-sabha-video-10985787/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
+      "summary": "Following intense parliamentary debates on constitutional amendment bills concerning delimitation and women's reservation, Leader of Opposition Rahul Gandhi and Parliamentary Affairs Minister Kiren Rijiju engaged in a casual exchange outside Parliament, discussing the implications of expanding Lok Sabha seats.",
+      "key_points": [
+        "Banter occurred outside Parliament following heated debates on delimitation and women's reservation bills.",
+        "Discussions touched upon the proposed expansion of Lok Sabha seats to 850.",
+        "Leaders exchanged light-hearted remarks regarding parliamentary alliances and voting expectations."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Parliament and State Legislatures - functioning and conduct of business.",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "Indian politicians outside parliament",
+      "headline": "Rahul Gandhi and Kiren Rijiju share light-hearted banter outside Parliament"
     },
     {
       "id": "ee1bee39a3ba",
@@ -3742,17 +3781,24 @@
       "source": "Indian Express",
       "title": "BJP Lok Sabha MP and Calcutta High Court ex-judge Abhijit Gangopadhyay dies in Delhi",
       "link": "https://indianexpress.com/article/india/abhijit-gangopadhyay-bjp-lok-sabha-mp-and-calcutta-high-court-ex-judge-dead-10985792/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "BJP Lok Sabha MP from Tamluk and former Calcutta High Court judge Abhijit Gangopadhyay passed away in Delhi after collapsing in Parliament. Known for his notable judicial rulings on school recruitment irregularities, he transitioned into active electoral politics in 2024.",
+      "key_points": [
+        "Abhijit Gangopadhyay served as a Calcutta High Court judge before resigning to join the BJP in 2024.",
+        "He represented the Tamluk parliamentary constituency in the 18th Lok Sabha.",
+        "As a judge, he delivered prominent rulings on West Bengal school job scam investigations."
+      ],
+      "prelims_facts": [
+        "Abhijit Gangopadhyay represented the Tamluk constituency in West Bengal."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Parliament and State Legislatures - structure and functioning.",
+      "thread_id": "member-of-parliament-demises-and-vacanci-9137",
+      "thread_title": "Member of Parliament Demises and Vacancies",
+      "image_query": "",
+      "headline": "BJP Lok Sabha MP and former Calcutta HC judge Abhijit Gangopadhyay passes away"
     },
     {
       "id": "10076b6b8be3",
@@ -3785,17 +3831,22 @@
       "source": "Indian Express",
       "title": "Southern California storm sparks flash floods, rescues; one feared dead",
       "link": "https://indianexpress.com/article/world/southern-california-storm-flash-floods-dead-10987815/",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
+      "section": "GS3",
+      "status": "ok",
+      "ir": true,
+      "summary": "A powerful winter storm battered Southern California, bringing torrential rainfall that caused widespread flash floods, power outages, and river swelling. Meteorological authorities issued high-risk warnings for excessive rainfall across densely populated counties, prompting emergency water rescues and evacuations.",
+      "key_points": [
+        "Intense cyclonic winter storm struck Southern California, causing flash floods and power cuts.",
+        "National Weather Service issued high-risk excessive rainfall alerts for millions of residents in Los Angeles.",
+        "Emergency response teams conducted swiftwater rescues for residents stranded by swollen rivers."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "Environment & Ecology",
+      "syllabus": "GS3 - Environment & Ecology: Disaster Management and Environmental Degradation.",
+      "thread_id": "extreme-weather-events-and-flash-floods-33f0",
+      "thread_title": "Extreme Weather Events and Flash Floods",
+      "image_query": "flooded street severe weather",
+      "headline": "Severe winter storm triggers flash floods and rescue operations in California"
     },
     {
       "id": "3c7f2ab04e2a",
@@ -3828,17 +3879,22 @@
       "source": "Indian Express",
       "title": "How rich was Warren Buffett and who gets all his money?",
       "link": "https://indianexpress.com/article/world/warren-buffet-net-worth-successor-charitable-trust-10987655/",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
+      "section": "GS4",
+      "status": "ok",
+      "ir": true,
+      "summary": "American investor and Berkshire Hathaway leader Warren Buffett passed away at the age of 96, leaving behind a massive multi-billion-dollar fortune largely tied to company shares. Known globally for his value investing principles and philanthropic commitments, his succession plan had already installed Greg Abel as CEO.",
+      "key_points": [
+        "Warren Buffett led Berkshire Hathaway for over six decades, establishing legendary status in value investing.",
+        "His estimated net worth ranged near $150 billion, heavily tied to Berkshire Hathaway shares.",
+        "Greg Abel took over as Berkshire chief executive under a pre-established succession framework."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "Ethics & Misc",
+      "syllabus": "GS4 - Ethics, Integrity, and Aptitude: Corporate Governance and Contributions of Moral Thinkers.",
+      "thread_id": "warren-buffett-s-legacy-and-value-invest-448b",
+      "thread_title": "Warren Buffett's Legacy and Value Investing Principles",
+      "image_query": "",
+      "headline": "Renowned investor and philanthropist Warren Buffett passes away at 96"
     },
     {
       "id": "ba16d326fc28",
@@ -4089,17 +4145,22 @@
       "source": "Indian Express",
       "title": "Pro-Palestinian Indian scholar faces deportation after US immigration court ruling",
       "link": "https://indianexpress.com/article/world/who-is-badar-khan-suri-indian-scholar-deported-us-visa-israel-gaza-war-10985771/",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
+      "section": "GS2",
+      "status": "ok",
+      "ir": true,
+      "summary": "An immigration judge in the US has ruled that the administration can deport an India-born researcher at Georgetown University due to his activism and public criticism of Israel's military actions in Gaza. The individual, who has until late December to appeal the decision, has been a prominent target of government measures against pro-Palestinian campus activism, raising important questions regarding free speech, dissent, and immigration enforcement.",
+      "key_points": [
+        "US immigration judge Robert Lundberg ruled in favour of deporting India-born researcher Badar Khan Suri.",
+        "Suri faced scrutiny and pressure from pro-Israel groups over his public criticism of the Gaza war on social media.",
+        "The defendant has until December 28 to appeal the ruling to the Board of Immigration Appeals within the DOJ."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations; Effect of policies of developed countries on India's interests",
+      "thread_id": "israel-palestine-conflict-and-human-righ-1b96",
+      "thread_title": "Israel-Palestine Conflict and Human Rights",
+      "image_query": "US immigration court exterior",
+      "headline": "US Immigration Judge Rules for Deportation of Indian Researcher"
     },
     {
       "id": "dba22f9430d3",
@@ -4108,17 +4169,24 @@
       "source": "Indian Express",
       "title": "Nvidia to SpaceX, why tech giants want to take data centres into space",
       "link": "https://indianexpress.com/article/explained/explained-ai/nvidia-spacex-why-data-centres-into-space-10987933/",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "section": "GS3",
+      "status": "ok",
+      "ir": true,
+      "summary": "Major technology companies are increasingly turning to outer space for data centre deployment to bypass the severe land, water, and electricity constraints faced on Earth. Semiconductor giant Nvidia recently partnered with SpaceX to introduce an AI computing system designed for space operations, following federal authorisation for large-scale satellite deployments. While offering uninterrupted solar power, these orbital infrastructure plans face commercial and environmental challenges.",
+      "key_points": [
+        "Nvidia and SpaceX partnered to create Kyber Galaxy, an advanced AI computing system designed specifically to operate in outer space.",
+        "The US Federal Communications Commission authorised SpaceX to deploy up to one million satellites for space computing.",
+        "The shift addresses heavy energy and land bottlenecks on Earth, though technical and space environmental concerns remain."
+      ],
+      "prelims_facts": [
+        "Nvidia and SpaceX developed the space-based AI computing system called Kyber Galaxy."
+      ],
+      "category": "Science & Technology",
+      "syllabus": "GS3 - Science and Technology: Awareness in the fields of IT, Space, and Computers",
+      "thread_id": "space-based-technology-and-orbital-data--ca74",
+      "thread_title": "Space-Based Technology and Orbital Data Centres",
+      "image_query": "satellites in orbit space",
+      "headline": "Tech Giants Move AI Data Centres into Outer Space"
     },
     {
       "id": "57c54380ff9c",
@@ -4146,17 +4214,24 @@
       "source": "Indian Express",
       "title": "Lok Sabha to have 850 members now: What history, data say on MPs’ role, limitations",
       "link": "https://indianexpress.com/article/explained/explained-politics/mp-responsibilities-lok-sabha-role-duties-powers-delimitation-10987798/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "NEWSPAPER",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "As the government moves forward with legislative amendments to expand the Lok Sabha strength to 850 members to accommodate women's reservation, questions have emerged surrounding the efficacy and core responsibilities of elected representatives. Critics and analysts debate how effectively expanded legislative bodies can address citizen concerns when MPs are primarily tasked with national policymaking rather than local civic governance.",
+      "key_points": [
+        "The Lok Sabha passed the Constitution Amendment Bill to raise the Lower House's maximum strength from 550 to 850 MPs.",
+        "The legislative expansion aims to facilitate the implementation of the 33% women's reservation quota.",
+        "Public discussions focus on the precise constitutional role of an MP versus local civic expectations."
+      ],
+      "prelims_facts": [
+        "Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026 seeks to raise Lok Sabha strength to 850."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity: Parliament and State Legislatures—structure, functioning, conduct of business",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "Indian Parliament building New Delhi",
+      "headline": "Expanding the Lok Sabha: Delimitation, MP Roles, and Representation"
     },
     {
       "id": "66d960baa71c",
@@ -4165,17 +4240,24 @@
       "source": "Indian Express",
       "title": "Gold loan boom loses sheen: Why lenders are auctioning jewellery as prices crash",
       "link": "https://indianexpress.com/article/explained/explained-economics/gold-loan-defaults-jewellery-auctions-gold-price-crash-10987674/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Non-banking financial companies and lenders have begun auctioning pledged gold jewellery due to rising borrower defaults amidst falling gold prices. Outstanding gold loans across the country experienced rapid expansion over recent years, driven by small borrowers and micro-businesses seeking emergency funds. Lenders now confront credit risks and potential recovery shortfalls as market corrections challenge asset quality.",
+      "key_points": [
+        "Financial companies like Federal Financial Services and Bajaj Finance announced auctions of pledged gold jewellery following borrower defaults.",
+        "CRIF Credit Information Services data shows outstanding gold loans grew significantly from Rs 10.7 lakh crore in September 2024 to Rs 23.3 lakh crore in September 2026.",
+        "The downturn creates operational and credit risk challenges for small-ticket borrowers and lenders alike."
+      ],
+      "prelims_facts": [
+        "Outstanding gold loans grew from Rs 10.7 lakh crore (Sep 2024) to Rs 23.3 lakh crore (Sep 2026) according to CRIF."
+      ],
+      "category": "Economy",
+      "syllabus": "GS3 - Economy: Mobilisation of Resources, Banking and Non-Banking Financial Institutions",
+      "thread_id": "gold-loan-sector-trends-and-asset-qualit-0649",
+      "thread_title": "Gold Loan Sector Trends and Asset Quality Risks",
+      "image_query": "gold jewellery finance shop",
+      "headline": "Gold Loan Sector Faces Stress as Falling Prices Trigger Auctions"
     },
     {
       "id": "09d53de2e8db",
@@ -4184,17 +4266,24 @@
       "source": "Indian Express",
       "title": "Delimitation Bills likely to clear Rajya Sabha, but why Upper House stands to lose",
       "link": "https://indianexpress.com/article/explained/explained-politics/rajya-sabha-delimitation-bills-numbers-impact-10986973/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "NEWSPAPER",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "While the Lok Sabha prepares to pass legislation expanding its strength and instituting women's reservation, the upper house faces institutional shifts. The proposed constitutional amendments do not incorporate reservation quotas for women or scheduled categories in the Rajya Sabha, raising analytical concerns about potential imbalances between the two houses of Parliament during the delimitation process.",
+      "key_points": [
+        "The NDA holds comfortable numbers in the Rajya Sabha to secure the required special majority for the constitutional amendment.",
+        "The Rajya Sabha lacks provisions for women's reservation and SC/ST quotas, unlike the Lok Sabha.",
+        "The expansion of the Lok Sabha relative to the unamended Rajya Sabha alters bicameral balance."
+      ],
+      "prelims_facts": [
+        "A Constitutional Amendment Bill requires a special majority consisting of total membership majority and two-thirds present and voting."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity: Parliament - Structure, Powers and Functioning",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "Rajya Sabha interior hall",
+      "headline": "Delimitation Bills and the Changing Dynamics of the Rajya Sabha"
     },
     {
       "id": "fcde47d1b49e",
@@ -4203,17 +4292,25 @@
       "source": "Indian Express",
       "title": "Why Indira Gandhi froze delimitation in 1976, and why Vajpayee extended that in 2001",
       "link": "https://indianexpress.com/article/explained/explained-politics/delimitation-why-indira-gandhi-froze-1976-vajpayee-extend-2001-10986944/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Home Minister Amit Shah highlighted that Prime Minister Indira Gandhi's government first froze Lok Sabha seat allocations based on the 1971 Census for 25 years via the 42nd Constitutional Amendment in 1976 as part of population control efforts. This freeze was subsequently extended by another 25 years under the Atal Bihari Vajpayee-led government, maintaining the population-to-representative ratio framework.",
+      "key_points": [
+        "Lok Sabha seats were frozen based on the 1971 Census under the 42nd Constitutional Amendment in 1976.",
+        "The initial 25-year freeze aimed to support national population control policies by not penalising states for population stabilisation.",
+        "The Atal Bihari Vajpayee government extended the freeze for another 25 years to prevent federal imbalances."
+      ],
+      "prelims_facts": [
+        "The delimitation freeze was initiated via the 42nd Constitutional Amendment in 1976.",
+        "Seat allocation was based on the 1971 Census under Articles 81 and 82 of the Constitution."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Parliament and State Legislatures - Structure, Functioning, Conduct of Business",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "Indian Parliament building New Delhi",
+      "headline": "Historical Context of Delimitation Freeze by Indira Gandhi and Vajpayee"
     },
     {
       "id": "578bba56d2e5",
@@ -4222,17 +4319,24 @@
       "source": "Indian Express",
       "title": "Stalin’s ‘betrayal’ jibe: The story of Kattabomman, Ettappan and a battle against the British",
       "link": "https://indianexpress.com/article/explained/explained-history/stalin-kattabomman-ettappan-betrayal-history-british-east-india-company-tamil-nadu-10986649/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS1",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Former Tamil Nadu Chief Minister M K Stalin invoked historical figures Veerapandiya Kattabomman and Ettappan amid political friction over delimitation. Kattabomman was a local chieftain (poligar) of Telugu descent born in 1761 who famously resisted the British East India Company in the late 18th century, while Ettappan of Ettayapuram is historically remembered in Tamil folklore as a symbol of betrayal.",
+      "key_points": [
+        "Veerapandiya Kattabomman was an 18th-century poligar known for his fierce resistance against the British East India Company.",
+        "Ettappan, the chieftain of Ettayapuram, is referenced in Tamil popular memory as a symbol of betrayal for allegedly siding against Kattabomman.",
+        "Historical figures from South India's anti-colonial struggles frequently feature in contemporary regional political rhetoric."
+      ],
+      "prelims_facts": [
+        "Veerapandiya Kattabomman was born in 1761 and belonged to a house of local poligars of Telugu descent."
+      ],
+      "category": "History, Art & Culture",
+      "syllabus": "GS1 - Modern Indian History: Freedom Struggle - various stages and important contributors",
+      "thread_id": "regional-freedom-fighters-and-colonial-h-f125",
+      "thread_title": "Regional Freedom Fighters and Colonial History in South India",
+      "image_query": "historic statue South India freedom fighter",
+      "headline": "Historical Context of Veerapandiya Kattabomman and Ettappan"
     },
     {
       "id": "e14003d5ef91",
@@ -4241,17 +4345,24 @@
       "source": "Indian Express",
       "title": "Jet fuel prices cut by 17%, but don’t expect cheaper flight tickets just yet. Here’s why",
       "link": "https://indianexpress.com/article/explained/explained-economics/aviation-turbine-fuel-price-cut-airfares-indian-airlines-price-10986656/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Public sector oil marketing companies reduced aviation turbine fuel (ATF) prices by approximately 17%, lowering rates to Rs 115 per litre following global benchmark softening. While this offers cost relief to domestic airlines facing high operating expenses, industry insiders note that passenger airfares may not drop immediately due to variable demand, seat capacity, and ongoing geopolitical energy risks.",
+      "key_points": [
+        "ATF prices were reduced by about Rs 23.58 per litre to Rs 115 per litre after four months of continuous hikes.",
+        "The price cut aims to ease operating cost pressures for domestic commercial airlines.",
+        "Immediate translation into cheaper flight tickets remains uncertain due to demand, competition, and global oil volatility."
+      ],
+      "prelims_facts": [
+        "Aviation turbine fuel (ATF) constitutes one of the largest cost components for Indian airlines."
+      ],
+      "category": "Economy",
+      "syllabus": "GS3 - Economy: Infrastructure: Energy, Ports, Roads, Airports, Railways etc.",
+      "thread_id": "fuel-consumption-trends-and-petroleum-pr-d8e1",
+      "thread_title": "Fuel Consumption Trends and Petroleum Product Demand in India",
+      "image_query": "commercial airplane tarmac airport",
+      "headline": "Public Sector OMCs Cut Aviation Turbine Fuel Prices by 17%"
     },
     {
       "id": "a5712b6487af",
@@ -4260,17 +4371,25 @@
       "source": "Indian Express",
       "title": "Spain election: What the right-wing victory means for its politics and the world",
       "link": "https://indianexpress.com/article/explained/explained-global/spain-election-right-wing-shift-vox-explained-10986451/",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "section": "NEWSPAPER",
+      "status": "ok",
+      "ir": true,
+      "summary": "Spain's conservative People's Party and the far-right Vox secured sufficient seats to form the country's most right-wing government since Francisco Franco's dictatorship ended in 1975. This marks the defeat of Socialist Prime Minister Pedro Sánchez's minority coalition following snap elections called after stalled housing reforms, driven by a surge in voter turnout and far-right representation.",
+      "key_points": [
+        "The conservative People's Party and far-right Vox secured majority potential in Spain's 350-seat Congress.",
+        "The election ends the tenure of socialist Prime Minister Pedro Sánchez, whose coalition was weakened by housing reform stalemates and local controversies.",
+        "Far-right party Vox surged from 33 to 52 seats amidst a high voter turnout reaching nearly 80%."
+      ],
+      "prelims_facts": [
+        "Spain's Congress consists of 350 seats.",
+        "Francisco Franco's dictatorship in Spain ended in 1975."
+      ],
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations: Important International Institutions, agencies and fora - their structure, mandate",
+      "thread_id": "european-politics-and-democratic-electio-b79c",
+      "thread_title": "European Politics and Democratic Elections",
+      "image_query": "Spanish parliament building Madrid",
+      "headline": "Right-Wing Victory in Spain's Elections Reshapes Political Landscape"
     },
     {
       "id": "b2aa4b2805c0",
@@ -4279,17 +4398,24 @@
       "source": "Indian Express",
       "title": "How ‘Abdul’ became a trope in India’s political lexicon, from a slur to Parliament",
       "link": "https://indianexpress.com/article/explained/explained-politics/how-abdul-became-a-trope-owaisi-amit-shah-10986380/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "NEWSPAPER",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The use of the name 'Abdul' by political figures in parliamentary debates highlights its transition from a traditional Arabic compound name into a colloquial political trope. Originally rooted in Arabic religious constructs denoting servitude to God, the name emerged in right-wing social media discourse before entering mainstream political exchanges.",
+      "key_points": [
+        "The Arabic name 'Abdul' combines 'abd' (servant) with divine attributes, commonly used across South Asian Muslim communities.",
+        "The name transitioned from online social media discourse into mainstream political rhetoric and parliamentary debates.",
+        "Academic studies have documented the distribution and cultural usage of Arabic-origin compound names in non-Arabic societies."
+      ],
+      "prelims_facts": [
+        "In Arabic nomenclature, 'abd' translates to servant or worshipper, followed by an attribute of Allah."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Salient features of Indian Society, Diversity of India",
+      "thread_id": "political-discourse-and-cultural-tropes--d622",
+      "thread_title": "Political Discourse and Cultural Tropes in Indian Parliamentary Democracy",
+      "image_query": "Indian parliamentarians debating Lok Sabha",
+      "headline": "Evolution of 'Abdul' as a Trope in Indian Political Lexicon"
     },
     {
       "id": "6ade3a25d773",
@@ -4298,17 +4424,24 @@
       "source": "Indian Express",
       "title": "‘Sizzling’ exports gave GDP growth a lift in Sept quarter. Will it hold?",
       "link": "https://indianexpress.com/article/explained/explained-economics/sizzling-exports-gave-gdp-growth-a-lift-in-sept-quarter-will-it-hold-10986184/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "India's GDP growth for the July-September quarter reached 7.9%, up from 7.8% in the previous quarter, bolstered by a 9.3% expansion in the manufacturing sector. Export contributions to headline growth increased alongside a rise in goods exports, supported by a weaker rupee and lower US tariffs, though officials caution against lingering global economic risks.",
+      "key_points": [
+        "July-September quarter GDP growth stood at 7.9%, with the manufacturing sector expanding by 9.3%.",
+        "Exports' contribution to headline GDP growth rose to 3.1 percentage points.",
+        "Goods exports surged significantly, aided by a weaker rupee and reduced US tariff barriers compared to previous periods."
+      ],
+      "prelims_facts": [
+        "India's GDP growth for the second quarter of 2026-27 was recorded at 7.9%."
+      ],
+      "category": "Economy",
+      "syllabus": "GS3 - Economy: Indian Economy and issues relating to planning, mobilization of resources, growth, development and employment",
+      "thread_id": "india-s-economic-growth-and-gdp-trends-059c",
+      "thread_title": "India's Economic Growth and GDP Trends",
+      "image_query": "Stock market trading floor India",
+      "headline": "India's July-September GDP Growth Rises to 7.9% Driven by Manufacturing and Exports"
     },
     {
       "id": "23ad38ad3c21",
@@ -4317,17 +4450,24 @@
       "source": "Indian Express",
       "title": "Why has the highway ministry proposed steep penalties for some vehicles at barrier-free toll plazas?",
       "link": "https://indianexpress.com/article/explained/why-highway-ministry-imposed-steep-fines-on-toll-plazas-10985955/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The Ministry of Road Transport and Highways has proposed a fivefold penalty on motorists who deliberately conceal vehicle number plates or lack FASTags to evade user fees at Multi-lane free flow (MLFF) toll plazas. Launched by the NHAI to enable barrier-less electronic tolling, MLFF systems rely on FASTag readers and automatic number plate recognition cameras, but have faced revenue losses due to unidentified vehicles crossing without payment.",
+      "key_points": [
+        "MoRTH announced a five times penalty for tampering with number plates or lacking FASTags at MLFF toll plazas.",
+        "MLFF is a barrier-less tolling system using FASTag readers and automatic number plate recognition cameras.",
+        "The National Highway Authority of India launched MLFF to enable seamless toll deduction without stopping vehicles."
+      ],
+      "prelims_facts": [
+        "Choryasi toll plaza on NH-48 in Gujarat's Surat became the first to implement the MLFF facility in May."
+      ],
+      "category": "Economy",
+      "syllabus": "GS3 - Infrastructure: Roads, Transport and Logistics",
+      "thread_id": "barrier-free-toll-plazas-and-electronic--365a",
+      "thread_title": "Barrier-Free Toll Plazas and Electronic Tolling Reforms in India",
+      "image_query": "automated toll plaza highway",
+      "headline": "Highway ministry proposes steep penalties for toll evasion at MLFF plazas"
     },
     {
       "id": "4d7e6ea7c9af",
@@ -4336,17 +4476,22 @@
       "source": "Indian Express",
       "title": "Delimitation and women’s reservation bills: How the RJD and JD(U)’s stands have evolved",
       "link": "https://indianexpress.com/article/explained/explained-politics/delimitation-womens-reservation-bills-rjd-jdu-stands-explained-10985953/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
+      "summary": "Socialist parties RJD and JD(U) have adopted contrasting positions on the delimitation and women's reservation bills during a special session of Parliament. While the JD(U) shifted from demanding prior census execution to extending unconditional legislative support as an NDA ally, the RJD opposed the delimitation bill, questioning the logic of increasing seats by 50 per cent and reiterating demands for sub-quotas for marginalized groups.",
+      "key_points": [
+        "Special session of Parliament convened to pass contentious delimitation and women's reservation bills.",
+        "JD(U) shifted its stance to offer unconditional legislative support as an NDA ally.",
+        "RJD opposed the delimitation bill and demanded sub-quotas for SC, ST, OBC, and Muslim women."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Parliament and State Legislatures",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "indian parliament building session",
+      "headline": "RJD and JD(U) take divergent paths on delimitation and women's reservation bills"
     },
     {
       "id": "6b0cf630b529",
@@ -4355,17 +4500,25 @@
       "source": "Indian Express",
       "title": "Can courts offer a way to challenge delimitation? Only in a limited way",
       "link": "https://indianexpress.com/article/opinion/columns/can-courts-offer-challenge-delimitation-states-lok-sabha-seats-10988142/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The legal remedies available to challenge decisions of the Delimitation Commission regarding constituency boundaries and reservations are severely restricted under the Indian Constitution. Article 327 empowers Parliament to make delimitation laws, which enjoy constitutional immunity under Article 329(a) barring courts from questioning their validity. Judicial precedents, such as Meghraj Kothari v. Delimitation Commission, confirm that published orders hold the force of law and cannot be challenged.",
+      "key_points": [
+        "Article 329(a) provides constitutional immunity preventing courts from questioning the validity of delimitation laws.",
+        "Delimitation Acts ensure that orders published in the Gazette of India have the force of law and are non-justiciable.",
+        "Supreme Court upheld this immunity in early rulings such as Meghraj Kothari v. Delimitation Commission."
+      ],
+      "prelims_facts": [
+        "Article 327 empowers Parliament to make laws regarding delimitation.",
+        "Article 329(a) bars courts from interfering in electoral constituency delimitation validity."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Structure, Organization and Functioning of the Executive and Judiciary",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "supreme court of india building",
+      "headline": "Legal remedies against Delimitation Commission decisions remain extremely limited"
     },
     {
       "id": "d0d4bdb51dba",
@@ -4374,17 +4527,22 @@
       "source": "Indian Express",
       "title": "Truth, not propaganda, must guide Tibet’s future",
       "link": "https://indianexpress.com/article/opinion/columns/truth-not-propaganda-must-guide-tibets-future-10987306/",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
+      "section": "NEWSPAPER",
+      "status": "ok",
+      "ir": true,
+      "summary": "An analysis of historical narratives highlights that Beijing's claims of Tibet's ancient incorporation into China face contradictions across dynastic eras. Pre-1949 imperial archives and historical studies indicate that Chinese dynasties like the Ming treated Tibet as an independent foreign territory, while Qing imperial authority was established only during the Manchu rule, challenging contemporary political categorizations.",
+      "key_points": [
+        "Beijing's official narrative asserts Tibet has historically been an integral part of China.",
+        "Historical studies of pre-1949 archives show Ming dynasties treated Tibet as an independent foreign territory.",
+        "Qing imperial authority over Tibet was established and consolidated between 1644 and 1911-12."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations: India and Neighbourhood",
+      "thread_id": "india-tibet-historical-and-cultural-rela-17be",
+      "thread_title": "India-Tibet Historical and Cultural Relations",
+      "image_query": "historical manuscript archives library",
+      "headline": "Evaluating historical claims and imperial archives regarding Tibet's status"
     },
     {
       "id": "fbfb57aeb144",
@@ -4393,17 +4551,22 @@
       "source": "Indian Express",
       "title": "In age of slopaganda, scroll, think, repeat",
       "link": "https://indianexpress.com/article/opinion/editorials/in-age-of-slopaganda-scroll-think-repeat-10987291/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "NEWSPAPER",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
+      "summary": "The proliferation of 'slopaganda'—low-quality propaganda generated via artificial intelligence and distributed on social media—reflects growing anxieties around post-truth digital interactions. Drawing parallels to literary concepts of chaotic information repositories, experts emphasize critical thinking, introspection, and discernment to navigate the modern tide of manipulative online content.",
+      "key_points": [
+        "Oxford Dictionary defined 'slopaganda' as low-quality generative AI propaganda distributed online.",
+        "The term captures modern anxieties regarding digital misinformation and public discourse manipulation.",
+        "Frazzled internet users must rely on critical analysis and inward order to filter digital noise."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "Social Issues & Welfare",
+      "syllabus": "GS3 - Science & Technology: Awareness in the field of IT and AI",
+      "thread_id": "digital-information-quality-and-propagan-e964",
+      "thread_title": "Digital Information Quality and Propaganda Dynamics",
+      "image_query": "smartphone social media fake news",
+      "headline": "The rise of 'slopaganda' highlights digital manipulation risks in the AI age"
     },
     {
       "id": "e592f51fc140",
@@ -4412,17 +4575,22 @@
       "source": "Indian Express",
       "title": "America does have a special relationship — with China",
       "link": "https://indianexpress.com/article/opinion/columns/america-does-have-a-special-relationship-with-china-10987272/",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
+      "section": "NEWSPAPER",
+      "status": "ok",
+      "ir": true,
+      "summary": "While India has sought a special strategic partnership with the United States to counter China, Washington shares a deeper, long-standing historical and economic relationship with Beijing. Tracing back to wartime alliances in the 1930s and 1940s, and formal diplomatic openings in 1971 by Kissinger and Nixon, the enduring ties between the US and China continue to influence global geopolitical triangles.",
+      "key_points": [
+        "US-China ties encompass a long history dating back to wartime alliances between 1937 and 1945.",
+        "Henry Kissinger and Richard Nixon curated a renewed strategic opening with Beijing beginning in 1971.",
+        "India's anticipated special relationship with the US operates alongside the broader, entrenched US-China dynamic."
+      ],
       "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations: Bilateral, Regional and Global Groupings involving India",
+      "thread_id": "us-china-strategic-relations-and-global--59c9",
+      "thread_title": "US-China Strategic Relations and Global Geopolitics",
+      "image_query": "us china flags diplomatic meeting",
+      "headline": "Examining the deep historical and economic roots of the US-China relationship"
     },
     {
       "id": "9a5d79b5af65",
@@ -4690,17 +4858,25 @@
       "source": "Indian Express",
       "title": "Regional cinema has an audience in India. But where are the screens?",
       "link": "https://indianexpress.com/article/opinion/columns/regional-cinema-has-an-audience-in-india-but-where-are-the-screens-10986388/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "NEWSPAPER",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "An opinion piece highlights the commercial dominance of mainstream Bollywood in multiplexes, which severely sidelines diverse regional cinema and independent low-budget films despite international acclaim and festival success. The author notes that festival selections like IFFI increasingly favour commercial and ideologically driven films over artistic appreciation, while regional and diploma films from states like Maharashtra, Kerala, and the northeast struggle to secure adequate screenings.",
+      "key_points": [
+        "Films are produced in nearly 40 Indian languages, yet mainstream Bollywood heavily dominates multiplex distribution.",
+        "Independent and regional student films (e.g., from FTII in Marathi, Santali, Nagamese) struggle for commercial screen time despite winning international festival accolades.",
+        "Major film festivals like IFFI face criticism for prioritizing commercially successful and ideologically driven cinema over artistic evaluation."
+      ],
+      "prelims_facts": [
+        "Santosh Davakhar's Marathi film Gondhal selected as India's entry for the 99th Academy Awards.",
+        "Theja Rio's Konyak-language film Angh won the Platform Prize at the Toronto International Film Festival."
+      ],
+      "category": "History, Art & Culture",
+      "syllabus": "GS1 - Indian Heritage and Culture: Salient aspects of art forms, literature and architecture",
+      "thread_id": "challenges-in-regional-cinema-distributi-25b7",
+      "thread_title": "Challenges in Regional Cinema Distribution and Screening in India",
+      "image_query": "regional cinema screening multiplex",
+      "headline": "Challenges in Regional Cinema Distribution and Screening in India"
     },
     {
       "id": "542cb5dce104",
@@ -4709,17 +4885,24 @@
       "source": "Indian Express",
       "title": "Delimitation Bill is a petty sleight of hand, undertaken with only the next election in mind",
       "link": "https://indianexpress.com/article/opinion/columns/delimitation-bill-sleight-election-democracy-shah-modi-bjp-10986200/",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "NEWSPAPER",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "An editorial critique argues that the proposed delimitation legislation—expanding the Lok Sabha by 50 percent while postponing substantive demographic adjustments for 25 years—prioritizes partisan short-termism over constitutional consensus. The author emphasizes that legislative restructuring requires extensive consultation with state chief ministers to safeguard federal balance and equity between states that successfully controlled population growth and net tax-contributing regions.",
+      "key_points": [
+        "The proposed constitutional amendment expands the Lok Sabha to over 800 members while deferring core demographic adjustments for 25 years.",
+        "Critics argue that structural electoral overhauls require broad consensus and consultation with all state chief ministers rather than executive push.",
+        "Concerns are raised regarding the federal balance between densely populated states, tax-contributing states, and those with successful population stabilization."
+      ],
+      "prelims_facts": [
+        "The proposed delimitation legislation aims to expand the Lok Sabha by 50 percent to over 800 members."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity and Governance: Parliament and State Legislatures—structure, functioning, conduct of business",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "Indian Parliament building New Delhi",
+      "headline": "Criticism of Proposed Delimitation and Lok Sabha Expansion Bill"
     },
     {
       "id": "a60180e35c8f",
@@ -4728,17 +4911,24 @@
       "source": "PIB",
       "title": "प्रधानमंत्री ने असम दिवस के अवसर पर असम की जनता को शुभकामनाएं दीं",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344654",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS1",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The Prime Minister greeted the people of Assam on Asom Diwas, commemorating the visionary leadership of Swargadeo Chaolung Sukapha and the rich legacy of the Tai-Ahom culture. The observance highlights joint central and state commitments towards accelerating regional development while promoting and preserving the traditional Tai language and cultural heritage.",
+      "key_points": [
+        "Asom Diwas commemorates the enduring vision of Swargadeo Chaolung Sukapha and the unique history of the Tai-Ahom community.",
+        "The observance emphasizes ongoing initiatives by central and state governments to foster regional development and economic progress in Assam.",
+        "Special emphasis is placed on preserving, promoting, and protecting the Tai-Ahom culture and indigenous Tai language."
+      ],
+      "prelims_facts": [
+        "Asom Diwas marks the legacy of Swargadeo Chaolung Sukapha and Tai-Ahom culture."
+      ],
+      "category": "History, Art & Culture",
+      "syllabus": "GS1 - Indian Heritage and Culture: History of India from ancient times to modern times",
+      "thread_id": "regional-freedom-fighters-and-colonial-h-f125",
+      "thread_title": "Regional Freedom Fighters and Colonial History in South India",
+      "image_query": "Assam cultural festival traditional dance",
+      "headline": "Observance of Asom Diwas and Tai-Ahom Cultural Heritage"
     },
     {
       "id": "9d0dbabe923f",
@@ -4747,17 +4937,24 @@
       "source": "PIB",
       "title": "प्रधानमंत्री ने लोकसभा में ऐतिहासिक विधेयकों के पारित होने का स्वागत किया; कहा- 30-40 वर्षों से लंबित आकांक्षाओं की पूर्ति हुई",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344582",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The Lok Sabha passed three landmark bills, including the Constitution (132nd Amendment) Bill, 2026, the Delimitation (Second) Bill, 2026, and the Union Territories Laws (Amendment) Second Bill, 2026. The legislation aims to fulfill long-pending political aspirations and enhance women's legislative representation, drawing appreciation across political spectrums.",
+      "key_points": [
+        "The Lok Sabha successfully passed three major legislative bills addressing constitutional amendments, delimitation, and union territory laws.",
+        "The legislative measures aim to fulfill long-standing aspirations regarding women's participation and political empowerment.",
+        "The bills were sent to the Rajya Sabha following broad parliamentary support and cross-party consensus in the lower house."
+      ],
+      "prelims_facts": [
+        "Bills passed in Lok Sabha: Constitution (132nd Amendment) Bill, 2026; Delimitation (Second) Bill, 2026; Union Territories Laws (Amendment) Second Bill, 2026."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity and Governance: Parliament and State Legislatures—structure, functioning, conduct of business",
+      "thread_id": "women-s-reservation-and-legislative-empo-5915",
+      "thread_title": "Women's Reservation and Legislative Empowerment in India",
+      "image_query": "Lok Sabha session parliamentarians voting",
+      "headline": "Lok Sabha Passes Historic Constitutional Amendment and Delimitation Bills"
     },
     {
       "id": "2149cd9b40f9",
@@ -4766,17 +4963,24 @@
       "source": "PIB",
       "title": "भारत की राष्ट्रपति नागालैंड के किसामा में 27वें हॉर्नबिल महोत्सव के उद्घाटन समारोह में शामिल हुईं",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344558",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS1",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The President of India attended the inauguration of the 27th Hornbill Festival at Kisama, Nagaland. Described as the 'Festival of Festivals', the annual event unites all local tribes, serving as a powerful symbol of collective cultural identity while significantly boosting regional tourism, economic activity, and cross-cultural exchange.",
+      "key_points": [
+        "The Hornbill Festival at Kisama brings together all major tribes of Nagaland, showcasing collective unity and rich indigenous traditions.",
+        "The festival has emerged as a major cultural and economic hub, boosting tourism potential, rural livelihoods, and hospitality sectors in the state.",
+        "The event highlights Nagaland's rich natural landscapes, traditional cuisine, and indigenous arts on the national and international tourism map."
+      ],
+      "prelims_facts": [
+        "The 27th edition of the Hornbill Festival was held at Kisama, Nagaland, inaugurated by the President of India."
+      ],
+      "category": "History, Art & Culture",
+      "syllabus": "GS1 - Indian Heritage and Culture: Salient aspects of fairs and festivals across India",
+      "thread_id": "traditional-festivals-and-temple-heritag-8554",
+      "thread_title": "Traditional Festivals and Temple Heritage in India",
+      "image_query": "Hornbill Festival Nagaland traditional attire",
+      "headline": "President of India Inaugurates 27th Hornbill Festival in Nagaland"
     },
     {
       "id": "08f73bcd9bf1",
@@ -4785,17 +4989,25 @@
       "source": "PIB",
       "title": "सीएआरआई झांसी में रसौषधियों पर राष्ट्रीय सम्मेलन शुरू, साथ ही सीसीआरएएस अभ्युदय दर्शन 2026 का आयोजन",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344548",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The Central Ayurveda Research Institute (CARI), Jhansi, under the Central Council for Research in Ayurvedic Sciences (CCRAS), hosted a national conference focusing on the standardisation and scientific validation of herbo-mineral formulations (Rasaushadhis). Officials emphasized evidence-based medical research, integration with modern medicine, and curriculum enhancements to boost global acceptability, quality, and safety standards in traditional healthcare systems.",
+      "key_points": [
+        "CARI Jhansi hosted a national conference on standardisation and scientific validation of herbo-mineral preparations.",
+        "Highlighted the need for evidence-based research, quality assurance, and global acceptability of traditional medicines.",
+        "Discussed incorporating Ayurveda research into the National Commission for Indian System of Medicine (NCISM) curriculum."
+      ],
+      "prelims_facts": [
+        "CCRAS stands for Central Council for Research in Ayurvedic Sciences.",
+        "NCISM stands for National Commission for Indian System of Medicine."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Issues Relating to Development and Management of Social Sector/Services relating to Health",
+      "thread_id": "ayush-healthcare-regulations-and-drug-su-9644",
+      "thread_title": "Ayush Healthcare Regulations and Drug Supply Chain Reforms",
+      "image_query": "Ayurveda herbal medicine laboratory research",
+      "headline": "National Conference on Standardization and Scientific Validation of Herbo-Mineral Medicines"
     },
     {
       "id": "2491e009f165",
@@ -4804,17 +5016,23 @@
       "source": "PIB",
       "title": "सीएक्यूएम की 144वीं प्रवर्तन कार्य बल बैठक में एनसीआर में अनुपालन स्थिति एवं प्रवर्तन कार्रवाइयों की समीक्षा हुई",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344538",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The Commission for Air Quality Management (CAQM) convened its 144th enforcement task force meeting to review the ongoing compliance status and strict enforcement actions taken to curb air pollution and manage air quality standards across the National Capital Region (NCR).",
+      "key_points": [
+        "CAQM held its 144th enforcement task force meeting.",
+        "Reviewed compliance status and enforcement actions to control pollution in the NCR."
+      ],
+      "prelims_facts": [
+        "CAQM is responsible for air quality management in the National Capital Region and adjoining areas."
+      ],
+      "category": "Environment & Ecology",
+      "syllabus": "GS3 - Conservation, Environmental Pollution and Degradation",
+      "thread_id": "air-quality-management-and-pollution-con-d20f",
+      "thread_title": "Air Quality Management and Pollution Control in National Capital Region",
+      "image_query": "smog air pollution delhi ncr",
+      "headline": "CAQM Reviews Compliance Status and Enforcement Actions in NCR"
     },
     {
       "id": "d2883066c737",
@@ -4823,17 +5041,23 @@
       "source": "PIB",
       "title": "नमो घाट पर आयोजित रचनात्मक और साहित्यिक गतिविधियों में लगभग 300 विद्यार्थियों ने भाग लिया",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344578",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS1",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Around 300 students actively participated in various creative and literary activities organized at Namo Ghat, promoting cultural engagement and youth expression.",
+      "key_points": [
+        "Approximately 300 students took part in literary and creative events at Namo Ghat.",
+        "Aimed at fostering youth participation in regional cultural traditions."
+      ],
+      "prelims_facts": [
+        "Namo Ghat is situated along the banks of the river Ganges."
+      ],
+      "category": "History, Art & Culture",
+      "syllabus": "GS1 - Indian Culture: Salient aspects of Art Forms, Literature and Architecture",
+      "thread_id": "traditional-festivals-and-temple-heritag-8554",
+      "thread_title": "Traditional Festivals and Temple Heritage in India",
+      "image_query": "students cultural activities ghat varanasi",
+      "headline": "Creative and Literary Activities Witness Participation of 300 Students at Namo Ghat"
     },
     {
       "id": "3f1049d67245",
@@ -4842,17 +5066,23 @@
       "source": "PIB",
       "title": "पुनर्विकसित ई-अनुदान पोर्टल https://eanudaan.dosje.gov.in/ पर एनजीओ के लिए अनुदान प्रक्रिया सरल बनाई गई, पारदर्शिता बढ़ाई गई और कामकाज करने में सुगमता लाई गई",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344549",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "The revamped e-Anudaan portal has been launched to simplify the grant allocation process for Non-Governmental Organisations (NGOs), thereby increasing administrative transparency, improving ease of doing business, and enhancing digital governance in welfare administration.",
+      "key_points": [
+        "Redeveloped e-Anudaan portal launched to streamline NGO grants.",
+        "Focuses on transparency, simplicity, and ease of operations for civil society organizations."
+      ],
+      "prelims_facts": [
+        "The e-Anudaan portal is hosted at eanudaan.dosje.gov.in."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Government Policies and Interventions for Development in various sectors",
+      "thread_id": "central-and-state-welfare-scheme-impleme-02c6",
+      "thread_title": "Central and State Welfare Scheme Implementation and Rural Development",
+      "image_query": "digital governance portal computer screen",
+      "headline": "E-Anudaan Portal Redeveloped to Streamline NGO Grant Procedures and Enhance Transparency"
     },
     {
       "id": "f75973184e8a",
@@ -4861,17 +5091,23 @@
       "source": "PIB",
       "title": "जनगणना 2027 के दूसरे चरण के अंतर्गत गोवा, पंजाब, उत्तर प्रदेश और उत्तराखंड के गैर-हिमाच्छादित वाले क्षेत्रों में जनसंख्या गणना का Field Operation शुरू",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344489",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Field operations for population enumeration under the second phase of Census 2027 have commenced across non-snowbound areas in the states of Goa, Punjab, Uttar Pradesh, and Uttarakhand.",
+      "key_points": [
+        "Census 2027 second phase field operations commenced.",
+        "Covering non-snowbound regions of Goa, Punjab, Uttar Pradesh, and Uttarakhand."
+      ],
+      "prelims_facts": [
+        "Census operations are carried out under the provisions of the Census Act, 1948."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Statutory, Regulatory and Various Quasi-Judicial Bodies",
+      "thread_id": "national-census-operations-and-data-coll-b0bd",
+      "thread_title": "National Census Operations and Data Collection",
+      "image_query": "census enumeration survey officer field work",
+      "headline": "Field Operations for Census 2027 Second Phase Begin in Non-Snowbound Regions"
     },
     {
       "id": "841572352615",
@@ -4880,17 +5116,23 @@
       "source": "PIB",
       "title": "धान की कटाई का 2026 का सीजन समाप्त; पंजाब, हरियाणा और दिल्ली-एनसीआर के अन्य हिस्सों में, 2021 की तुलना में धान के खेतों में आग की कुल घटनाओं में 90 प्रतिशत से अधिक की कमी",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344537",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "With the conclusion of the 2026 paddy harvesting season, stubble burning incidents in paddy fields across Punjab, Haryana, and parts of Delhi-NCR recorded a sharp decline of over 90 percent compared to the baseline figures of 2021.",
+      "key_points": [
+        "Paddy harvesting season concluded for 2026.",
+        "Over 90% drop in paddy stubble burning incidents in Punjab, Haryana, and Delhi-NCR compared to 2021."
+      ],
+      "prelims_facts": [
+        "Stubble burning is a major contributor to seasonal winter air pollution in northern India."
+      ],
+      "category": "Environment & Ecology",
+      "syllabus": "GS3 - Conservation, Environmental Pollution and Degradation",
+      "thread_id": "paddy-stubble-burning-incidents-drop-by--e088",
+      "thread_title": "Paddy Stubble Burning Incidents Drop by Over 90% in NCR Compared to 2021",
+      "image_query": "paddy straw stubble burning fields punjab",
+      "headline": "Paddy Harvesting Season Concludes with Over 90% Reduction in Stubble Burning Incidents"
     },
     {
       "id": "4965707c4c40",
@@ -4899,17 +5141,24 @@
       "source": "PIB",
       "title": "'विकसित भारत के लिए नशा मुक्त युवा' अभियान के 11वें सप्ताह के दौरान माय भारत-एनएसएस में 47,600 से अधिक लोगों ने हिस्सा लिया",
       "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2344452",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS2",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "During the 11th week of the 'Viksit Bharat ke liye Nasha Mukt Yuva' campaign, over 47,600 individuals actively participated through My Bharat and NSS platforms. This nationwide initiative focuses on youth mobilization, community outreach, and awareness generation to combat substance abuse, aligning with the broader vision of a drug-free, developed India by engaging young citizens in preventive education and social welfare drives.",
+      "key_points": [
+        "Over 47,600 people participated in the 11th week of the anti-substance abuse campaign.",
+        "Engaged volunteers and youth through My Bharat and National Service Scheme (NSS) platforms.",
+        "Aims to foster youth participation for a drug-free and developed nation."
+      ],
+      "prelims_facts": [
+        "Nasha Mukt Bharat Abhiyan is being implemented across vulnerable districts."
+      ],
+      "category": "Social Issues & Welfare",
+      "syllabus": "GS2 - Issues Relating to Development and Management of Social Sector/Services relating to Health",
+      "thread_id": "nasha-mukt-bharat-abhiyan-and-substance--6335",
+      "thread_title": "Nasha Mukt Bharat Abhiyan and Substance Abuse Prevention",
+      "image_query": "youth rally drug abuse awareness",
+      "headline": "Over 47,600 participate in Nasha Mukt Bharat Abhiyan campaign's 11th week"
     },
     {
       "id": "43b58d860f49",

@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "published_at": "2026-12-04T12:00:53+00:00",
+    "title": "LVPEI Award and LDF MP Rajya Sabha Letter",
+    "video_number": 1,
+    "file": "output/videos/video_01.mp4",
+    "news_ids": [
+      "a31c3c233ce4",
+      "9df9741ef9b4",
+      "07ad53b6b612"
+    ],
+    "thread_ids": [
+      "accessibility-and-welfare-measures-for-p-6330",
+      "delimitation-exercise-and-electoral-refo-0335",
+      "political-discourse-and-parliamentary-de-7eff"
+    ],
+    "youtube_id": "5Ym6UqVA0S4",
+    "youtube_url": "https://www.youtube.com/shorts/5Ym6UqVA0S4",
+    "instagram_id": "18122749538276954",
+    "instagram_url": "https://www.instagram.com/reel/DghqEuRTCSb/"
+  },
+  {
+    "published_at": "2026-12-04T12:02:51+00:00",
+    "title": "Telangana Transit & Industrial Policies, RBI Repo Rate Revision",
+    "video_number": 2,
+    "file": "output/videos/video_02.mp4",
+    "news_ids": [
+      "95760c0664aa",
+      "1641b24d8771",
+      "6be30f710974"
+    ],
+    "thread_ids": [
+      "inflation-and-consumer-price-trends-in-i-d0f6",
+      "state-level-economic-development-and-for-8c26",
+      "urban-mass-transit-and-metro-rail-projec-e356"
+    ],
+    "youtube_id": "HNmE4pLJ1Ho",
+    "youtube_url": "https://www.youtube.com/shorts/HNmE4pLJ1Ho",
+    "instagram_id": "18144940315721786",
+    "instagram_url": "https://www.instagram.com/reel/DghqRbZRfLT/"
+  },
+  {
+    "published_at": "2026-12-04T12:04:24+00:00",
+    "title": "Rahul Gandhi on Delimitation, Threats Over Diljit Concert, SAD-BJP Alliance",
+    "video_number": 3,
+    "file": "output/videos/video_03.mp4",
+    "news_ids": [
+      "e3d9b0eb682a",
+      "a51da40a7134",
+      "fa7f2ddca343"
+    ],
+    "thread_ids": [
+      "delimitation-exercise-and-electoral-refo-0335",
+      "electoral-politics-and-party-defections--549f",
+      "political-threats-and-security-measures--5e46"
+    ],
+    "youtube_id": "ItE9guVrhd8",
+    "youtube_url": "https://www.youtube.com/shorts/ItE9guVrhd8",
+    "instagram_id": "18015020252771506",
+    "instagram_url": "https://www.instagram.com/reel/DghqX7eSk7p/"
+  },
+  {
+    "published_at": "2026-12-04T12:05:27+00:00",
+    "title": "Operation Hardball Gangster Arrest and Nvidia US Senate Hearing",
+    "video_number": 4,
+    "file": "output/videos/video_04.mp4",
+    "news_ids": [
+      "41719f4804e0",
+      "4a94cc366a73",
+      "2743cc2bb590"
+    ],
+    "thread_ids": [
+      "myanmar-civil-conflict-and-international-a02a",
+      "transnational-organised-crime-and-intern-b593",
+      "us-congressional-oversight-and-corporate-c6ac"
+    ],
+    "youtube_id": "llJ-7StqZZ4",
+    "youtube_url": "https://www.youtube.com/shorts/llJ-7StqZZ4",
+    "instagram_id": "18102769958389163",
+    "instagram_url": "https://www.instagram.com/reel/Dghqj0FBXQm/"
+  }
+]
