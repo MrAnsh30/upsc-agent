@@ -1375,17 +1375,24 @@
       "source": "The Hindu",
       "title": "Indigo CEO Willie Walsh faces probe over alleged workplace affair: Report",
       "link": "https://www.thehindu.com/business/Industry/indigo-ceo-willie-walsh-faces-probe-over-alleged-workplace-affair-report/article71763998.ece",
-      "section": "OTHER",
-      "status": "needs_summary",
-      "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "section": "GS2",
+      "status": "ok",
+      "ir": true,
+      "summary": "The International Air Transport Association (IATA) has commissioned an independent external investigation by a law firm into allegations of workplace misconduct and potential conflicts of interest involving former Director General and current IndiGo CEO Willie Walsh. The probe follows anonymous correspondence regarding a relationship with a subordinate staff member during his tenure at IATA, highlighting institutional commitments to workplace accountability.",
+      "key_points": [
+        "IATA has launched an external investigation led by an independent law firm following anonymous complaints.",
+        "The allegations involve former Director General Willie Walsh regarding a past relationship with a subordinate.",
+        "IATA reiterated its commitment to maintaining a professional, accountable workplace and reviewing internal policies."
+      ],
+      "prelims_facts": [
+        "Willie Walsh served as the Director General of the International Air Transport Association (IATA)."
+      ],
+      "category": "International Relations",
+      "syllabus": "GS2 - Important International Institutions, Agencies and Forum",
+      "thread_id": "international-aviation-body-leadership-a-0236",
+      "thread_title": "International Aviation Body Leadership and Workplace Conduct Probe",
+      "image_query": "aviation headquarters building",
+      "headline": "IATA probes former chief Willie Walsh over workplace misconduct allegations"
     },
     {
       "id": "434ea65cadc8",

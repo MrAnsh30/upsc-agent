@@ -13,15 +13,9 @@
     "title": "Delimitation Exercise and Electoral Reforms in India",
     "first": "2026-11-30",
     "last": "2026-12-04",
-    "count": 89,
-    "section": "GS2",
+    "count": 95,
+    "section": "NEWSPAPER",
     "headlines": [
-      "[2026-12-02] Delimitation Bill needs a path to fairness",
-      "[2026-12-02] Critiquing the Political Motives Behind Proposed Delimitation Bills",
-      "[2026-12-04] Historical context of past delimitation exercise in Tamil Nadu resurfaces",
-      "[2026-12-04] Assam Assembly winter session advanced to ratify women's quota and delimitation bills",
-      "[2026-12-04] BRS opposes population-based delimitation, warns of south India's loss",
-      "[2026-12-04] RJD MP faces disciplinary action after opposing Delimitation Bill",
       "[2026-12-04] Rahul Gandhi targets DMK over Justice Kurian Joseph Committee report",
       "[2026-12-04] Rahul Gandhi alleges financial inducement in passage of Delimitation Bills",
       "[2026-12-04] IYC protests against DMK MP Kanimozhi over delimitation bill",
@@ -30,7 +24,13 @@
       "[2026-12-04] Evaluating the Merits and Gerrymandering Risks of the Delimitation Bill",
       "[2026-12-04] YSRCP Backed Delimitation Following Union Home Minister's Assurance",
       "[2026-12-04] Shatrughan Sinha Praises Leaders After Delimitation Debate",
-      "[2026-12-04] Digvijaya Singh Praises Tharoor on Delimitation Debate"
+      "[2026-12-04] Digvijaya Singh Praises Tharoor on Delimitation Debate",
+      "[2026-12-04] Census 2027-Based Delimitation May Reduce Telangana Lok Sabha Seats: BJP",
+      "[2026-12-04] Examining Opposition Stances on Uniform Proportional Increase in Lok Sabha Seats",
+      "[2026-12-04] A landmark passage in Lok Sabha and challenges on road ahead",
+      "[2026-12-04] Pratap Bhanu Mehta on Delimitation and Public Cynicism",
+      "[2026-12-04] Why the DMK Supported Delimitation This Time",
+      "[2026-12-04] Delimitation Bill Needs a Path to Fairness"
     ]
   },
   "constitutional-rights-and-national-symbo-d81e": {
@@ -162,14 +162,15 @@
     "title": "State-Level Economic Development and Foreign Direct Investment",
     "first": "2026-11-30",
     "last": "2026-12-04",
-    "count": 5,
+    "count": 6,
     "section": "GS3",
     "headlines": [
       "[2026-11-30] Telangana maintains advantage in attracting FDI due to land availability: NITI Aayog",
       "[2026-12-02] Google to Establish AI Hardware Assembly Unit and Logistics Hub in Visakhapatnam",
       "[2026-12-02] Andhra Pradesh CM calls for rethinking public finance for growth",
       "[2026-12-02] Kerala government announces new start-up policy and funding",
-      "[2026-12-04] Telangana eyes ₹6.3 lakh crore investments with new industrial policies"
+      "[2026-12-04] Telangana eyes ₹6.3 lakh crore investments with new industrial policies",
+      "[2026-12-04] Invest Telangana Global Summit 2026 to Showcase Farm-to-Market Opportunities"
     ]
   },
   "atrocities-against-scheduled-castes-and--920f": {
@@ -642,8 +643,8 @@
     "title": "India's Economic Growth and GDP Trends",
     "first": "2026-11-30",
     "last": "2026-12-04",
-    "count": 13,
-    "section": "GS3",
+    "count": 14,
+    "section": "NEWSPAPER",
     "headlines": [
       "[2026-11-30] India’s GDP grows 7.9% in July-September",
       "[2026-11-30] PM Highlights India's 7.9% Q2 GDP Growth for FY 2026-27",
@@ -657,7 +658,8 @@
       "[2026-12-04] RBI Governor highlights economy's resilience amid global risks",
       "[2026-12-04] RBI raises FY27 GDP growth forecast to 7.5%",
       "[2026-12-04] 50 Crore People Lifted Out of Poverty in India, Highlights HD Kumaraswamy",
-      "[2026-12-04] India Targets $1-Trillion Export Milestone in Current Fiscal Year: Piyush Goyal"
+      "[2026-12-04] India Targets $1-Trillion Export Milestone in Current Fiscal Year: Piyush Goyal",
+      "[2026-12-04] Interpreting Recent GDP Data and Transient Economic Challenges"
     ]
   },
   "india-canada-bilateral-relations-and-tra-6396": {
@@ -929,8 +931,8 @@
     "title": "Women's Reservation and Legislative Empowerment in India",
     "first": "2026-12-01",
     "last": "2026-12-04",
-    "count": 10,
-    "section": "GS2",
+    "count": 11,
+    "section": "NEWSPAPER",
     "headlines": [
       "[2026-12-01] Andhra Pradesh plans grand Nari Shakti reception for PM Modi in Tirupati",
       "[2026-12-02] Prime Minister hails passage of women's quota Bills in Lok Sabha as a historic milestone",
@@ -941,7 +943,8 @@
       "[2026-12-02] A landmark passage in Lok Sabha and challenges on road ahead",
       "[2026-12-04] PM Modi stresses blending traditional knowledge with modern institutions",
       "[2026-12-04] PM Modi Hails Passage of Delimitation and Women's Reservation Bills",
-      "[2026-12-04] Rajya Sabha Discusses Key Delimitation and Reservation Amendment Bills"
+      "[2026-12-04] Rajya Sabha Discusses Key Delimitation and Reservation Amendment Bills",
+      "[2026-12-04] A Watershed Moment for Women's Empowerment and Legislative Progress"
     ]
   },
   "infrastructure-projects-and-land-acquisi-6d7f": {
@@ -1861,34 +1864,37 @@
   "urban-cleanliness-and-municipal-governan-b7a5": {
     "title": "Urban Cleanliness and Municipal Governance Initiatives",
     "first": "2026-12-02",
-    "last": "2026-12-02",
-    "count": 2,
-    "section": "NEWSPAPER",
+    "last": "2026-12-04",
+    "count": 3,
+    "section": "GS1",
     "headlines": [
       "[2026-12-02] From Navi Mumbai, and for it, lessons in cleanliness",
-      "[2026-12-02] From Navi Mumbai, and for it, lessons in cleanliness"
+      "[2026-12-02] From Navi Mumbai, and for it, lessons in cleanliness",
+      "[2026-12-04] Navi Mumbai's Best Practices in Urban Cleanliness and Civic Governance"
     ]
   },
   "geopolitics-of-artificial-intelligence-a-4145": {
     "title": "Geopolitics of Artificial Intelligence and Global Governance",
     "first": "2026-12-02",
-    "last": "2026-12-02",
-    "count": 2,
+    "last": "2026-12-04",
+    "count": 3,
     "section": "NEWSPAPER",
     "headlines": [
       "[2026-12-02] Geopolitics is shaping the evolution of AI, not the other way around",
-      "[2026-12-02] Geopolitics is shaping the evolution of AI, not the other way around"
+      "[2026-12-02] Geopolitics is shaping the evolution of AI, not the other way around",
+      "[2026-12-04] Geopolitics is Shaping the Evolution of AI"
     ]
   },
   "constitutional-philosophy-and-dr-b-r-amb-77e0": {
     "title": "Constitutional Philosophy and Dr. B.R. Ambedkar's Legacy",
     "first": "2026-12-02",
-    "last": "2026-12-02",
-    "count": 2,
+    "last": "2026-12-04",
+    "count": 3,
     "section": "NEWSPAPER",
     "headlines": [
       "[2026-12-02] What do we talk about when we talk about the Constitution and Ambedkar?",
-      "[2026-12-02] Reflecting on the Constitution and Dr. B.R. Ambedkar's Legacy"
+      "[2026-12-02] Reflecting on the Constitution and Dr. B.R. Ambedkar's Legacy",
+      "[2026-12-04] Revisiting the Constitution and Dr. B.R. Ambedkar's Vision"
     ]
   },
   "air-quality-management-and-pollution-con-d20f": {
@@ -1930,13 +1936,14 @@
     "title": "Bangladesh Political Transition and Post-Hasina Stability",
     "first": "2026-12-02",
     "last": "2026-12-04",
-    "count": 4,
+    "count": 5,
     "section": "GS2",
     "headlines": [
       "[2026-12-02] Bangladesh PM Tarique Rahman warns against destabilisation amid Hasina return tensions",
       "[2026-12-02] Hasina expresses readiness to return to Bangladesh through land",
       "[2026-12-04] Hasina plans return to Bangladesh later in December",
-      "[2026-12-04] Bangladesh PM Warns of 'Sinister Force' as Hasina Vows Return"
+      "[2026-12-04] Bangladesh PM Warns of 'Sinister Force' as Hasina Vows Return",
+      "[2026-12-04] Former Bangladesh Prime Minister Sheikh Hasina expresses intent to return"
     ]
   },
   "extreme-weather-events-and-flash-floods-33f0": {
@@ -1983,11 +1990,12 @@
   "corporate-governance-and-leadership-cont-36a4": {
     "title": "Corporate Governance and Leadership Controversies in Conglomerates",
     "first": "2026-12-02",
-    "last": "2026-12-02",
-    "count": 1,
+    "last": "2026-12-04",
+    "count": 2,
     "section": "NEWSPAPER",
     "headlines": [
-      "[2026-12-02] Tatas' governance crisis is ungainly and unsustainable"
+      "[2026-12-02] Tatas' governance crisis is ungainly and unsustainable",
+      "[2026-12-04] Corporate Governance Crises and Institutional Stability in Conglomerates"
     ]
   },
   "regional-cinema-distribution-and-infrast-6718": {
@@ -2312,6 +2320,36 @@
     "section": "GS2",
     "headlines": [
       "[2026-12-04] Israeli Settler Attacks on West Bank Churches Spark Outcry"
+    ]
+  },
+  "international-aviation-body-leadership-a-0236": {
+    "title": "International Aviation Body Leadership and Workplace Conduct Probe",
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-04] IATA probes former chief Willie Walsh over workplace misconduct allegations"
+    ]
+  },
+  "regional-literature-and-cultural-express-b8f9": {
+    "title": "Regional Literature and Cultural Expressions in Modern Indian Writing",
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "count": 1,
+    "section": "GS1",
+    "headlines": [
+      "[2026-12-04] Review of N. Prabhakaran's Short Stories 'A Fistful of Salt'"
+    ]
+  },
+  "aviation-sector-sustainability-and-carbo-8beb": {
+    "title": "Aviation Sector Sustainability and Carbon Pricing Mechanisms",
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-04] AirAsia Announces Carbon Surcharge on International Flights"
     ]
   }
 }

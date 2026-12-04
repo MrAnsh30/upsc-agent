@@ -2799,6 +2799,85 @@
       "thread_id": "india-tanzania-bilateral-relations-and-d-672b",
       "thread_title": "India-Tanzania Bilateral Relations and Defence Cooperation",
       "image_query": "defence delegation meeting handshake"
+    },
+    {
+      "id": "efa9146c4405",
+      "date": "2026-12-04",
+      "added_at": "2026-12-04T15:19:45+05:30",
+      "source": "The Hindu",
+      "title": "Census 2027-based delimitation exercise could cost Telangana three Lok Sabha seats: BJP Ramchander Rao",
+      "link": "https://www.thehindu.com/news/national/telangana/congress-encouraging-attacks-on-political-party-offices-bjp-telangana-chief-ramchander-rao/article71776414.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "Census 2027-Based Delimitation May Reduce Telangana Lok Sabha Seats: BJP",
+      "ir": false,
+      "summary": "Telangana BJP president N. Ramchander Rao warned that carrying out a delimitation exercise based on the proposed 2027 Census population figures could disadvantage southern states, potentially costing Telangana three Lok Sabha seats. He also criticized the Congress party for instigating political violence and opposing national democratic policies.",
+      "key_points": [
+        "Population-based delimitation using the proposed 2027 Census could penalize southern states.",
+        "Telangana might face a reduction of three Lok Sabha seats under the proposed exercise.",
+        "Political tensions have risen over opposition parties' stances on upcoming legislative changes and delimitation."
+      ],
+      "prelims_facts": [
+        "Proposed census year mentioned is 2027."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Representation of People's Act, Parliament and State Legislatures",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "Indian parliament building Delhi"
+    },
+    {
+      "id": "bf22245a8d86",
+      "date": "2026-12-04",
+      "added_at": "2026-12-04T15:19:45+05:30",
+      "source": "The Hindu",
+      "title": "Farm-to-market opportunities to be showcased at Invest Telangana Global Summit 2026",
+      "link": "https://www.thehindu.com/news/national/telangana/farm-to-market-opportunities-to-be-showcased-at-invest-telangana-global-summit-2026/article71776370.ece",
+      "section": "GS3",
+      "status": "ok",
+      "headline": "Invest Telangana Global Summit 2026 to Showcase Farm-to-Market Opportunities",
+      "ir": false,
+      "summary": "The Invest Telangana Global Summit 2026 will feature an exhibition titled 'Farm to Fork – Telangana' at Bharat Future City. Bringing together 48 organizations across agriculture, animal husbandry, and food processing, the event aims to link Farmer Producer Organizations with new markets and highlight technological advances across the agricultural value chain.",
+      "key_points": [
+        "Exhibition titled 'Farm to Fork – Telangana' scheduled at Bharat Future City.",
+        "Focuses on seeds, soil health, animal husbandry, fisheries, and food processing.",
+        "Aims to connect Farmer Producer Organizations (FPOs) with modern markets and agro-industries."
+      ],
+      "prelims_facts": [
+        "Event location: Bharat Future City.",
+        "Exhibition title: Farm to Fork – Telangana."
+      ],
+      "category": "Economy",
+      "syllabus": "GS3 - Economy: Agriculture and Food Processing Industries",
+      "thread_id": "state-level-economic-development-and-for-8c26",
+      "thread_title": "State-Level Economic Development and Foreign Direct Investment",
+      "image_query": "Modern agricultural technology exhibition"
+    },
+    {
+      "id": "6bf7b35ae632",
+      "date": "2026-12-04",
+      "added_at": "2026-12-04T15:19:45+05:30",
+      "source": "The Hindu",
+      "title": "Fact Check: Did Congress, CPI(M), and VCK oppose a proportional increase in Lok Sabha seats for all States?",
+      "link": "https://www.thehindu.com/news/national/tamil-nadu/fact-check-did-congress-cpim-and-vck-oppose-a-proportional-increase-in-lok-sabha-seats-for-all-states/article71776408.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "Examining Opposition Stances on Uniform Proportional Increase in Lok Sabha Seats",
+      "ir": false,
+      "summary": "Following the introduction of the Delimitation (Second) Bill, parties like Congress, CPI(M), and VCK have opposed a uniform 50% increase in Lok Sabha seats across all states, instead advocating for an extension of the freeze based on the 1971 Census. This position aligns with earlier resolutions moved by Tamil Nadu Chief Minister M.K. Stalin urging the Union Government to protect existing constituent ratios.",
+      "key_points": [
+        "Opposition parties criticized a uniform 50% increase in Lok Sabha seats for all states.",
+        "Proposals call for extending the delimitation freeze based on the 1971 Census.",
+        "Tamil Nadu Assembly previously passed a resolution demanding maintenance of the current population representation ratio."
+      ],
+      "prelims_facts": [
+        "Reference to Delimitation (Second) Bill and 1971 Census freeze."
+      ],
+      "category": "Polity & Governance",
+      "syllabus": "GS2 - Polity & Governance: Parliament and State Legislatures - Structure and Functioning",
+      "thread_id": "delimitation-exercise-and-electoral-refo-0335",
+      "thread_title": "Delimitation Exercise and Electoral Reforms in India",
+      "image_query": "Indian political parties meeting"
     }
   ],
   "coverage": {
@@ -2807,63 +2886,63 @@
         "source": "The Hindu",
         "returned": 60,
         "dup_title": 0,
-        "dup_seen": 0,
-        "stale": 2,
-        "filed": 57,
+        "dup_seen": 57,
+        "stale": 0,
+        "filed": 3,
         "failed": false
       },
       "https://www.thehindu.com/news/international/feeder/default.rss": {
         "source": "The Hindu",
         "returned": 30,
         "dup_title": 1,
-        "dup_seen": 0,
+        "dup_seen": 29,
         "stale": 0,
-        "filed": 29,
+        "filed": 0,
         "failed": false
       },
       "https://www.thehindu.com/business/Economy/feeder/default.rss": {
         "source": "The Hindu",
         "returned": 6,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 6,
         "stale": 0,
-        "filed": 6,
+        "filed": 0,
         "failed": false
       },
       "https://www.thehindu.com/sci-tech/science/feeder/default.rss": {
         "source": "The Hindu",
         "returned": 7,
         "dup_title": 1,
-        "dup_seen": 0,
+        "dup_seen": 6,
         "stale": 0,
-        "filed": 6,
+        "filed": 0,
         "failed": false
       },
       "https://www.thehindu.com/opinion/editorial/feeder/default.rss": {
         "source": "The Hindu",
         "returned": 4,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 4,
         "stale": 0,
-        "filed": 4,
+        "filed": 0,
         "failed": false
       },
       "https://www.thehindu.com/opinion/lead/feeder/default.rss": {
         "source": "The Hindu",
         "returned": 1,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 1,
         "stale": 0,
-        "filed": 1,
+        "filed": 0,
         "failed": false
       },
       "https://www.thehindu.com/news/states/feeder/default.rss": {
         "source": "The Hindu",
         "returned": 2,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 2,
         "stale": 0,
-        "filed": 2,
+        "filed": 0,
         "failed": false
       },
       "https://indianexpress.com/section/india/feed/": {
@@ -2905,14 +2984,14 @@
       "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3": {
         "source": "PIB",
         "returned": 20,
-        "dup_title": 12,
-        "dup_seen": 0,
-        "stale": 0,
-        "filed": 8,
+        "dup_title": 14,
+        "dup_seen": 5,
+        "stale": 1,
+        "filed": 0,
         "failed": false
       }
     },
-    "added": 113,
-    "duplicates_skipped": 1
+    "added": 3,
+    "duplicates_skipped": 0
   }
 }
