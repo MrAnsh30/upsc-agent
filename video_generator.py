@@ -181,6 +181,28 @@ def check_numbers(script: dict, group: list[dict]) -> list[str]:
     return problems
 
 
+def strip_unverified_numbers(s: dict, group: list[dict]) -> tuple[dict, list[str]]:
+    """Repair instead of blocking: delete ONLY the sentences whose Hindi number word is not backed by the item text.
+    Removing a sentence cannot add a wrong fact. A scene left with no sentence is dropped (at least 2 scenes stay).
+    Returns the script and the problems that are still left (empty = clean)."""
+    bad_scenes: list[int] = []
+    for k, sc in enumerate(s.get("scenes", [])):
+        if not check_numbers({"scenes": [sc]}, group):
+            continue
+        parts = [p for p in re.split(r"(?<=[।.!?])\s+", sc.get("narration", "").strip()) if p]
+        kept = [p for p in parts if not check_numbers({"scenes": [{**sc, "narration": p}]}, group)]
+        if kept:
+            sc["narration"] = " ".join(kept)
+            print(f"[fix] scene {sc.get('i')}: removed {len(parts) - len(kept)} sentence(s) with a number the item does not contain")
+        else:
+            bad_scenes.append(k)
+    if bad_scenes and len(s["scenes"]) - len(bad_scenes) >= 2:
+        for k in reversed(bad_scenes):
+            print(f"[fix] dropped scene {s['scenes'][k].get('i')}: every sentence had an unverified number")
+            del s["scenes"][k]
+    return s, check_numbers(s, group)
+
+
 def with_defaults(s: dict, group: list[dict], theme: dict) -> dict:
     """Guarantee the outputs every video needs: title, script, key points, description (derived if the LLM omitted them)."""
     pts = [str(p).strip() for p in (s.get("key_points") or []) if str(p).strip()]
@@ -296,6 +318,8 @@ ITEMS:
                 except Exception as e2:  # noqa: BLE001
                     print(f"[warn] number re-check failed: {e2}")
                 left = check_numbers(s, group)
+                if left:
+                    s, left = strip_unverified_numbers(s, group)       # repair: cut only the unverified sentences
                 if left:
                     print(f"[warn] NUMBER PROBLEMS REMAIN - check this video before publishing: {left}")
                     s["_needs_review"] = True        # the uploader will keep this video OFF Instagram
