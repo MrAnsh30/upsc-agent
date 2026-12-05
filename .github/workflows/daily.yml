@@ -2,7 +2,9 @@ name: UPSC daily agent
 
 on:
   schedule:
-    - cron: "30 0 * * *"      # 00:30 UTC = 06:00 IST (GitHub may delay scheduled runs by 10-60+ min)
+    - cron: "30 0 * * *"      # 00:30 UTC = 06:00 IST (GitHub may delay scheduled runs by 10-60+ min, or drop them)
+    - cron: "0 3 * * *"       # 03:00 UTC = 08:30 IST  backup start: does nothing if today's videos are already posted
+    - cron: "0 6 * * *"       # 06:00 UTC = 11:30 IST  second backup start (same rule)
   workflow_dispatch:           # manual "Run workflow" button for testing
     inputs:
       bootstrap_drive:
@@ -57,7 +59,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:                       # backup schedules: stop early when today's videos are already posted (daily_guard.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: guard
+        run: python3 daily_guard.py
+
   run:
+    needs: check
+    if: needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
