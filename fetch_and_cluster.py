@@ -37,10 +37,15 @@ FEEDS = [
     ("The Hindu", "https://www.thehindu.com/opinion/editorial/feeder/default.rss"),
     ("The Hindu", "https://www.thehindu.com/opinion/lead/feeder/default.rss"),
     ("The Hindu", "https://www.thehindu.com/news/states/feeder/default.rss"),
-    ("Indian Express", "https://indianexpress.com/section/india/feed/"),
-    ("Indian Express", "https://indianexpress.com/section/world/feed/"),
-    ("Indian Express", "https://indianexpress.com/section/explained/feed/"),
-    ("Indian Express", "https://indianexpress.com/section/opinion/feed/"),
+    # Indian Express blocks GitHub's servers (HTTP 403 on every run), so it is not listed. Other newspapers replace it:
+    ("Hindustan Times", "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml"),
+    ("Hindustan Times", "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml"),
+    ("Hindustan Times", "https://www.hindustantimes.com/feeds/rss/editorials/rssfeed.xml"),
+    ("Times of India", "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms"),
+    ("Times of India", "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"),
+    ("BusinessLine", "https://www.thehindubusinessline.com/economy/feeder/default.rss"),
+    ("Mint", "https://www.livemint.com/rss/economy"),
+    ("ThePrint", "https://theprint.in/feed/"),
     ("PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
 ]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; UPSC-CA-Agent/1.0)"}
