@@ -28,6 +28,11 @@ except ImportError:  # MoviePy 1.x
     from moviepy.editor import AudioFileClip, VideoClip, concatenate_videoclips
 
 W, H, FPS = 1080, 1920, 24
+VIDEO_DATE: dt.date | None = None          # the news day (Asia/Kolkata), set from the bundle in main()
+
+
+def video_date() -> dt.date:
+    return VIDEO_DATE or __import__("common").today_ist()
 PAN = 1.15                       # background is rendered 15% larger so it can slowly pan
 NARRATION_LANG = env("NARRATION_LANG", "hi")     # "hi" = Hindi voice-over, "en" = English voice-over
 VOICE = env("TTS_VOICE", "hi-IN-SwaraNeural")     # Hindi: hi-IN-SwaraNeural (female) / hi-IN-MadhurNeural (male)
@@ -538,6 +543,11 @@ def build_layer(scene: dict) -> Image.Image:
     cw = int(d.textlength(chip, font=cf)) + 50
     d.rounded_rectangle((mx, 210, mx + cw, 270), 30, fill=(255, 153, 51, 235))
     d.text((mx + 25, 220), chip, font=cf, fill=(20, 20, 20, 255))
+    day = scene.get("date")
+    if day:                                           # the date is on screen in every scene of every video
+        dw = int(d.textlength(day, font=cf)) + 50
+        d.rounded_rectangle((mx, 286, mx + dw, 346), 30, fill=(255, 255, 255, 235))
+        d.text((mx + 25, 296), day, font=cf, fill=(20, 20, 20, 255))
 
     if scene["kind"] in ("hook", "outro"):
         big = font(86)
@@ -621,9 +631,15 @@ def unique_title(script: dict, group: list[dict], video_no: int) -> str:
     if generic or title.lower() in _USED_TITLES:
         head = group[0]["headline"]
         head = head if len(head) <= 45 else head[:45].rsplit(" ", 1)[0]   # cut at a word, not mid-word
-        title = f"UPSC {THEMES[video_no]['label']} {dt.date.today():%d %b}: {head}"
+        title = f"UPSC {THEMES[video_no]['label']}: {head}"
         if len(group) > 1:
             title += f" + {len(group) - 1} more"
+    stamp = f" | {video_date():%d %b %Y}"
+    if stamp.strip(" |").lower() not in title.lower():
+        room = 90 - len(stamp)
+        if len(title) > room:
+            title = title[:room].rsplit(" ", 1)[0]                          # cut at a word, never mid-word
+        title = title.rstrip(" |:-,") + stamp                                # the date stays even when the title is long
     _USED_TITLES.add(title.lower())
     return title[:90]
 
@@ -631,15 +647,16 @@ def unique_title(script: dict, group: list[dict], video_no: int) -> str:
 def make_scenes(script: dict, group: list[dict], theme: dict) -> list[dict]:
     first_q, last_q = group[0]["image_query"], group[-1]["image_query"]
     chip = "UPSC DAILY • " + theme["chip"]
-    scenes = [{"kind": "hook", "narration": script["hook"]["text"], "screen_title": script["hook"].get("screen", "UPSC Daily Revision"),
+    day = f"{video_date():%d %b %Y}".upper()
+    scenes = [{"kind": "hook", "date": day, "narration": script["hook"]["text"], "screen_title": script["hook"].get("screen", "UPSC Daily Revision"),
                "image_query": first_q, "chip": chip}]
     for sc in script["scenes"]:
         g = group[sc["i"]] if isinstance(sc.get("i"), int) and 0 <= sc["i"] < len(group) else group[len(scenes) - 1]
         scenes.append({"kind": "item", "narration": sc["narration"], "screen_title": sc["screen_title"],
                        "bullets": sc.get("bullets", []), "image_query": g["image_query"], "source": g["source"],
-                       "gs": g["gs_paper"], "chip": chip})
+                       "gs": g["gs_paper"], "chip": chip, "date": day})
     scenes.append({"kind": "outro", "narration": script["outro"], "screen_title": "Revise the full notes",
-                   "image_query": last_q, "chip": chip})
+                   "image_query": last_q, "chip": chip, "date": day})
     return scenes
 
 
@@ -723,7 +740,7 @@ def build_video(video_no: int, group: list[dict]) -> dict:
     tags = list(dict.fromkeys(list(script.get("hashtags", ["#UPSC"])) + theme["tag"].split()))[:9]
     return {"video_number": video_no, "theme": theme["label"], "file": str(path),
             "title": unique_title(script, group, video_no), "hashtags": tags,
-            "description": script["description"], "key_points": script["key_points"],
+            "description": f"UPSC current affairs revision - {video_date():%d %B %Y}. " + script["description"], "key_points": script["key_points"],
             "script": " ".join(narration), "narration": narration,
             "duration": round(total, 1), "duration_ok": duration_ok, "voice": voice,
             "needs_review": bool(script.get("_needs_review")), "qa": qa, "credits": sorted(set(credits)),
@@ -749,6 +766,11 @@ def main() -> int:
         print("[info] empty bundle; no videos today")
         (OUT / "manifest.json").write_text(json.dumps({"drive_url": bundle.get("drive_url", ""), "videos": []}))
         return 0
+    global VIDEO_DATE
+    try:
+        VIDEO_DATE = dt.date.fromisoformat(str(bundle.get("date", ""))[:10])
+    except ValueError:
+        VIDEO_DATE = None
     groups = group_items(bundle["items"])
     missing = [v for v in THEMES if v <= MAX_VIDEOS and (not ONLY_VIDEOS or v in ONLY_VIDEOS) and v not in groups]
     if missing:
