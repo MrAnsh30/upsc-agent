@@ -531,17 +531,24 @@
       "source": "The Hindu",
       "title": "Two workers die after dilapidated wall collapses on them in Tiruvannamalai",
       "link": "https://www.thehindu.com/news/national/tamil-nadu/two-workers-die-after-dilapidated-wall-collapses-on-them-in-tiruvannamalai/article71777392.ece",
-      "section": "OTHER",
-      "status": "needs_summary",
+      "section": "GS3",
+      "status": "ok",
       "ir": false,
-      "summary": "",
-      "key_points": [],
-      "prelims_facts": [],
-      "category": "",
-      "syllabus": "",
-      "thread_id": "",
-      "thread_title": "",
-      "image_query": ""
+      "summary": "Two workers lost their lives when a dilapidated wall collapsed on them in Tiruvannamalai. The incident underlines recurring vulnerabilities associated with structural safety failures, lack of proactive maintenance, and occupational hazards in aging urban and semi-urban constructions.",
+      "key_points": [
+        "Wall collapse incident in Tiruvannamalai results in two fatalities.",
+        "Highlights risks posed by dilapidated and poorly maintained structures.",
+        "Draws attention to occupational safety issues for workers."
+      ],
+      "prelims_facts": [
+        "Location: Tiruvannamalai"
+      ],
+      "category": "Environment & Ecology",
+      "syllabus": "GS3 - Disaster Management",
+      "thread_id": "disaster-management-and-building-collaps-1582",
+      "thread_title": "Disaster Management and Building Collapses",
+      "image_query": "collapsed building rubble rescue",
+      "headline": "Two workers die in dilapidated wall collapse in Tiruvannamalai"
     },
     {
       "id": "c558f7a533a0",
