@@ -20,6 +20,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from common import OUT, env, llm_json, log_event
+import qa_agent
 
 try:  # MoviePy 2.x
     from moviepy import AudioFileClip, VideoClip, concatenate_videoclips
@@ -327,6 +328,11 @@ ITEMS:
             s["outro"] = clean_hindi(s.get("outro", ""))
             for x in s["scenes"]:
                 x["narration"] = clean_hindi(x["narration"])
+            if env("QA_ENABLED", "1") != "0":      # QA agent: spelling, voice-friendly wording, simple Hindi (never stops the run)
+                try:
+                    s = qa_agent.review(s, group, video_no, check_numbers, _HI_NUM, clean_hindi, use_ai=env("QA_USE_AI", "1") != "0")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[warn] QA agent failed ({e}); the script is used as written")
         return with_defaults(s, group, theme)
     except Exception as e:  # noqa: BLE001 - deterministic fallback so the pipeline never stalls
         print(f"[warn] script LLM failed ({e}); using English fallback script + English voice")
@@ -345,7 +351,11 @@ async def _edge(text: str, path: str, rate: str, voice: str) -> None:
     await edge_tts.Communicate(text, voice, rate=rate).save(path)
 
 
+FALLBACK_HITS = 0                      # how many clips had to use the robotic gTTS voice (read by the QA audio check)
+
+
 def synth(text: str, path: Path, rate: str, voice: str = VOICE) -> None:
+    global FALLBACK_HITS
     for attempt in range(3):
         try:
             asyncio.run(_edge(text, str(path), rate, voice))
@@ -355,6 +365,7 @@ def synth(text: str, path: Path, rate: str, voice: str = VOICE) -> None:
             print(f"[warn] edge-tts attempt {attempt + 1} failed: {e}")
             time.sleep(3)
     from gtts import gTTS  # free fallback if Microsoft's endpoint blocks the runner IP
+    FALLBACK_HITS += 1
     gTTS(text, lang="hi" if voice.startswith("hi-") else "en", tld="co.in").save(str(path))
 
 
@@ -651,6 +662,7 @@ def build_video(video_no: int, group: list[dict]) -> dict:
 
     base_pct = int(re.sub(r"[^0-9+-]", "", RATE) or 0)
     pct = base_pct
+    hits0 = FALLBACK_HITS
     total = synth_all(pct)
     if total < MIN_SECONDS * 0.8 and not script.get("_fallback"):      # far too short: ask for a fuller script once
         print(f"[warn] video {video_no} script runs only {total:.0f}s; asking for a longer one")
@@ -672,6 +684,10 @@ def build_video(video_no: int, group: list[dict]) -> dict:
         print(f"[info] video {video_no} is {total:.0f}s (allowed {MIN_SECONDS}-{MAX_SECONDS}s); re-voicing at {new_pct:+d}%")
         pct = new_pct
         total = synth_all(pct)
+    qa = script.get("_qa") or {}
+    qa["audio"] = qa_agent.audio_flags([{"narration": sc["narration"], "dur": sc["dur"]} for sc in scenes], SCENE_PAD, FALLBACK_HITS > hits0)
+    for a in qa["audio"]:
+        print(f"[qa] video {video_no} audio: {a}")
     duration_ok = MIN_SECONDS <= total <= MAX_SECONDS
     if duration_ok:
         if pct != base_pct:
@@ -710,7 +726,7 @@ def build_video(video_no: int, group: list[dict]) -> dict:
             "description": script["description"], "key_points": script["key_points"],
             "script": " ".join(narration), "narration": narration,
             "duration": round(total, 1), "duration_ok": duration_ok, "voice": voice,
-            "needs_review": bool(script.get("_needs_review")), "credits": sorted(set(credits)),
+            "needs_review": bool(script.get("_needs_review")), "qa": qa, "credits": sorted(set(credits)),
             "items": [{"news_id": g["news_id"], "thread_id": g["thread_id"], "headline": g["headline"],
                        "gs_paper": g["gs_paper"], "section": g.get("section", ""), "recap": bool(g.get("recap"))}
                       for g in group]}
@@ -751,6 +767,7 @@ def main() -> int:
         {"date": bundle["date"], "drive_url": bundle.get("drive_url", ""), "videos": videos}, ensure_ascii=False, indent=2))
     if videos:
         write_scripts_md(videos)
+        (OUT / "qa_report.md").write_text(qa_agent.render_md(videos), encoding="utf-8")
     log_event("videos", built=[v["video_number"] for v in videos], failed=failed, missing=missing,
               durations={str(v["video_number"]): v["duration"] for v in videos})
     return 0 if videos else 1

@@ -102,3 +102,13 @@ GEMINI_API_KEY=... PREVIEW_MODE=1 python fetch_and_cluster.py   # PDFs are built
 | **Back-ups** | The 5-day reset deletes old days from the PDFs and from `data/days/`. | Set `ARCHIVE_OLD_CYCLES=1` to copy the old PDFs into `Drive/Archive` before a reset; git history also keeps every old day file. |
 | **Drive sign-in** | The Drive refresh token dies after 7 days if the Google OAuth app is left in *Testing*. | Publish the app (*In production*) once. `invalid_grant` in the log means exactly this. |
 | **Instagram links** | Captions can't be tapped. | The Drive link is printed on its own line to copy; put it in your bio too. |
+
+## QA agent (checks every script before the video is made)
+
+`qa_agent.py` runs automatically inside `video_generator.py`, for every video, before the voice and video are made. It checks
+spelling, how the voice will read the words (acronyms, numbers, pauses) and simple everyday Hindi, and fixes what it finds.
+Every AI change is verified first: numbers, qualifiers ("proposed", "only") and length must stay the same, otherwise the original
+wording is kept. A wrong number keeps the video off Instagram. The full audit (status, corrections, voice fixes, simple-word table
+and the final script for each video) is in `qa_report.md` in the run's output artifact, and a summary line is in the daily report.
+It cannot listen to audio: it fixes the text the voice reads and checks the finished audio for speaking pace and a robotic fallback voice.
+Switch it off with `QA_ENABLED=0`, or keep only the local checks with `QA_USE_AI=0`. Test offline: `python qa_agent.py --selftest`.

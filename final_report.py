@@ -153,6 +153,9 @@ def build_report() -> str:
               f"- Items: {len(v['items'])}" + (f" ({n_recap} recap)" if n_recap else ""),
               "- Key points: " + " | ".join(v.get("key_points", [])),
               f"- Description: {v.get('description', '')}",
+              f"- QA audit: {(v.get('qa') or {}).get('status', 'not run')} - {len((v.get('qa') or {}).get('spelling', []))} text fix(es), "
+              f"{len((v.get('qa') or {}).get('vocabulary', []))} simpler word(s), {len((v.get('qa') or {}).get('pronunciation', []))} voice fix(es)"
+              + "".join(f"; {x}" for x in ((v.get('qa') or {}).get('problems') or [])[:3]) + " (full audit: qa_report.md in the run output)",
               f"- YouTube: {v.get('youtube_url') or 'not uploaded this run'}", ""]
     if not videos:
         L += ["- No videos were generated.", ""]
