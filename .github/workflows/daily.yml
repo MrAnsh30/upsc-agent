@@ -26,8 +26,8 @@ on:
       privacy:
         description: "YouTube privacy for this manual run (private = safe; public = real public test)"
         type: choice
-        options: [private, public]
-        default: private
+        options: [public, private]
+        default: public
       max_videos:
         description: "Videos to make: 4 = all (normal); 1-3 = the first N; onlyN = just video N, e.g. only2 to redo video 2"
         type: string
