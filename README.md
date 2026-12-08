@@ -112,3 +112,11 @@ wording is kept. A wrong number keeps the video off Instagram. The full audit (s
 and the final script for each video) is in `qa_report.md` in the run's output artifact, and a summary line is in the daily report.
 It cannot listen to audio: it fixes the text the voice reads and checks the finished audio for speaking pace and a robotic fallback voice.
 Switch it off with `QA_ENABLED=0`, or keep only the local checks with `QA_USE_AI=0`. Test offline: `python qa_agent.py --selftest`.
+
+## Priority ranking and [VIDEO FEATURE]
+
+The AI gives every useful story a priority from 1 to 10 (national or global impact, urgency, public and UPSC relevance) in the same
+call that files it. Each video then takes the highest-priority stories of its topic (up to `ITEMS_PER_VIDEO`, default 5), one per
+issue first, most important first. Ties are broken the same way every run, never at random. Every story still goes into the Drive
+PDFs, sorted with the video stories on top, and the ones made into videos carry **[VIDEO FEATURE]** and their priority. The ranked
+list with a one-line hook and the reason for each pick is in `priority_topics.md` in the run output and in section 4b of the daily report.

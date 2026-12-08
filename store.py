@@ -22,6 +22,7 @@ DAYS = DATA / "days"
 SEEN = DATA / "seen_ids.json"
 TOPICS = DATA / "topic_index.json"
 SEEN_DAYS = int(env("SEEN_DAYS", "30") or 30)
+ITEMS_PER_VIDEO = int(env("ITEMS_PER_VIDEO", "5") or 5)    # stories per video: the top-priority ones
 SECTIONS = ("GS1", "GS2", "GS3", "GS4", "NEWSPAPER", "OTHER")
 CATEGORY_TO_GS = {
     "Polity & Governance": "GS2", "Social Issues & Welfare": "GS2", "International Relations": "GS2",
@@ -168,8 +169,36 @@ def make_record(art: dict, it: dict | None, date: str, ts: str) -> dict:
            "summary": it["summary"], "key_points": it.get("key_points") or [], "prelims_facts": it.get("prelims_facts") or [],
            "category": it.get("category", ""), "syllabus": it.get("syllabus_mapping", ""),
            "thread_id": it.get("_thread_id", ""), "thread_title": it.get("_thread_title", ""),
-           "image_query": (it.get("image_query") or "").strip()}
+           "image_query": (it.get("image_query") or "").strip(),
+           "priority": clamp_priority(it.get("priority")), "priority_why": str(it.get("priority_why") or "")[:140],
+           "video_hook": str(it.get("video_hook") or "")[:160]}
     return rec
+
+
+def clamp_priority(v) -> int:
+    """Importance 1-10 (10 = most important). Missing or unreadable -> 5 (middle), so old records are never favoured or buried."""
+    try:
+        return max(1, min(10, int(round(float(v)))))
+    except (TypeError, ValueError):
+        return 5
+
+
+def pick_featured(items: list[dict], cap: int | None = None) -> list[dict]:
+    """The stories that make a video: the highest priority first. Not random: ties go to the story that is not a recap,
+    then to the earlier one in the list. One story per thread is taken first so a video does not repeat the same issue;
+    leftover places are filled with the next best stories (including a second one on a thread). Works on bundle items or records."""
+    cap = cap or ITEMS_PER_VIDEO
+    ranked = sorted(enumerate(items), key=lambda p: (-clamp_priority(p[1].get("priority")), bool(p[1].get("recap")), p[0]))
+    chosen, threads = [], set()
+    for _, it in ranked:
+        t = it.get("thread_id") or it.get("news_id") or it.get("id")
+        if t not in threads and len(chosen) < cap:
+            chosen.append(it)
+            threads.add(t)
+    for _, it in ranked:
+        if len(chosen) < cap and not any(it is c for c in chosen):
+            chosen.append(it)
+    return sorted(chosen, key=lambda it: (-clamp_priority(it.get("priority")), bool(it.get("recap"))))
 
 
 if __name__ == "__main__":
@@ -183,6 +212,19 @@ if __name__ == "__main__":
     assert video_for(ir) == 4 and video_for({"section": "GS2", "ir": False}) == 1
     assert video_for({"section": "NEWSPAPER", "ir": True}) == 3 and video_for({"section": "OTHER"}) is None
     assert video_for({"section": "GS4"}) == 2
+    pool = [{"news_id": "a", "thread_id": "t1", "priority": 6}, {"news_id": "b", "thread_id": "t1", "priority": 9},
+            {"news_id": "c", "thread_id": "t2", "priority": 8}, {"news_id": "d", "thread_id": "t3", "priority": 3},
+            {"news_id": "e", "thread_id": "t4", "priority": None}, {"news_id": "f", "thread_id": "t5", "priority": 8, "recap": True}]
+    top = [x["news_id"] for x in pick_featured(pool, 3)]
+    assert top == ["b", "c", "f"], top                       # highest first; one per thread; a recap loses a tie
+    assert [x["news_id"] for x in pick_featured(pool, 6)][:2] == ["b", "c"] and len(pick_featured(pool, 6)) == 6
+    assert len(pick_featured(pool[:2], 5)) == 2              # fewer stories than places: all of them
+    assert clamp_priority("11") == 10 and clamp_priority(0) == 1 and clamp_priority(None) == 5 and clamp_priority("x") == 5
+    assert pick_featured(pool, 3) == pick_featured(list(pool), 3)    # the same input always gives the same videos
+    r = make_record({"id": "i", "source": "s", "title": "t", "link": "l"},
+                    {"summary": "x", "file": "GS2", "priority": 9, "priority_why": "why", "video_hook": "hook"}, "2026-12-08", "ts")
+    assert r["priority"] == 9 and r["priority_why"] == "why" and r["video_hook"] == "hook"
+    assert make_record({"id": "i", "source": "s", "title": "t", "link": "l"}, {"summary": "x", "file": "GS2"}, "d", "ts")["priority"] == 5
     day = {"date": "2026-11-30", "records": []}
     a = lambda i, t, s="GS1": {"id": i, "title": t, "section": s}
     assert merge_records(day, [a("1", "Hello World"), a("2", "Hello  world!"), a("1", "x"), a("3", "Hello World", "GS2")]) == (2, 2)

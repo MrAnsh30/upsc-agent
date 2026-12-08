@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from common import OUT, env, llm_json, log_event
 import qa_agent
+import store
 
 try:  # MoviePy 2.x
     from moviepy import AudioFileClip, VideoClip, concatenate_videoclips
@@ -77,30 +78,15 @@ FONT_REG = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 
 
 # ----------------------------------------------------------------------------- grouping & script
-def balanced_cap(items: list[dict], cap: int) -> list[dict]:
-    """At most `cap` items, taking turns between sections (e.g. GS1 and GS2 in Video 1) so none is crowded out.
-    Items beyond the cap stay in the PDFs only."""
-    by_sec: dict[str, list[dict]] = {}
-    for it in items:
-        by_sec.setdefault(it.get("section", ""), []).append(it)
-    out: list[dict] = []
-    i = 0
-    while len(out) < cap and any(i < len(v) for v in by_sec.values()):
-        for v in by_sec.values():
-            if i < len(v) and len(out) < cap:
-                out.append(v[i])
-        i += 1
-    return out
-
-
 def group_items(items: list[dict]) -> dict[int, list[dict]]:
-    """{video number: items}. The bundle already assigned every item to Video 1-4 by topic."""
+    """{video number: the top-priority items}. The bundle assigned every item to Video 1-4 by topic; store.pick_featured keeps the
+    most important ones (the same choice that tags [VIDEO FEATURE] in the PDFs), most important first."""
     groups: dict[int, list[dict]] = {}
     for it in items:
         v = int(it.get("video") or 0)
         if v in THEMES:
             groups.setdefault(v, []).append(it)
-    return {v: balanced_cap(g, ITEMS_PER_VIDEO) for v, g in sorted(groups.items()) if v <= MAX_VIDEOS and (not ONLY_VIDEOS or v in ONLY_VIDEOS)}
+    return {v: store.pick_featured(g, ITEMS_PER_VIDEO) for v, g in sorted(groups.items()) if v <= MAX_VIDEOS and (not ONLY_VIDEOS or v in ONLY_VIDEOS)}
 
 
 def word_budget(n_items: int) -> tuple[int, int, int]:
