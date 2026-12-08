@@ -160,6 +160,19 @@ def build_report() -> str:
     if not videos:
         L += ["- No videos were generated.", ""]
 
+    try:
+        prio = json.loads((OUT / "priority.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        prio = []
+    L += ["## 4b. Priority stories (picked for the videos by importance)", ""]
+    if prio:
+        for n, b in enumerate(prio, 1):
+            L.append(f"{n}. **{b.get('headline', '')}** - Video {b.get('video')} - priority {b.get('priority')}/10"
+                     + (f" - {b['priority_why']}" if b.get("priority_why") else "") + (" (recap)" if b.get("recap") else ""))
+        L += ["", "- Every story is in the Drive PDFs; the ones above carry the [VIDEO FEATURE] tag there.", ""]
+    else:
+        L += ["- No priority list this run.", ""]
+
     L += ["## 5. Daily update and coverage", ""]
     if cover.get("feeds"):
         L += [f"- Stories added today: {cover.get('added', 0)}; duplicates skipped: {cover.get('duplicates_skipped', 0)}; "

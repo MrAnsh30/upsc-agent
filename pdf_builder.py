@@ -106,14 +106,18 @@ def build(section: str, cycle: dict, path: Path | None = None) -> tuple[Path, di
                 continue
             any_day = True
             story.append(Paragraph(_t(f"{grp} ({len(recs)})"), S["grp"]))
+            if grp != "Other stories (headline index)":          # video features and higher priority first; the rest keep their order
+                recs = sorted(recs, key=lambda r: (not r.get("featured"), -(r.get("priority") or 5)))
             for r in recs:
                 link = f'<link href="{escape(r["link"], {chr(34): "&quot;"})}" color="#1a5fb4">{_t(r["link"])}</link>'
                 if r["section"] == "OTHER":
                     story.append(Paragraph(f'{_t(r["title"])} - {_t(r["source"])} - {link}', S["idx"], bulletText="•"))
                     shown += 1
                     continue
-                block = [Paragraph(_t(r.get("headline") or r["title"]), S["head"])]
-                meta = " · ".join(x for x in (r["source"], r.get("category"), r.get("syllabus")) if x)
+                tag = '<font color="#c2410c">[VIDEO FEATURE]</font> ' if r.get("featured") else ""
+                block = [Paragraph(tag + _t(r.get("headline") or r["title"]), S["head"])]
+                prio = f"Priority {r['priority']}/10" if r.get("priority") and r.get("status") != "needs_summary" else ""
+                meta = " · ".join(x for x in (r["source"], r.get("category"), r.get("syllabus"), prio) if x)
                 block.append(Paragraph(_t(meta), S["small"]))
                 if r.get("status") == "needs_summary" or not r.get("summary"):
                     block.append(Paragraph(_t("Summary pending - it will be added automatically on a later run. Read the original:"), S["body"]))
@@ -164,7 +168,8 @@ if __name__ == "__main__":      # self-test: build from synthetic days, read bac
                               "syllabus": "GS3 - Economy", **k}
     store.save_day({"date": "2026-11-29", "records": [mk(0, "GS1")], "coverage": {}})
     store.save_day({"date": "2026-11-30", "records": [mk(1, "GS2", ir=True), mk(2, "GS2"), mk(3, "NEWSPAPER"), mk(4, "OTHER"),
-                                                       mk(5, "GS3", status="needs_summary", summary="")], "coverage": {}})
+                                                       mk(5, "GS3", status="needs_summary", summary=""),
+                                                       mk(6, "GS3", featured=True, priority=9)], "coverage": {}})
     import pdf_builder
     pdf_builder.load_days = store.load_days
     cyc = {"cycle_start": "2026-11-29", "day": 2, "window": 5, "mode": "tumbling"}
@@ -177,4 +182,5 @@ if __name__ == "__main__":      # self-test: build from synthetic days, read bac
     assert "Summary pending" in txt["GS3"] and res["GS3"]["pending"] == 1
     assert "Day 2 of 5" in txt["GS4"] and "No entries" in txt["GS4"]
     assert "id1" in txt["GS2"]
+    assert "[VIDEO FEATURE]" in txt["GS3"] and "[VIDEO FEATURE]" not in txt["GS1"] and "Priority 9/10" in txt["GS3"]
     print("pdf_builder self-test OK", {s: v["bytes"] for s, v in res.items()}, "unicode font:", _FONT["unicode"])

@@ -146,6 +146,12 @@ RULES
 - image_query: 2-4 words for something concrete you can photograph that shows THIS story, or "" if nothing fits.
 - ACCURACY: use only facts in the article text/snippet. Keep every qualifier (proposed vs approved, "according to a report").
   Do not add outside facts, names, numbers or results.
+- PRIORITY: give every non-OTHER article "priority" 1-10 for how much it deserves a short video today. Judge (a) national or
+  global IMPACT, (b) URGENCY (a fresh decision, ruling, launch, deadline or crisis beats background), (c) PUBLIC and UPSC
+  relevance. 9-10 = major development that many people are affected by and that is certain to matter for the exam (rare, at most
+  1 in 10 articles); 7-8 = important; 4-6 = useful but routine; 1-3 = minor. Spread your scores - do not give everything 8.
+  "priority_why" = <=14 words naming the reason. "video_hook" = ONE English sentence (<=18 words) that would make a viewer
+  stop scrolling, ONLY when priority >= 7, otherwise "".
 - FRESHNESS: today is {today_ist().isoformat()}. Set is_current=false if the article mainly describes events from an earlier
   year rather than a fresh development.
 
@@ -157,7 +163,7 @@ ARTICLES:
 
 Return JSON: {{"items":[{{"i":0,"file":"GS2","exam_relevant":true,"thread_id":null,"new_thread_title":"","category":"",
 "sub_topic":"","headline":"<=90 chars","summary":"60-80 words, UPSC angle","key_points":["","",""],"prelims_facts":[],
-"gs_paper":"","syllabus_mapping":"","is_international":false,"is_editorial":false,"is_current":true,"image_query":""}}]}}"""
+"gs_paper":"","syllabus_mapping":"","is_international":false,"is_editorial":false,"is_current":true,"image_query":"","priority":5,"priority_why":"","video_hook":""}}]}}"""
     res = llm_json(prompt)
     items = res if isinstance(res, list) else res.get("items", [])
     out = []
@@ -189,7 +195,9 @@ def bundle_item(r: dict, recap: bool = False) -> dict | None:
             "headline": r.get("headline") or r["title"], "summary": r["summary"], "key_points": r.get("key_points", []),
             "prelims_facts": r.get("prelims_facts", []), "category": r.get("category", ""),
             "gs_paper": r["section"] if r["section"].startswith("GS") else "", "source": r["source"],
-            "image_query": r.get("image_query", ""), "ongoing": True, "section": sec, "video": v, "recap": recap}
+            "image_query": r.get("image_query", ""), "ongoing": True, "section": sec, "video": v, "recap": recap,
+            "priority": store.clamp_priority(r.get("priority")), "priority_why": r.get("priority_why", ""),
+            "video_hook": r.get("video_hook", ""), "id": r["id"]}
 
 
 def recap_items(need: dict[int, int], exclude: set[str]) -> list[dict]:
@@ -245,6 +253,39 @@ def bootstrap() -> int:
     (OUT / "coverage.json").write_text(json.dumps({"cycle": cyc, "pdf": rep, "bootstrap": True}, indent=2, default=str))
     print(f"[bootstrap] Drive folder: {rep['drive'].get('folder_url') or rep['drive'].get('skipped') or rep['drive'].get('error')}")
     return 0 if rep["drive"].get("ok") else 1
+
+
+def mark_featured(bundle: list[dict], iso: str) -> list[dict]:
+    """Decide which stories become videos (highest priority first), flag them in the stored days so the PDFs can show
+    [VIDEO FEATURE], and write the ranked list (output/priority_topics.md, output/priority.json). The video step uses the
+    same store.pick_featured on the same bundle, so the videos match the tags."""
+    featured: list[dict] = []
+    for v in (1, 2, 3, 4):
+        featured += store.pick_featured([b for b in bundle if b["video"] == v])
+    ids = {b["id"] for b in featured}
+    if not PREVIEW:
+        for d in store.load_days():
+            hit = False
+            for r in d.get("records", []):
+                if r["id"] in ids and not r.get("featured"):
+                    r["featured"] = True
+                    hit = True
+            if hit:
+                store.save_day(d)
+    ranked = sorted(featured, key=lambda b: -b["priority"])
+    (OUT / "priority.json").write_text(json.dumps([{k: b.get(k) for k in ("id", "video", "headline", "priority", "priority_why", "video_hook", "source", "recap")} for b in ranked],
+                                                  ensure_ascii=False, indent=2))
+    md = [f"# Priority short-video topics - {iso}", "", "## Section 1: Priority Short-Video Topics (ranked)", ""]
+    for n, b in enumerate(ranked, 1):
+        md += [f"{n}. **{b['headline']}** - Video {b['video']} - priority {b['priority']}/10" + (" (recap)" if b.get("recap") else ""),
+               f"   - Hook: {b.get('video_hook') or '(video script writes its own hook)'}",
+               f"   - Why: {b.get('priority_why') or 'ranked by importance among today\'s stories'}"]
+    md += ["", "## Section 2: Master Current Affairs Notes", "",
+           "The full notes are the five Drive PDFs (GS1, GS2, GS3, GS4, Newspaper Article). Stories made into videos carry the "
+           "[VIDEO FEATURE] tag there."]
+    (OUT / "priority_topics.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("[info] video topics by priority: " + "; ".join(f"V{b['video']} {b['priority']}/10 {b['headline'][:40]}" for b in ranked))
+    return featured
 
 
 def main() -> int:
@@ -371,10 +412,6 @@ def main() -> int:
     if unmatched:
         log_event("error", where="coverage check", msg="; ".join(unmatched)[:300])
 
-    pdf = publish_pdfs(cyc)
-    cover["pdf"] = pdf
-    (OUT / "coverage.json").write_text(json.dumps(cover, ensure_ascii=False, indent=2, default=str))
-
     # --- video bundle: today's summarised stories (+ recaps from this cycle for thin videos)
     bundle = [b for r in day["records"] if r["id"] in filed_ids for b in [bundle_item(r)] if b]
     counts = Counter(b["video"] for b in bundle)
@@ -386,6 +423,12 @@ def main() -> int:
         bundle += recaps
     counts = Counter(b["video"] for b in bundle)
     log_event("collected", added=added, per_section=dict(sec_count), per_video={str(v): counts.get(v, 0) for v in (1, 2, 3, 4)})
+    featured = mark_featured(bundle, iso)
+    cover["featured"] = len(featured)
+    pdf = publish_pdfs(cyc)
+    cover["pdf"] = pdf
+    (OUT / "coverage.json").write_text(json.dumps(cover, ensure_ascii=False, indent=2, default=str))
+
     (OUT / "bundle.json").write_text(json.dumps({"date": iso, "drive_url": drive_store.folder_url(), "items": bundle},
                                                 ensure_ascii=False, indent=2))
     print(f"[done] {added} stories stored today ({dict(sec_count)}), {pending} awaiting summary, {upgraded} upgraded; "
