@@ -15,7 +15,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m compileall -q .
-      - run: pip install -r requirements.txt pypdf
+      - run: pip install -r requirements.txt pypdf pyflakes
+      - name: Catch undefined names and syntax errors
+        run: |
+          python -m pyflakes . | tee /tmp/flakes.txt
+          ! grep -E "undefined name|syntax error|invalid syntax|IndentationError" /tmp/flakes.txt
       - run: |
           python store.py
           python qa_agent.py --selftest
