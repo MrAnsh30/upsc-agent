@@ -20,6 +20,7 @@ import requests
 
 import drive_store
 import state_store
+import daily_guard
 from common import OUT, ROOT, env, log_event, strip_invisible
 
 GRAPH = f"https://graph.facebook.com/{env('GRAPH_VERSION', 'v23.0')}"   # bump if Meta retires the version
@@ -217,7 +218,15 @@ def main() -> int:
     records = state_store.load()
     failures = 0
     yt_blocked = False
+    redo = env("MAX_VIDEOS", "4").lower().startswith("only")      # "only2" = a deliberate redo: never skipped
+    now = dt.datetime.now(dt.timezone.utc)
     for meta in manifest["videos"]:
+        if not redo:                                              # a re-run only fills gaps: nothing is ever posted twice in one day
+            done = daily_guard.posted_links(records, meta.get("video_number"), now)
+            for k in ("youtube_url", "instagram_url"):
+                if done[k] and not meta.get(k):
+                    meta[k] = done[k]
+                    print(f"[skip] video {meta.get('video_number')}: already posted today to {'YouTube' if k == 'youtube_url' else 'Instagram'} ({done[k]})")
         rec = {
             "published_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "title": meta["title"], "video_number": meta.get("video_number"), "file": os.path.relpath(meta["file"], ROOT),

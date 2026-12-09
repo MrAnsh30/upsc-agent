@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
       upload_youtube:
-        description: "Upload the videos to YouTube as PRIVATE (for testing the upload)"
+        description: "Upload the videos to YouTube (public or private: see the next box)"
         type: boolean
         default: false
       upload_instagram:
@@ -71,7 +71,7 @@ jobs:
 
   run:
     needs: check
-    if: needs.check.outputs.skip != 'true'
+    if: ${{ !cancelled() && needs.check.outputs.skip != 'true' }}      # runs even if the guard itself failed: it is only a shortcut
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
