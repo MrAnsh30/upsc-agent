@@ -1,0 +1,33 @@
+name: Watchdog
+# Every day at 13:00 IST: if today's videos are still not posted, start the daily job once more and open an issue.
+# GitHub emails you when the issue is created, so you always hear about a missed day.
+on:
+  schedule:
+    - cron: "30 7 * * *"      # 07:30 UTC = 13:00 IST
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: w
+        run: python3 watchdog.py
+      - name: Retry the daily job if nothing was posted and no run is already going
+        if: steps.w.outputs.posted != 'true'
+        run: |
+          running=$(gh run list --workflow daily.yml --json status --jq '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+          if [ "$running" = "0" ]; then
+            gh workflow run daily.yml -f upload_youtube=true -f upload_instagram=true -f max_videos=4 -f privacy=public
+            what="The watchdog started the daily job again."
+          else
+            what="A daily run is already in progress, so the watchdog did not start another."
+          fi
+          gh issue create --title "Videos were not posted by 13:00 IST ($(date -u +%F))" \
+            --body "Today's videos were still not posted at 13:00 IST. $what Open the Actions tab to see why the morning run did not post."

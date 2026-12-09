@@ -15,10 +15,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m compileall -q .
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt pypdf
       - run: |
           python store.py
           python qa_agent.py --selftest
           python daily_guard.py --selftest
+          python watchdog.py --selftest
           python cleanup.py --selftest
           python pdf_builder.py
