@@ -449,20 +449,6 @@ def img_pixabay(q: str):
     return None
 
 
-def img_unsplash(q: str):
-    key = env("UNSPLASH_ACCESS_KEY")
-    if not key:
-        return None
-    h = {"Authorization": f"Client-ID {key}"}
-    r = requests.get("https://api.unsplash.com/search/photos", headers=h, timeout=25,
-                     params={"query": q, "orientation": "portrait", "per_page": 3})
-    res = (r.json().get("results") or [None])[0]
-    if not res:
-        return None
-    requests.get(res["links"]["download_location"], headers=h, timeout=15)  # required by Unsplash API terms
-    return res["urls"]["regular"], f"Photo by {res['user']['name']} on Unsplash"
-
-
 def gradient_bg(seed: str) -> Image.Image:
     rng = np.random.default_rng(abs(hash(seed)) % (2**32))
     c1, c2 = rng.integers(20, 90, 3), rng.integers(60, 160, 3)

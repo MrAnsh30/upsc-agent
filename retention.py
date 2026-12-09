@@ -44,11 +44,6 @@ def expiry_date(start: date, status: str, end: date | None) -> date | None:
     return max(add_years(start, BASE_YEARS), add_years(end, POST_END_EXTENSION_YEARS))
 
 
-def expiry_label(start: date, status: str, end: date | None) -> str:
-    d = expiry_date(start, status, end)
-    return "RETAINED (ongoing)" if d is None else d.isoformat()
-
-
 def should_purge(start: date, status: str, end: date | None, today: date) -> bool:
     d = expiry_date(start, status, end)
     return d is not None and today >= d
