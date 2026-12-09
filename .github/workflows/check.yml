@@ -20,5 +20,6 @@ jobs:
           python store.py
           python qa_agent.py --selftest
           python daily_guard.py --selftest
+          python watchdog.py --selftest
           python cleanup.py --selftest
           python pdf_builder.py
