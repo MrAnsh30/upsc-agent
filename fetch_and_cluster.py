@@ -279,7 +279,7 @@ def mark_featured(bundle: list[dict], iso: str) -> list[dict]:
     for n, b in enumerate(ranked, 1):
         md += [f"{n}. **{b['headline']}** - Video {b['video']} - priority {b['priority']}/10" + (" (recap)" if b.get("recap") else ""),
                f"   - Hook: {b.get('video_hook') or '(video script writes its own hook)'}",
-               f"   - Why: {b.get('priority_why') or 'ranked by importance among today\'s stories'}"]
+               f"   - Why: {b.get('priority_why') or 'ranked by importance among the day stories'}"]
     md += ["", "## Section 2: Master Current Affairs Notes", "",
            "The full notes are the five Drive PDFs (GS1, GS2, GS3, GS4, Newspaper Article). Stories made into videos carry the "
            "[VIDEO FEATURE] tag there."]
