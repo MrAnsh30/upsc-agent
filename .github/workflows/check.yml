@@ -1,0 +1,24 @@
+name: Check code
+# Runs on every pull request and push, with the SAME Python as the daily run (3.11), so a code mistake is caught
+# before it can break a daily run. It uploads and posts nothing.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m compileall -q .
+      - run: pip install -r requirements.txt
+      - run: |
+          python store.py
+          python qa_agent.py --selftest
+          python daily_guard.py --selftest
+          python cleanup.py --selftest
+          python pdf_builder.py
