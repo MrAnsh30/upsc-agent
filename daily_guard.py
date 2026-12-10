@@ -60,6 +60,9 @@ def day_complete(records: list, now: dt.datetime, expected: int = 4) -> bool:
 def decide(event: str, records: list, now: dt.datetime) -> tuple[bool, str]:
     if event != "schedule":
         return False, f"{event or 'manual'} run: always runs"
+    hour = now.astimezone(IST).hour
+    if not (5 <= hour < 20):          # GitHub can run a backup slot many hours late; at night it would post tomorrow's videos at 1 AM
+        return True, f"it is {hour:02d}:xx in India, outside the 05:00-20:00 window for backup runs: this stale run stops here"
     if day_complete(records, now):
         return True, "all of today's videos are already on YouTube and Instagram: this backup run stops here"
     return False, "today's videos are not all posted yet: this run does the daily job (videos already posted are skipped)"
@@ -89,6 +92,11 @@ if __name__ == "__main__":
         def full(day):
             return [{"published_at": day, "video_number": n, "youtube_url": f"y{n}", "instagram_url": f"i{n}"} for n in (1, 2, 3, 4)]
         assert decide("schedule", [], now)[0] is False
+        night = dt.datetime(2026, 12, 5, 19, 30, tzinfo=utc)                  # 01:00 IST on 6 Dec: a very late backup run
+        assert decide("schedule", [], night)[0] is True                        # stale: does nothing
+        assert decide("workflow_dispatch", [], night)[0] is False              # the 6 AM timer / manual runs are never affected
+        assert decide("schedule", [], dt.datetime(2026, 12, 5, 0, 31, tzinfo=utc))[0] is False   # 06:01 IST: normal start
+        assert decide("schedule", [], dt.datetime(2026, 12, 5, 14, 29, tzinfo=utc))[0] is False  # 19:59 IST: last allowed minute
         assert decide("schedule", full(today), now)[0] is True                                         # all 4 on both platforms
         assert decide("schedule", full("2026-12-04T12:05:27+00:00"), now)[0] is False                  # that was yesterday
         half = full(today)[:2]
