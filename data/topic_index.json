@@ -19,13 +19,10 @@
   "delimitation-exercise-and-electoral-refo-0335": {
     "title": "Delimitation Exercise and Electoral Reforms in India",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 176,
+    "last": "2026-12-12",
+    "count": 179,
     "section": "GS2",
     "headlines": [
-      "[2026-12-08] Kuki-Zo Legislators Attend Special Manipur Assembly Session",
-      "[2026-12-09] Rahul Gandhi meets Youth Congress protestors targeting opposition MPs over Delimitation Bill",
-      "[2026-12-09] VCK to Launch Legal Challenge and Protests Against Delimitation Bill",
       "[2026-12-09] Fadnavis Criticises Congress for Defacing Sharad Pawar's Posters Over Delimitation Stand",
       "[2026-12-09] Congress questions timeline and fairness of proposed Delimitation Commission",
       "[2026-12-10] Rahul Gandhi to Kick Off 2027 U.P. Poll Campaign from Western Districts",
@@ -37,7 +34,10 @@
       "[2026-12-10] Congress MP Criticizes DMK Over Delimitation Stance",
       "[2026-12-11] West Bengal ratifies delimitation Bill alongside grand new Assembly campus plan",
       "[2026-12-11] FIR registered against Neha Bora following anti-SIR protest in Delhi",
-      "[2026-12-11] Student Groups Protest Against Delimitation and Special Intensive Revision in Delhi"
+      "[2026-12-11] Student Groups Protest Against Delimitation and Special Intensive Revision in Delhi",
+      "[2026-12-12] Congress warns against political motives in upcoming delimitation exercise",
+      "[2026-12-12] Rajasthan Assembly Passes Resolution Backing Women's Quota and Delimitation",
+      "[2026-12-12] RJD conduct on delimitation bill caused unease: Chirag Paswan"
     ]
   },
   "constitutional-rights-and-national-symbo-d81e": {
@@ -115,8 +115,8 @@
   "cybercrime-and-economic-offenses-in-indi-d67d": {
     "title": "Cybercrime and Economic Offenses in India",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 13,
+    "last": "2026-12-12",
+    "count": 14,
     "section": "GS3",
     "headlines": [
       "[2026-11-30] CID launches manhunt for job fraud gang in Andhra Pradesh",
@@ -131,7 +131,8 @@
       "[2026-12-11] 49 arrested as I4C cracks down on major cybercrime syndicate",
       "[2026-12-11] Delhi Police halt 10 cyber fraud cases, prevent ₹5.35 crore losses",
       "[2026-12-11] Gujarat ATS busts terror recruitment module via Instagram, arrests three",
-      "[2026-12-11] Inter-State Cyber Fraud Syndicate Busted Across Delhi and Bihar with 10 Arrested"
+      "[2026-12-11] Inter-State Cyber Fraud Syndicate Busted Across Delhi and Bihar with 10 Arrested",
+      "[2026-12-12] Hyderabad police bust interstate cyber fraud network with 61 arrests"
     ]
   },
   "karnataka-hc-orders-sbi-to-pay-compensat-2c57": {
@@ -187,11 +188,10 @@
   "state-level-economic-development-and-for-8c26": {
     "title": "State-Level Economic Development and Foreign Direct Investment",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 21,
-    "section": "GS2",
+    "last": "2026-12-12",
+    "count": 22,
+    "section": "GS3",
     "headlines": [
-      "[2026-12-05] Tamil Nadu Chief Minister inspects Cheyyar SIPCOT units",
       "[2026-12-06] Invest Telangana Global Summit focuses on investment and employment",
       "[2026-12-07] Union Textile Minister urges machinery makers to pursue foreign joint ventures",
       "[2026-12-07] Telangana Cabinet approves 13 sectoral policies targeting 11 lakh jobs",
@@ -205,7 +205,8 @@
       "[2026-12-10] Megha Engineering breaks ground for ₹10,000 crore EV manufacturing hub in Telangana",
       "[2026-12-10] Telangana unveils 2047 vision targeting $1 trillion economy",
       "[2026-12-10] Four States Compete to Attract Startup City Project After Goa Plan Drops",
-      "[2026-12-11] Karnataka to integrate farmers' photos and land details into new pahani records"
+      "[2026-12-11] Karnataka to integrate farmers' photos and land details into new pahani records",
+      "[2026-12-12] Sridhar Babu refutes BRS claims on investment and job figures"
     ]
   },
   "atrocities-against-scheduled-castes-and--920f": {
@@ -313,8 +314,8 @@
   "food-safety-and-packaging-standards-in-i-66a9": {
     "title": "Food Safety and Packaging Standards in India",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 6,
+    "last": "2026-12-12",
+    "count": 8,
     "section": "GS3",
     "headlines": [
       "[2026-11-30] Packaged water under scanner in Kozhikode over chemical migration",
@@ -322,7 +323,9 @@
       "[2026-12-08] Authorities shut down eateries and seize unsafe food in Kozhikode",
       "[2026-12-10] Maharashtra FDA suspends licences of quick-commerce hubs",
       "[2026-12-10] Railway Stakeholders Emphasize Proper Monitoring in Vande Bharat Food Revamp",
-      "[2026-12-11] FDA suspends licences of 25 Mumbai food outlets over safety violations"
+      "[2026-12-11] FDA suspends licences of 25 Mumbai food outlets over safety violations",
+      "[2026-12-12] FDA acts on inspections, not names, says Tukaram Mundhe",
+      "[2026-12-12] RTI Reveals Pesticide Residues in Delhi-NCR Produce Samples"
     ]
   },
   "tribal-healthcare-and-infant-mortality-i-28e1": {
@@ -348,9 +351,9 @@
   "corruption-and-prevention-of-money-laund-2507": {
     "title": "Corruption and Prevention of Money Laundering",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 13,
-    "section": "GS3",
+    "last": "2026-12-12",
+    "count": 14,
+    "section": "GS2",
     "headlines": [
       "[2026-11-30] ED files supplementary complaint against former Delhi Minister",
       "[2026-12-02] Enforcement Directorate attaches assets worth Rs 75.08 crore in Unitech case",
@@ -364,19 +367,17 @@
       "[2026-12-08] ED arrests TMC Rajya Sabha MP Nadimul Haque over financial transactions",
       "[2026-12-10] West Bengal Anti-Corruption Branch arrests municipal official",
       "[2026-12-11] ED Arrests Individual in Uttarakhand PMLA Case Involving Illegal Land Dealings",
-      "[2026-12-11] ED Arrests Ex-Film Producer in Mahadev Betting App Money Laundering Probe"
+      "[2026-12-11] ED Arrests Ex-Film Producer in Mahadev Betting App Money Laundering Probe",
+      "[2026-12-12] Madras HC grants conditional bail to former TN minister in bribery case"
     ]
   },
   "wildlife-conservation-and-human-wildlife-747c": {
     "title": "Wildlife Conservation and Human-Wildlife Conflict",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 31,
+    "last": "2026-12-12",
+    "count": 34,
     "section": "GS3",
     "headlines": [
-      "[2026-12-09] Elusive tiger spotted on road in Vandalur; search operations intensify",
-      "[2026-12-09] Tamil Nadu Police and Forest Officials Secure Perimeter After Tiger Escape",
-      "[2026-12-09] Human-Predator Coexistence: Reflections on Vandalur Tiger T37",
       "[2026-12-09] Journey of T37: Bengal Tiger Prowling Urban and Rural Landscapes",
       "[2026-12-09] Supreme Court Demands Explanation from Civic Bodies Over Stray-Dog Non-Compliance",
       "[2026-12-09] Madras HC directs authorities to capture Vandalur tiger alive, warns against shooting",
@@ -388,7 +389,10 @@
       "[2026-12-10] Rare Honey Badger Sighted by Safari Visitors in Uttar Pradesh's Dudhwa Tiger Reserve",
       "[2026-12-11] Study Reveals Gut Microbiome's Role in Conserving Slender Loris",
       "[2026-12-11] What India can learn from Nepal about snow leopard conservation",
-      "[2026-12-11] Three wild-born cheetah cubs declared dead at Kuno National Park"
+      "[2026-12-11] Three wild-born cheetah cubs declared dead at Kuno National Park",
+      "[2026-12-12] Past history of elusive Vandalur tiger key to decide fate: Wildlife expert",
+      "[2026-12-12] Karnataka HC stays appointment of retired IPS officer as Sangha administrator",
+      "[2026-12-12] Madras HC clarifies 'hunt' definition in Vandalur tiger capture orders"
     ]
   },
   "political-controversies-and-criminal-inv-7473": {
@@ -568,15 +572,16 @@
   "myanmar-civil-conflict-and-international-a02a": {
     "title": "Myanmar Civil Conflict and International Humanitarian Crisis",
     "first": "2026-11-30",
-    "last": "2026-12-09",
-    "count": 5,
+    "last": "2026-12-12",
+    "count": 6,
     "section": "GS2",
     "headlines": [
       "[2026-11-30] Myanmar military strikes kill dozens in Rakhine and Kayah States, residents say",
       "[2026-11-30] Myanmar bus crash kills at least 24 students and teachers",
       "[2026-11-30] Myanmar opposition groups report over 70 killed in military airstrikes",
       "[2026-12-04] Four Security Personnel Killed in Ambush in Bangladesh Border Hills",
-      "[2026-12-09] UNHRC adopts call for Myanmar to comply with ICJ genocide ruling"
+      "[2026-12-09] UNHRC adopts call for Myanmar to comply with ICJ genocide ruling",
+      "[2026-12-12] India at UNSC stresses women's role in Afghanistan's self-reliance"
     ]
   },
   "israel-palestine-conflict-and-human-righ-1b96": {
@@ -653,16 +658,17 @@
   "india-us-bilateral-relations-and-diploma-ea73": {
     "title": "India-US Bilateral Relations and Diplomatic Engagement",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 6,
-    "section": "GS3",
+    "last": "2026-12-12",
+    "count": 7,
+    "section": "GS2",
     "headlines": [
       "[2026-11-30] Trump praises Indian economy, anticipates meeting with PM Modi",
       "[2026-12-02] India-U.S. trade agreement at an advanced stage, MEA confirms",
       "[2026-12-02] India-US Bilateral Trade Pact Negotiations at Advanced Stage",
       "[2026-12-04] India and U.S. hold forward-looking bilateral trade discussions",
       "[2026-12-09] India and US Make Further Progress in Bilateral Trade Agreement Talks",
-      "[2026-12-11] India and U.S. Launch New Energy Security Partnership"
+      "[2026-12-11] India and U.S. Launch New Energy Security Partnership",
+      "[2026-12-12] India and Kenya review defence cooperation and explore industrial partnerships"
     ]
   },
   "pakistan-economic-and-diplomatic-challen-9086": {
@@ -727,11 +733,10 @@
   "russia-ukraine-war-6889": {
     "title": "Russia-Ukraine War",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 19,
+    "last": "2026-12-12",
+    "count": 20,
     "section": "GS2",
     "headlines": [
-      "[2026-12-04] Russia summons British and French Ambassadors over alleged call",
       "[2026-12-04] Russian Missile Attack on Kyiv Mall Kills Four",
       "[2026-12-04] Russian Day-Time Missile Strikes on Kyiv Kill At Least Five",
       "[2026-12-04] Kremlin calls Europe's participation in Ukraine talks 'problematic' over leaked transcript",
@@ -745,7 +750,8 @@
       "[2026-12-10] Russian military claims advances in Ukraine as Putin vows continued push",
       "[2026-12-10] Zelenskyy stresses importance of U.S. troops in Europe amid Trump pullout threat",
       "[2026-12-10] Marco Rubio Criticises Ukrainian President Zelensky Over War Policy Remarks",
-      "[2026-12-11] Putin highlights Russian strength and nuclear arsenal in year-end review"
+      "[2026-12-11] Putin highlights Russian strength and nuclear arsenal in year-end review",
+      "[2026-12-12] Russian Strike Kills 25 Amid Prisoner Swap Agreement"
     ]
   },
   "indian-industrial-production-trends-581e": {
@@ -786,8 +792,8 @@
   "india-canada-bilateral-relations-and-tra-6396": {
     "title": "India-Canada Bilateral Relations and Trade Pacts",
     "first": "2026-11-30",
-    "last": "2026-12-11",
-    "count": 9,
+    "last": "2026-12-12",
+    "count": 13,
     "section": "GS2",
     "headlines": [
       "[2026-11-30] Trade pact talks with Canada at advanced stage",
@@ -798,7 +804,11 @@
       "[2026-12-10] Canada’s foreign policy framework designates India as a trusted partner",
       "[2026-12-11] Enhancing India-Canada ties through trade, technology, and security cooperation",
       "[2026-12-11] India and Canada negotiate CEPA targeting $50 billion trade by 2030",
-      "[2026-12-11] Canada’s Mark Carney to Skip Toronto Rally, Meets PM Modi in Ottawa"
+      "[2026-12-11] Canada’s Mark Carney to Skip Toronto Rally, Meets PM Modi in Ottawa",
+      "[2026-12-12] PM Modi Arrives in Canada as Bilateral Pacts Signed",
+      "[2026-12-12] Transforming Economic Realities into Lasting India-Canada Ties",
+      "[2026-12-12] PM Modi arrives in Toronto for first official state visit to Canada since 2015",
+      "[2026-12-12] India-Canada expected to conclude CEPA negotiations during PM visit"
     ]
   },
   "tourism-infrastructure-and-regional-deve-1b7a": {
@@ -1251,8 +1261,8 @@
   "us-china-semiconductor-supply-chain-and--2ec4": {
     "title": "US-China Semiconductor Supply Chain and Corporate Restrictions",
     "first": "2026-12-01",
-    "last": "2026-12-10",
-    "count": 12,
+    "last": "2026-12-12",
+    "count": 13,
     "section": "GS3",
     "headlines": [
       "[2026-12-01] U.S. administration issues fresh compliance warning over China risks",
@@ -1266,7 +1276,8 @@
       "[2026-12-10] Megaspeed denies link to Chinese executive in U.S. chip smuggling case",
       "[2026-12-10] U.S. House to consider defence Bill with new China tech curbs amid Nvidia scandal",
       "[2026-12-10] Nvidia top lawyer surprised by Jensen Huang's personal phone trip to China",
-      "[2026-12-10] Dutch minister travels to Washington to avert semiconductor equipment sales ban to China"
+      "[2026-12-10] Dutch minister travels to Washington to avert semiconductor equipment sales ban to China",
+      "[2026-12-12] Nvidia CEO Pledges Overhaul of AI Chip Sales and Monitoring to Prevent China Diversion"
     ]
   },
   "european-border-security-and-russian-sab-5cd9": {
@@ -1482,8 +1493,8 @@
   "ladakh-hill-council-elections-and-autono-aa7a": {
     "title": "Ladakh Hill Council Elections and Autonomous Governance Demands",
     "first": "2026-12-02",
-    "last": "2026-12-09",
-    "count": 9,
+    "last": "2026-12-12",
+    "count": 10,
     "section": "GS2",
     "headlines": [
       "[2026-12-02] Ladakh hill council polls clear as Leh Apex Body pauses protest",
@@ -1494,7 +1505,8 @@
       "[2026-12-07] Congress secures major wins in Ladakh hill council and municipal committee polls",
       "[2026-12-08] Ladakh leaders welcome election outcomes amidst calls for democratic rights",
       "[2026-12-08] Congress gains significant ground in Ladakh's multi-tier local elections",
-      "[2026-12-09] Chief Executive Councillors of six new Ladakh Hill Councils to join L-G Advisory Council"
+      "[2026-12-09] Chief Executive Councillors of six new Ladakh Hill Councils to join L-G Advisory Council",
+      "[2026-12-12] Understanding Ladakh hill council elections and local governance concerns"
     ]
   },
   "national-census-operations-and-data-coll-b0bd": {
@@ -1546,11 +1558,10 @@
   "middle-east-conflict-and-regional-securi-9eb1": {
     "title": "Middle East Conflict and Regional Security Dynamics",
     "first": "2026-12-02",
-    "last": "2026-12-11",
-    "count": 17,
+    "last": "2026-12-12",
+    "count": 18,
     "section": "GS2",
     "headlines": [
-      "[2026-12-02] Netanyahu reportedly deferred Iran strike lacking U.S. backing",
       "[2026-12-02] Board of Peace proposes Gaza reconstruction blueprint",
       "[2026-12-02] Trump reviews Gaza peace plan progress with Board of Peace",
       "[2026-12-04] Four Syrian personnel killed in Houthi attack in Saudi Arabia",
@@ -1564,7 +1575,8 @@
       "[2026-12-07] Israeli Strike Eliminates Hamas Military Chief Nafez Sabih in Gaza",
       "[2026-12-08] Yemen's Houthis report eight deaths following Saudi-led strikes",
       "[2026-12-10] Israel Re-arrests and Releases Prominent Palestinian Academic Khalida Jarrar",
-      "[2026-12-11] Severe rainstorms in Gaza cause casualties among displaced populations"
+      "[2026-12-11] Severe rainstorms in Gaza cause casualties among displaced populations",
+      "[2026-12-12] Israeli Strikes Kill Nine Across Gaza Strip"
     ]
   },
   "us-constitutional-jurisprudence-and-seco-7293": {
@@ -1626,8 +1638,8 @@
   "global-cybersecurity-breaches-and-govern-b0e4": {
     "title": "Global Cybersecurity Breaches and Government Data Protection",
     "first": "2026-12-02",
-    "last": "2026-12-10",
-    "count": 7,
+    "last": "2026-12-12",
+    "count": 9,
     "section": "GS3",
     "headlines": [
       "[2026-12-02] Hackers Breach Canadian Government Data Systems, Stealing Commercial and Military Files",
@@ -1636,7 +1648,9 @@
       "[2026-12-06] U.S. NSA advises adoption of post-quantum cryptography",
       "[2026-12-09] MeitY exempts national security-related content blocks from takedown rules",
       "[2026-12-10] U.K. attributes July cyberattack disrupting British company to Iranian state actors",
-      "[2026-12-10] UK warns of active exploitation of Microsoft .NET Framework vulnerability"
+      "[2026-12-10] UK warns of active exploitation of Microsoft .NET Framework vulnerability",
+      "[2026-12-12] Nigerian authorities confirm large-scale data breach affecting world leaders",
+      "[2026-12-12] MeitY Examining Exposure of PM Modi's Diplomatic Visa Data Abroad"
     ]
   },
   "latin-american-banking-crises-and-anti-c-430b": {
@@ -1652,8 +1666,8 @@
   "us-iran-diplomatic-relations-and-strateg-2be8": {
     "title": "US-Iran Diplomatic Relations and Strategic Posture",
     "first": "2026-12-02",
-    "last": "2026-12-10",
-    "count": 10,
+    "last": "2026-12-12",
+    "count": 11,
     "section": "GS2",
     "headlines": [
       "[2026-12-02] U.S. President Trump States No Agreement Sought with Iran",
@@ -1665,7 +1679,8 @@
       "[2026-12-06] CIA chief discusses Ukraine, Iran strategy, and foreign policy",
       "[2026-12-08] Iran rules out nuclear talks without Supreme Leader's approval",
       "[2026-12-09] Iran Declares Public Holiday to Conserve Fuel Amid Energy Crisis",
-      "[2026-12-10] UK lawmaker demands strict measures against Iran oil trader"
+      "[2026-12-10] UK lawmaker demands strict measures against Iran oil trader",
+      "[2026-12-12] U.S. House backs resolution seeking to end Iran war"
     ]
   },
   "taiwan-india-direct-air-connectivity-and-ff1d": {
@@ -1893,13 +1908,14 @@
   "substandard-public-infrastructure-and-go-ca36": {
     "title": "Substandard Public Infrastructure and Government Oversight",
     "first": "2026-12-02",
-    "last": "2026-12-09",
-    "count": 3,
+    "last": "2026-12-12",
+    "count": 4,
     "section": "GS3",
     "headlines": [
       "[2026-12-02] Yadgir MLA directs strict action against contractor for poor school compound wall work",
       "[2026-12-06] Kurnool city announces temporary drinking water supply suspension due to plant maintenance",
-      "[2026-12-09] Kumbalam-Aroor Bridge on NH Bypass Closed for 15 Days Following Structural Damage"
+      "[2026-12-09] Kumbalam-Aroor Bridge on NH Bypass Closed for 15 Days Following Structural Damage",
+      "[2026-12-12] Two Workers Die After Soil Caves In at Ujjain Drain Construction Site"
     ]
   },
   "public-health-associations-and-medical-p-49d5": {
@@ -2087,9 +2103,9 @@
   "global-migration-policies-and-diaspora-l-db62": {
     "title": "Global Migration Policies and Diaspora Legal Challenges",
     "first": "2026-12-02",
-    "last": "2026-12-08",
-    "count": 8,
-    "section": "GS2",
+    "last": "2026-12-12",
+    "count": 10,
+    "section": "GS3",
     "headlines": [
       "[2026-12-02] Pro-Palestinian Indian scholar faces US deportation after court ruling",
       "[2026-12-04] Over 100 migrants dead after boat from Senegal capsizes off Mauritania",
@@ -2098,7 +2114,9 @@
       "[2026-12-05] At least 23 African migrants dead after boat sinks off coast of Tunisia",
       "[2026-12-06] U.S. launches audit of H-1B visa and PERM programmes to eliminate fraud",
       "[2026-12-07] Sri Lankan worker freed from Saudi death sentence returns home",
-      "[2026-12-08] Malaysia repatriates nearly 1,500 Myanmar nationals in second sea-based return"
+      "[2026-12-08] Malaysia repatriates nearly 1,500 Myanmar nationals in second sea-based return",
+      "[2026-12-12] U.S. Unveils New Minimum Wage Regulations for Foreign Workers Effective February",
+      "[2026-12-12] U.S. Labour Department Suspends Kroger Green Card Applications Amid Foreign Hiring Probe"
     ]
   },
   "space-based-technology-and-orbital-data--ca74": {
@@ -2312,13 +2330,14 @@
   "corporate-governance-and-leadership-cont-36a4": {
     "title": "Corporate Governance and Leadership Controversies in Conglomerates",
     "first": "2026-12-02",
-    "last": "2026-12-09",
-    "count": 3,
-    "section": "GS4",
+    "last": "2026-12-12",
+    "count": 4,
+    "section": "GS3",
     "headlines": [
       "[2026-12-02] Tatas' governance crisis is ungainly and unsustainable",
       "[2026-12-04] Corporate Governance Crises and Institutional Stability in Conglomerates",
-      "[2026-12-09] Accenture fires Americas CEO John Walsh over undisclosed relationship"
+      "[2026-12-09] Accenture fires Americas CEO John Walsh over undisclosed relationship",
+      "[2026-12-12] FM Sitharaman Urges Internal Resolution in Tata Dispute Over Brand Value"
     ]
   },
   "regional-cinema-distribution-and-infrast-6718": {
@@ -2536,9 +2555,9 @@
   "india-bangladesh-water-diplomacy-and-tra-7222": {
     "title": "India-Bangladesh Water Diplomacy and Transboundary River Treaties",
     "first": "2026-12-04",
-    "last": "2026-12-11",
-    "count": 8,
-    "section": "NEWSPAPER",
+    "last": "2026-12-12",
+    "count": 9,
+    "section": "GS2",
     "headlines": [
       "[2026-12-04] Bangladesh urges India to commence negotiations on Ganga Water Treaty",
       "[2026-12-07] India and Bangladesh urged to normalise ties and Ganga Treaty",
@@ -2547,7 +2566,8 @@
       "[2026-12-10] Former PM Deve Gowda Calls for Renewal of Ganga Water Treaty",
       "[2026-12-10] Bangladesh seeks new Ganga Water Treaty with 1977 pact guarantee clause",
       "[2026-12-11] India-Bangladesh Joint River Commission: Managing Shared Waters",
-      "[2026-12-11] Expert Criticises Ganga Water Treaty as Flawed and Outdated"
+      "[2026-12-11] Expert Criticises Ganga Water Treaty as Flawed and Outdated",
+      "[2026-12-12] India-Bangladesh Ganga Water Treaty expires amid deadlock"
     ]
   },
   "us-federal-budget-imasses-and-legislativ-9ddf": {
@@ -2960,14 +2980,15 @@
   "political-discourse-and-leadership-strat-286c": {
     "title": "Political Discourse and Leadership Strategy in Indian Democracy",
     "first": "2026-12-04",
-    "last": "2026-12-09",
-    "count": 4,
+    "last": "2026-12-12",
+    "count": 5,
     "section": "GS2",
     "headlines": [
       "[2026-12-04] Lessons from fiction for political leadership and moral high ground",
       "[2026-12-06] Dissent and policy critique must not be labeled anti-national",
       "[2026-12-09] Akhilesh Yadav Targets BJP Over Protests and Vandalism During Ayodhya Visit",
-      "[2026-12-09] Azam Khan comments on religious identity and political visits in UP"
+      "[2026-12-09] Azam Khan comments on religious identity and political visits in UP",
+      "[2026-12-12] Congress UP in-charge clarifies Jinnah remark as slip of tongue"
     ]
   },
   "consumerism-cultural-trends-and-aestheti-575a": {
@@ -3429,15 +3450,17 @@
   "us-foreign-policy-and-defense-strategy-7622": {
     "title": "US Foreign Policy and Defense Strategy",
     "first": "2026-12-06",
-    "last": "2026-12-10",
-    "count": 5,
+    "last": "2026-12-12",
+    "count": 7,
     "section": "GS2",
     "headlines": [
       "[2026-12-06] Trump defends foreign policy at Reagan Library and seeks military funding",
       "[2026-12-07] Pentagon renames 'friendly fire' to 'incorrect targeting'",
       "[2026-12-07] US military probes jet crash near Oman after emergency ejection",
       "[2026-12-09] MEA Briefs Parliamentary Panel on Regional Defense Pacts Involving Pakistan and Qatar",
-      "[2026-12-10] U.S. Defense Bill Proposes Enhanced Intelligence Ties with India and Vietnam"
+      "[2026-12-10] U.S. Defense Bill Proposes Enhanced Intelligence Ties with India and Vietnam",
+      "[2026-12-12] U.S. defence policy bill seeks to block rebranding and push Iran details",
+      "[2026-12-12] Pakistan and U.S. Hold Bilateral Talks on Trade and Regional Security After Nearly a Decade"
     ]
   },
   "biotechnology-innovations-and-reproducti-cf6a": {
@@ -3635,13 +3658,14 @@
   "khelo-india-scheme-and-national-sports-a-625b": {
     "title": "Khelo India Scheme and National Sports Academies Development",
     "first": "2026-12-07",
-    "last": "2026-12-11",
-    "count": 3,
-    "section": "GS3",
+    "last": "2026-12-12",
+    "count": 4,
+    "section": "GS2",
     "headlines": [
       "[2026-12-07] Khelo India National Conclave for Sports Academies Scheduled for Dec 8",
       "[2026-12-08] Khelo India Youth Games torch rally arrives in Karimnagar",
-      "[2026-12-11] Andhra Pradesh launches 'KHOJ' portal to identify young sports talent"
+      "[2026-12-11] Andhra Pradesh launches 'KHOJ' portal to identify young sports talent",
+      "[2026-12-12] Telangana Governor inaugurates eighth edition of Khelo India Youth Games"
     ]
   },
   "industrial-waste-utilization-and-sustain-50dc": {
@@ -3657,8 +3681,8 @@
   "transnational-drug-trafficking-and-narco-240e": {
     "title": "Transnational Drug Trafficking and Narcotic Enforcement Operations",
     "first": "2026-12-07",
-    "last": "2026-12-11",
-    "count": 12,
+    "last": "2026-12-12",
+    "count": 15,
     "section": "GS3",
     "headlines": [
       "[2026-12-07] CBN Rajasthan Seizes Hydroponic Weed and LSD Blots from Foreign Parcels",
@@ -3672,7 +3696,10 @@
       "[2026-12-11] NCB busts international online drug trafficking network operating from Bengaluru",
       "[2026-12-11] NCB Busts Five International Drug Networks, Arrests 16 People",
       "[2026-12-11] India-US Joint Operation Monsoon Thunder Leads to 16 Arrests and Crypto Seizures",
-      "[2026-12-11] Multi-state probe busts international drug syndicate; ₹109 cr narcotics seized"
+      "[2026-12-11] Multi-state probe busts international drug syndicate; ₹109 cr narcotics seized",
+      "[2026-12-12] CBI secures deportation of wanted drug trafficker from Oman",
+      "[2026-12-12] Major drug cartel busted with 12 arrests and ₹109 crore narcotics seizure: Amit Shah",
+      "[2026-12-12] Courier firm owner and postal employees held in narcotics raid"
     ]
   },
   "ayushman-bharat-pm-jay-and-universal-hea-4b86": {
@@ -3715,8 +3742,8 @@
   "internal-security-crime-against-women-an-8c70": {
     "title": "Internal Security, Crime Against Women and Migrant Safety",
     "first": "2026-12-08",
-    "last": "2026-12-10",
-    "count": 8,
+    "last": "2026-12-12",
+    "count": 11,
     "section": "GS3",
     "headlines": [
       "[2026-12-08] Eight Arrested in Kochi for Gang-Rape and Dacoity Against Migrants",
@@ -3726,7 +3753,10 @@
       "[2026-12-09] Eight Men Arrested for Gangraping and Robbing Assam Woman in Kochi",
       "[2026-12-10] Gunmen Raid Nigerian Secondary School, Kidnap 25 Students and Kill Teacher",
       "[2026-12-10] Jharkhand Gang-Rape: Minor Girls and Woman Assaulted in Khunti",
-      "[2026-12-10] Bengal Police Raid in Bhangar Leads to Arrest of Six Accused in Sexual Assault Cases"
+      "[2026-12-10] Bengal Police Raid in Bhangar Leads to Arrest of Six Accused in Sexual Assault Cases",
+      "[2026-12-12] Foundation laid for four new India Reserve police battalions in A.P.",
+      "[2026-12-12] Goa CM addresses state rape data amid intense opposition questioning",
+      "[2026-12-12] Suspect in sexual assault and murder of child shot dead in TN"
     ]
   },
   "india-s-free-trade-agreement-negotiation-ecec": {
@@ -3750,12 +3780,14 @@
   "judicial-oversight-on-bureaucratic-accou-651d": {
     "title": "Judicial Oversight on Bureaucratic Accountability in Corruption Cases",
     "first": "2026-12-08",
-    "last": "2026-12-11",
-    "count": 2,
+    "last": "2026-12-12",
+    "count": 4,
     "section": "GS2",
     "headlines": [
       "[2026-12-08] Madras HC questions exclusion of bureaucrats in corruption cases against former Ministers",
-      "[2026-12-11] Allahabad HC sets aside detention order, strips Noida DM of NSA powers"
+      "[2026-12-11] Allahabad HC sets aside detention order, strips Noida DM of NSA powers",
+      "[2026-12-12] Kerala HC Seeks State Response on Co-operative Bank Corruption Case Closure",
+      "[2026-12-12] DVAC Files Two Chargesheets Against Former T.N. Minister in Tender Scam"
     ]
   },
   "inter-state-water-disputes-and-water-res-2a82": {
@@ -3906,13 +3938,14 @@
   "latin-american-internal-conflicts-and-as-3376": {
     "title": "Latin American Internal Conflicts and Asymmetric Warfare",
     "first": "2026-12-08",
-    "last": "2026-12-11",
-    "count": 3,
-    "section": "GS2",
+    "last": "2026-12-12",
+    "count": 4,
+    "section": "NEWSPAPER",
     "headlines": [
       "[2026-12-08] Colombia faces surge in drone bomb attacks by armed groups",
       "[2026-12-09] Gunmen Attack Bolivia Clinic in Brazen Bid to Free Imprisoned Crime Boss",
-      "[2026-12-11] Colombian President's Helicopter Targeted by Drone Strike"
+      "[2026-12-11] Colombian President's Helicopter Targeted by Drone Strike",
+      "[2026-12-12] Addressing public resentment in Balochistan is critical after major terror attacks"
     ]
   },
   "corporate-mergers-and-governance-in-tech-b30c": {
@@ -4008,9 +4041,9 @@
   "state-legislative-ratification-of-consti-5048": {
     "title": "State Legislative Ratification of Constitutional Amendment Bills",
     "first": "2026-12-08",
-    "last": "2026-12-11",
-    "count": 11,
-    "section": "GS1",
+    "last": "2026-12-12",
+    "count": 15,
+    "section": "GS2",
     "headlines": [
       "[2026-12-08] Andhra Pradesh unanimously ratifies Constitution amendment bill",
       "[2026-12-08] Assam Assembly ratifies Constitution Amendment Bill via voice vote",
@@ -4022,7 +4055,11 @@
       "[2026-12-10] North-eastern States ratify Constitution 132nd Amendment Bill on delimitation and women reservation",
       "[2026-12-11] Odisha, West Bengal and Uttarakhand ratify 132nd Constitutional Amendment",
       "[2026-12-11] Gujarat Assembly ratifies women’s quota Bill amid political walkouts",
-      "[2026-12-11] West Bengal assembly passes resolution to rename state as 'Paschimbanga'"
+      "[2026-12-11] West Bengal assembly passes resolution to rename state as 'Paschimbanga'",
+      "[2026-12-12] Nagaland defers adoption of controversial Indigenous Inhabitants Bill",
+      "[2026-12-12] Multiple State Assemblies ratify Constitution 132nd Amendment Bill",
+      "[2026-12-12] Tripura Assembly passes 132nd Constitution Amendment Bill for reservation",
+      "[2026-12-12] Nagaland Assembly Moves Resolution to Ratify Constitution 132nd Amendment"
     ]
   },
   "spousal-maintenance-jurisprudence-and-fa-801f": {
@@ -4063,16 +4100,17 @@
   "railway-infrastructure-development-and-r-4f6b": {
     "title": "Railway Infrastructure Development and Regional Connectivity Projects",
     "first": "2026-12-08",
-    "last": "2026-12-11",
-    "count": 6,
-    "section": "GS2",
+    "last": "2026-12-12",
+    "count": 7,
+    "section": "GS3",
     "headlines": [
       "[2026-12-08] Kerala Govt Examining Ways to Expedite Sabari Railway Project",
       "[2026-12-08] IRCTC introduces mandatory meal bookings on select Vande Bharat routes",
       "[2026-12-10] Southern Railway Conducts Speed Trial Between Jolarpettai and Coimbatore",
       "[2026-12-10] South Coast Railway Unveils Private Investment Opportunities in Logistics",
       "[2026-12-10] IRCTC permits passenger opt-outs for meals on select Vande Bharat trains",
-      "[2026-12-11] Kerala HC Notes Proportionate Toll Levied at Nattika Plaza on NH-66"
+      "[2026-12-11] Kerala HC Notes Proportionate Toll Levied at Nattika Plaza on NH-66",
+      "[2026-12-12] Over 17 lakh passengers travel on Bairabi-Sairang railway line in Mizoram in one year"
     ]
   },
   "state-level-international-engagements-an-76c2": {
@@ -4328,13 +4366,14 @@
   "afghanistan-pakistan-border-security-and-443b": {
     "title": "Afghanistan-Pakistan Border Security and Cross-Border Strikes",
     "first": "2026-12-09",
-    "last": "2026-12-09",
-    "count": 3,
+    "last": "2026-12-12",
+    "count": 4,
     "section": "GS2",
     "headlines": [
       "[2026-12-09] Afghanistan retaliates with strikes in Pakistan's Balochistan",
       "[2026-12-09] Pakistan Claims Over Three Dozen Terrorists Killed in Strike on Afghan Border",
-      "[2026-12-09] Pakistan Airstrike on Afghan Security Post Kills Three Amid Border Tensions"
+      "[2026-12-09] Pakistan Airstrike on Afghan Security Post Kills Three Amid Border Tensions",
+      "[2026-12-12] Pakistan keeps border crossings with Afghanistan closed until security improves"
     ]
   },
   "international-extradition-and-criminal-j-c517": {
@@ -4509,11 +4548,12 @@
   "appointment-of-chief-election-commission-facd": {
     "title": "Appointment of Chief Election Commissioner and Election Commissioners Legislation",
     "first": "2026-12-09",
-    "last": "2026-12-09",
-    "count": 1,
+    "last": "2026-12-12",
+    "count": 2,
     "section": "GS2",
     "headlines": [
-      "[2026-12-09] Supreme Court rejects challenge to larger bench examining CEC and EC appointment law"
+      "[2026-12-09] Supreme Court rejects challenge to larger bench examining CEC and EC appointment law",
+      "[2026-12-12] Congress demands independent probe into ECI's IT division and ECINET software"
     ]
   },
   "ex-servicemen-employment-policies-and-st-d9a5": {
@@ -4561,13 +4601,15 @@
   "macroeconomic-stability-and-currency-mar-0fe3": {
     "title": "Macroeconomic Stability and Currency Market Trends",
     "first": "2026-12-10",
-    "last": "2026-12-10",
-    "count": 3,
+    "last": "2026-12-12",
+    "count": 5,
     "section": "GS3",
     "headlines": [
       "[2026-12-10] Indian Rupee Exhibits High Stability in Currency Markets",
       "[2026-12-10] RBI explores durable liquidity management tools as core surplus narrows",
-      "[2026-12-10] Weak monsoon and high debt risk increasing NPAs over 12-18 months: Moody’s"
+      "[2026-12-10] Weak monsoon and high debt risk increasing NPAs over 12-18 months: Moody’s",
+      "[2026-12-12] India's forex reserves decline despite USD 4.74 billion jump in gold reserves: RBI",
+      "[2026-12-12] Tata Motors announces commercial vehicle price hike up to 2%"
     ]
   },
   "electoral-roll-integrity-and-booth-level-a8bf": {
@@ -4829,12 +4871,13 @@
   "yemeni-houthi-cross-border-drone-strikes-a121": {
     "title": "Yemeni Houthi Cross-Border Drone Strikes and Regional Security",
     "first": "2026-12-10",
-    "last": "2026-12-11",
-    "count": 2,
+    "last": "2026-12-12",
+    "count": 3,
     "section": "GS2",
     "headlines": [
       "[2026-12-10] Yemeni Houthis claim drone strikes targeting Riyadh tower and Jeddah port",
-      "[2026-12-11] Houthi media reports Saudi retaliatory strikes following Riyadh tower attack"
+      "[2026-12-11] Houthi media reports Saudi retaliatory strikes following Riyadh tower attack",
+      "[2026-12-12] Saudi Crown Prince to Skip Florida G20 Summit Amid Escalating Houthi Attacks"
     ]
   },
   "north-korean-digital-funding-mechanisms--6542": {
@@ -4882,27 +4925,31 @@
   "addressing-nipah-virus-flare-ups-in-tela-c9aa": {
     "title": "Addressing Nipah virus flare-ups in Telangana without triggering panic",
     "first": "2026-12-10",
-    "last": "2026-12-10",
-    "count": 4,
+    "last": "2026-12-12",
+    "count": 5,
     "section": "GS2",
     "headlines": [
       "[2026-12-10] Addressing Nipah virus flare-ups in Telangana without triggering panic",
       "[2026-12-10] Telangana places health machinery on high alert amid review of Nipah preparedness",
       "[2026-12-10] Karnataka intensifies Nipah virus surveillance in districts bordering Telangana",
-      "[2026-12-10] Telangana Reports Additional Suspected Nipah Virus Deaths in Karimnagar"
+      "[2026-12-10] Telangana Reports Additional Suspected Nipah Virus Deaths in Karimnagar",
+      "[2026-12-12] Haryana health department issues Nipah advisory following Telangana returns"
     ]
   },
   "navigating-government-formation-and-poli-0435": {
     "title": "Navigating government formation and political realignment in Israel",
     "first": "2026-12-10",
-    "last": "2026-12-10",
-    "count": 4,
+    "last": "2026-12-12",
+    "count": 7,
     "section": "GS2",
     "headlines": [
       "[2026-12-10] Navigating government formation and political realignment in Israel",
       "[2026-12-10] Israeli Parliament to Vote on Eisenkot Government Proposal",
       "[2026-12-10] Political realignments in Israel as Netanyahu's ally shifts allegiance",
-      "[2026-12-10] Gadi Eisenkot gains momentum for majority as ultra-Orthodox party backs him"
+      "[2026-12-10] Gadi Eisenkot gains momentum for majority as ultra-Orthodox party backs him",
+      "[2026-12-12] Gadi Eisenkot takes charge as Israel's Prime Minister in the 38th government",
+      "[2026-12-12] Global leaders react to Gadi Eisenkot assuming office as Israeli Prime Minister",
+      "[2026-12-12] Gadi Eisenkot Ousts Netanyahu as Israel’s Prime Minister Amid Coalition Challenges"
     ]
   },
   "making-social-security-accessible-and-se-e4aa": {
@@ -4954,15 +5001,18 @@
   "regional-electoral-politics-and-populist-045a": {
     "title": "Regional Electoral Politics and Populist Welfare Promises in India",
     "first": "2026-12-10",
-    "last": "2026-12-10",
-    "count": 5,
-    "section": "GS2",
+    "last": "2026-12-12",
+    "count": 8,
+    "section": "NEWSPAPER",
     "headlines": [
       "[2026-12-10] ‘A in PDA stands for Ayodhya’: Akhilesh Yadav sharpens poll pitch after Ram Temple visit",
       "[2026-12-10] 'Will only benefit BJP': Chandrashekhar Azad calls Akhilesh Yadav’s Ram Mandir visit a ‘major blunder’",
       "[2026-12-10] ‘Is it because we are born in Dalit community’: Chandra Shekhar Azad counters Rahul over ‘traitor’ remark",
       "[2026-12-10] AAP and BJP trade barbs over Prime Minister's Punjab visit",
-      "[2026-12-10] Mayawati dismisses Akhilesh Yadav's Ram Temple visit as political drama"
+      "[2026-12-10] Mayawati dismisses Akhilesh Yadav's Ram Temple visit as political drama",
+      "[2026-12-12] NCP-SP cancels Sharad Pawar's 87th birthday event to aid drought victims",
+      "[2026-12-12] Bihar Congress leaders oppose potential alliance with Prashant Kishor",
+      "[2026-12-12] Opposition fragmentation aids BJP amid rising voter fatigue on jobs"
     ]
   },
   "higher-education-regional-demands-and-in-e32f": {
@@ -4978,12 +5028,13 @@
   "religious-sentiment-controversies-and-po-847f": {
     "title": "Religious Sentiment Controversies and Police Complaints in India",
     "first": "2026-12-10",
-    "last": "2026-12-11",
-    "count": 2,
-    "section": "GS2",
+    "last": "2026-12-12",
+    "count": 3,
+    "section": "GS1",
     "headlines": [
       "[2026-12-10] Kerala Police Files FIR Over Furniture Ad Depicting Mythological Figures",
-      "[2026-12-11] NHRC Issues Notice Over Alleged Derogatory Depiction of Deities in Ad"
+      "[2026-12-11] NHRC Issues Notice Over Alleged Derogatory Depiction of Deities in Ad",
+      "[2026-12-12] Cancellation of Oxford historian's lecture in Kolkata sparks debate"
     ]
   },
   "union-cabinet-infrastructure-and-regiona-3a6b": {
@@ -4999,12 +5050,14 @@
   "higher-education-reforms-and-campus-safe-a182": {
     "title": "Higher Education Reforms and Campus Safety Regulations",
     "first": "2026-12-10",
-    "last": "2026-12-11",
-    "count": 2,
+    "last": "2026-12-12",
+    "count": 4,
     "section": "GS2",
     "headlines": [
       "[2026-12-10] UGC Draft Proposes Mandatory Drug-Free Zones and Counselling Framework in Higher Education Institutions",
-      "[2026-12-11] Amitabh Mattoo appointed Pro Vice-Chancellor of GITAM Hyderabad campus"
+      "[2026-12-11] Amitabh Mattoo appointed Pro Vice-Chancellor of GITAM Hyderabad campus",
+      "[2026-12-12] Engineering college in Bhalki hosts workshop on AI applications in engineering physics",
+      "[2026-12-12] Vinod Kumar Paul to Head Panel Reviewing UGC Equity Regulations"
     ]
   },
   "civil-liberties-look-out-circulars-and-l-f781": {
@@ -5087,11 +5140,12 @@
   "cyclones-kaani-and-bertrand-form-simulta-a2b7": {
     "title": "Cyclones Kaani and Bertrand Form Simultaneously in Indian Ocean",
     "first": "2026-12-10",
-    "last": "2026-12-10",
-    "count": 1,
+    "last": "2026-12-12",
+    "count": 2,
     "section": "GS1",
     "headlines": [
-      "[2026-12-10] Cyclones Kaani and Bertrand Form Simultaneously in Indian Ocean"
+      "[2026-12-10] Cyclones Kaani and Bertrand Form Simultaneously in Indian Ocean",
+      "[2026-12-12] Maldives hit by cyclone for first time in 150 years"
     ]
   },
   "madras-high-court-questions-commando-dep-9b32": {
@@ -5107,11 +5161,12 @@
   "bjp-workers-protest-against-karnataka-le-0146": {
     "title": "BJP Workers Protest Against Karnataka Legislative Law Amendments",
     "first": "2026-12-10",
-    "last": "2026-12-10",
-    "count": 1,
+    "last": "2026-12-12",
+    "count": 2,
     "section": "GS2",
     "headlines": [
-      "[2026-12-10] BJP Workers Protest Against Karnataka Legislative Law Amendments"
+      "[2026-12-10] BJP Workers Protest Against Karnataka Legislative Law Amendments",
+      "[2026-12-12] Karnataka Council Adopts Four Bills Amid Opposition Protests and Remarks"
     ]
   },
   "delhi-hc-directs-tihar-to-assess-yasin-m-ff97": {
@@ -5141,12 +5196,14 @@
   "indian-aviation-sector-expansion-and-fle-6697": {
     "title": "Indian Aviation Sector Expansion and Fleet Modernisation",
     "first": "2026-12-10",
-    "last": "2026-12-10",
-    "count": 2,
+    "last": "2026-12-12",
+    "count": 4,
     "section": "GS3",
     "headlines": [
       "[2026-12-10] Air India welcomes Airbus A350-1000 in Delhi as first Indian carrier",
-      "[2026-12-10] Traders' body warns Centre of IndiGo-Air India duopoly, seeks fare caps"
+      "[2026-12-10] Traders' body warns Centre of IndiGo-Air India duopoly, seeks fare caps",
+      "[2026-12-12] Airbus Modifying Fire Switches Following Engine Shutdown Inquiries",
+      "[2026-12-12] Air India Enhances Winter Fog Preparedness with Revised SOPs"
     ]
   },
   "public-interest-litigation-and-ngo-fundi-e356": {
@@ -5162,13 +5219,15 @@
   "political-realignment-and-party-dynamics-c50e": {
     "title": "Political Realignment and Party Dynamics in Punjab",
     "first": "2026-12-10",
-    "last": "2026-12-11",
-    "count": 3,
+    "last": "2026-12-12",
+    "count": 5,
     "section": "GS2",
     "headlines": [
       "[2026-12-10] Captain Amarinder Singh urges Congress leaders and workers to unite in Punjab",
       "[2026-12-10] Bihar Congress Calls Dec 15 Meeting to Decide on Ending Alliance with RJD",
-      "[2026-12-11] Captain Amarinder Singh's return to Congress ahead of 2027 polls"
+      "[2026-12-11] Captain Amarinder Singh's return to Congress ahead of 2027 polls",
+      "[2026-12-12] Bengal politics sees ruling party and opposition alignment: Abhishek Banerjee",
+      "[2026-12-12] Prashant Kishor Open to Congress Alliance in Bihar If Ties With RJD Snapped"
     ]
   },
   "menstrual-hygiene-management-and-gender--73c0": {
@@ -5215,11 +5274,12 @@
   "state-legislative-elections-and-party-ca-bf35": {
     "title": "State Legislative Elections and Party Campaign Strategies",
     "first": "2026-12-10",
-    "last": "2026-12-10",
-    "count": 1,
+    "last": "2026-12-12",
+    "count": 2,
     "section": "GS2",
     "headlines": [
-      "[2026-12-10] BJP Plans Extensive Electoral Outreach in Uttar Pradesh Under Amit Shah's Strategy"
+      "[2026-12-10] BJP Plans Extensive Electoral Outreach in Uttar Pradesh Under Amit Shah's Strategy",
+      "[2026-12-12] Rahul Gandhi Criticizes Central Governance and Higher Education Policies"
     ]
   },
   "india-s-bilateral-parliamentary-and-dipl-8b27": {
@@ -5366,14 +5426,16 @@
   "india-czech-republic-bilateral-relations-6fa9": {
     "title": "India-Czech Republic Bilateral Relations and Strategic Partnership",
     "first": "2026-12-11",
-    "last": "2026-12-11",
-    "count": 4,
+    "last": "2026-12-12",
+    "count": 6,
     "section": "GS2",
     "headlines": [
       "[2026-12-11] India and Czech Republic elevate bilateral ties to strategic partnership",
       "[2026-12-11] India and Czech Republic elevate bilateral ties to strategic partnership",
       "[2026-12-11] PM Modi begins four-nation tour, receives grand welcome in Prague from Czech PM Babis",
-      "[2026-12-11] PM Modi Begins Four-Nation Tour, Arrives in Czech Republic's Prague"
+      "[2026-12-11] PM Modi Begins Four-Nation Tour, Arrives in Czech Republic's Prague",
+      "[2026-12-12] PM Modi discusses strategic partnership with Czech President Petr Pavel",
+      "[2026-12-12] India and Czech Republic plan joint military equipment development and counter-drone systems"
     ]
   },
   "udf-demands-resignation-of-cpi-m-panchay-4df9": {
@@ -5400,11 +5462,12 @@
   "higher-education-research-centers-and-pu-f568": {
     "title": "Higher Education, Research Centers and Public Infrastructure Corruption",
     "first": "2026-12-11",
-    "last": "2026-12-11",
-    "count": 1,
+    "last": "2026-12-12",
+    "count": 2,
     "section": "GS3",
     "headlines": [
-      "[2026-12-11] Youth Congress demands probe into alleged irregularities in Kerala Ayurveda research centre"
+      "[2026-12-11] Youth Congress demands probe into alleged irregularities in Kerala Ayurveda research centre",
+      "[2026-12-12] Experts urge students to pursue careers in chemistry to curb import dependency"
     ]
   },
   "post-independence-history-and-legislativ-fd58": {
@@ -5420,12 +5483,13 @@
   "tourism-infrastructure-and-heritage-cons-f67c": {
     "title": "Tourism Infrastructure and Heritage Conservation",
     "first": "2026-12-11",
-    "last": "2026-12-11",
-    "count": 2,
+    "last": "2026-12-12",
+    "count": 3,
     "section": "GS1",
     "headlines": [
       "[2026-12-11] Kerala government to consider proposal for Velliyamkallu tourism circuit",
-      "[2026-12-11] ASI commences restoration of Sculpture Yard and parapet wall at Vellore Fort"
+      "[2026-12-11] ASI commences restoration of Sculpture Yard and parapet wall at Vellore Fort",
+      "[2026-12-12] T.N. signs MoU for conservation works at Meenakshi Amman Temple"
     ]
   },
   "urban-local-body-finances-and-plan-fund--4da9": {
@@ -5492,11 +5556,13 @@
   "climate-change-impacts-on-mountain-ecosy-0761": {
     "title": "Climate Change Impacts on Mountain Ecosystems and Indigenous Communities",
     "first": "2026-12-11",
-    "last": "2026-12-11",
-    "count": 1,
-    "section": "GS3",
+    "last": "2026-12-12",
+    "count": 3,
+    "section": "GS1",
     "headlines": [
-      "[2026-12-11] Mountain Communities Bear Heavy Brunt of Climate Change: Expert"
+      "[2026-12-11] Mountain Communities Bear Heavy Brunt of Climate Change: Expert",
+      "[2026-12-12] Experts Warn Against Unchecked Infrastructure Expansion in Mountain Ecosystems",
+      "[2026-12-12] Heavy snowfall disrupts air and road connectivity in Ladakh"
     ]
   },
   "india-sri-lanka-bilateral-relations-and--a3a8": {
@@ -5512,11 +5578,12 @@
   "digital-health-hubs-and-international-ac-93f3": {
     "title": "Digital Health Hubs and International Academic Collaborations in India",
     "first": "2026-12-11",
-    "last": "2026-12-11",
-    "count": 1,
-    "section": "GS2",
+    "last": "2026-12-12",
+    "count": 2,
+    "section": "GS3",
     "headlines": [
-      "[2026-12-11] Digital Health Hub Mooted in Hyderabad via UK Collaboration"
+      "[2026-12-11] Digital Health Hub Mooted in Hyderabad via UK Collaboration",
+      "[2026-12-12] Ajay K. Sood delivers M.S. Valiathan Memorial Lecture and commissions advanced CT scan"
     ]
   },
   "electoral-roll-revision-voter-deletion-a-a6ab": {
@@ -5555,11 +5622,12 @@
   "energy-crises-and-sanctions-impacts-in-i-c991": {
     "title": "Energy Crises and Sanctions Impacts in Iran",
     "first": "2026-12-11",
-    "last": "2026-12-11",
-    "count": 1,
-    "section": "GS2",
+    "last": "2026-12-12",
+    "count": 2,
+    "section": "GS3",
     "headlines": [
-      "[2026-12-11] Iranian province closes educational institutions to conserve energy"
+      "[2026-12-11] Iranian province closes educational institutions to conserve energy",
+      "[2026-12-12] Iran announces second shutdown due to gas shortages and flu spread"
     ]
   },
   "global-human-rights-advocacy-and-nobel-p-959a": {
@@ -5659,6 +5727,382 @@
     "section": "GS2",
     "headlines": [
       "[2026-12-11] Supreme Court questions delay in establishing All India Judicial Service"
+    ]
+  },
+  "political-delegations-and-administrative-4043": {
+    "title": "Political Delegations and Administrative Accountability in Tamil Nadu",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 3,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Nainar Nagenthran questions delegation members on Vijay's Norway trip",
+      "[2026-12-12] T.N. Opposition Alleges Executive Failure and Extra-Constitutional Influence",
+      "[2026-12-12] Madras HC grants conditional bail to former TN Minister in private schools fraud case"
+    ]
+  },
+  "biometric-authentication-in-public-secto-94cc": {
+    "title": "Biometric Authentication in Public Sector Recruitment Examinations",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Aadhaar-based biometric authentication for TN uniformed services recruitment"
+    ]
+  },
+  "global-higher-education-and-agricultural-e97f": {
+    "title": "Global Higher Education and Agricultural Productivity",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "NEWSPAPER",
+    "headlines": [
+      "[2026-12-12] VIT Chancellor calls for global collaboration in agriculture and higher education"
+    ]
+  },
+  "karnataka-legislature-passes-new-cow-pro-e343": {
+    "title": "Karnataka Legislature passes new Cow Protection Bill amid opposition protests",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 2,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Karnataka Legislature passes new Cow Protection Bill amid opposition protests",
+      "[2026-12-12] BJP slams Karnataka cow protection Bill as deceptive and a death warrant"
+    ]
+  },
+  "andhra-pradesh-government-rolls-out-init-2d5f": {
+    "title": "Andhra Pradesh government rolls out initiatives to promote traditional handicrafts",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] Andhra Pradesh government rolls out initiatives to promote traditional handicrafts"
+    ]
+  },
+  "university-of-western-australia-opens-fi-71d7": {
+    "title": "University of Western Australia opens first foreign university campus in Tamil Nadu",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] University of Western Australia opens first foreign university campus in Tamil Nadu"
+    ]
+  },
+  "electoral-federalism-and-decentralisatio-853b": {
+    "title": "Electoral Federalism and Decentralisation in India",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "NEWSPAPER",
+    "headlines": [
+      "[2026-12-12] Analyzing electoral federalism through the lens of decentralised election authorities"
+    ]
+  },
+  "legislative-committee-probes-and-executi-2835": {
+    "title": "Legislative Committee Probes and Executive Accountability in Karnataka",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 2,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Karnataka CM seeks joint house committee inquiry into guest house renovation expenses",
+      "[2026-12-12] T.N. Speaker drops action against media for publishing expunged remarks"
+    ]
+  },
+  "state-legislative-sessions-and-public-se-c035": {
+    "title": "State Legislative Sessions and Public Service Commission Reforms",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 2,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Karnataka Legislature adjourns sine die after passing 21 bills in winter session",
+      "[2026-12-12] UP Assembly winter session begins with protests over UPPSC and schools"
+    ]
+  },
+  "kg-basin-gas-dispute-and-corporate-settl-45a1": {
+    "title": "KG Basin Gas Dispute and Corporate Settlements",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] RIL to pay Centre Rs 16,371 crore to settle KG Basin gas dispute"
+    ]
+  },
+  "maharatna-status-expansion-and-public-se-3089": {
+    "title": "Maharatna Status Expansion and Public Sector Enterprise Reforms",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] IRFC becomes first Railway PSU to be conferred Maharatna status"
+    ]
+  },
+  "us-hate-crimes-gun-violence-and-communit-4ae1": {
+    "title": "US Hate Crimes, Gun Violence and Community Security",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Milwaukee Mosque Shooting Leaves One Dead and One Injured"
+    ]
+  },
+  "japan-s-military-posture-and-missile-dep-f447": {
+    "title": "Japan's Military Posture and Missile Deployments",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Japan deploys long-range missiles near Russia to boost counterstrike capability"
+    ]
+  },
+  "yemeni-houthis-threaten-saudi-capital-to-b2f1": {
+    "title": "Yemeni Houthis threaten Saudi capital towers and Jeddah port",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Yemeni Houthis threaten Saudi capital towers and Jeddah port"
+    ]
+  },
+  "india-azerbaijan-bilateral-relations-and-e4de": {
+    "title": "India-Azerbaijan Bilateral Relations and Tourism Cooperation",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] India, Azerbaijan explore ways to deepen tourism cooperation"
+    ]
+  },
+  "india-at-united-nations-security-council-e703": {
+    "title": "India at United Nations Security Council on Afghanistan and Regional Security",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] India condemns Pakistan at UNSC for weaponising Afghanistan's access"
+    ]
+  },
+  "thai-political-leadership-and-parliament-cde8": {
+    "title": "Thai Political Leadership and Parliamentary Confidence Votes",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Thai PM survives parliamentary no-confidence vote"
+    ]
+  },
+  "indonesian-political-realignment-and-exe-57bd": {
+    "title": "Indonesian Political Realignment and Executive Leadership Transitions",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Indonesian parliament picks Agriculture Minister as new Vice President"
+    ]
+  },
+  "australian-tribunal-rulings-on-religious-2b20": {
+    "title": "Australian Tribunal Rulings on Religious Vilification and Media Content",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Australian tribunal rules film screenings breached religious vilification law"
+    ]
+  },
+  "india-uk-free-trade-agreement-and-custom-9a5c": {
+    "title": "India-UK Free Trade Agreement and Customs Tariff Disputes",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] India and U.K. release 50,000 litres of Scotch whisky amid ongoing tariff dispute"
+    ]
+  },
+  "rbi-monetary-policy-committee-rate-hikes-e751": {
+    "title": "RBI Monetary Policy Committee Rate Hikes and Inflation Trends",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "NEWSPAPER",
+    "headlines": [
+      "[2026-12-12] Will the RBI MPC continue with more rate hikes? Analysis of inflation and growth"
+    ]
+  },
+  "state-level-economic-development-and-lan-a364": {
+    "title": "State-Level Economic Development and Land Revenue Taxation",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] Assam families face financial strain from hiked land revenue rates and alleged syndicates"
+    ]
+  },
+  "india-and-ancient-civilizations-forum-me-60b8": {
+    "title": "India and Ancient Civilizations Forum Membership",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] India inducted as full member state of Ancient Civilizations Forum"
+    ]
+  },
+  "overseas-indian-citizens-legal-and-medic-724b": {
+    "title": "Overseas Indian Citizens Legal and Medical Assistance",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Urgent diplomatic intervention sought for imprisoned Indian national in Yemen"
+    ]
+  },
+  "political-realignment-and-party-dynamics-419b": {
+    "title": "Political Realignment and Party Dynamics in Uttar Pradesh and Bihar",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 2,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Adityanath, Smriti Irani Named in BJP's 16-Member Core Committee for UP",
+      "[2026-12-12] Rahul Gandhi sounds UP poll bugle in Mathura, targeting BJP"
+    ]
+  },
+  "school-corporal-punishment-and-student-s-7894": {
+    "title": "School Corporal Punishment and Student Safety Regulations",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Hyderabad student dies of cardiac arrest after corporal punishment for lateness"
+    ]
+  },
+  "tribal-heritage-festivals-and-indigenous-0a5d": {
+    "title": "Tribal Heritage Festivals and Indigenous Nutrition in India",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS1",
+    "headlines": [
+      "[2026-12-12] Ooty to host National Tribal Food Festival featuring chefs from 24 states and UTs"
+    ]
+  },
+  "aviation-sector-regulations-and-pilot-fa-6c4f": {
+    "title": "Aviation Sector Regulations and Pilot Fatigue Frameworks in India",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] Pilots' body objects to DGCA fatigue talks excluding flight crew"
+    ]
+  },
+  "cross-border-arms-smuggling-and-drone-th-1bf1": {
+    "title": "Cross-Border Arms Smuggling and Drone Threat Mitigation",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] Three Punjab men arrested with foreign pistols in Rajasthan"
+    ]
+  },
+  "tamil-nadu-forest-officials-must-remain--20e0": {
+    "title": "Tamil Nadu forest officials must remain free from external pressure",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Tamil Nadu forest officials must remain free from external pressure"
+    ]
+  },
+  "agricultural-branding-horticulture-promo-de83": {
+    "title": "Agricultural Branding, Horticulture Promotion and Farmers' Market Access",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] Arunachal Pradesh CM Calls for Branding Bagra Pineapple"
+    ]
+  },
+  "india-s-nuclear-energy-milestones-and-re-6b72": {
+    "title": "India's Nuclear Energy Milestones and Reactor Advancements",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] Kerala Reactor Criticality Marks New Milestone for India's Nuclear Project"
+    ]
+  },
+  "state-welfare-schemes-for-folk-artistes--522c": {
+    "title": "State Welfare Schemes for Folk Artistes and Drought Relief",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Maharashtra Announces Schemes to Aid Folk Artistes in Drought-Hit Areas"
+    ]
+  },
+  "state-law-and-order-and-police-administr-9e5e": {
+    "title": "State Law and Order and Police Administration in Goa",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Goa MLA Alleges Law and Order Collapse, Claims DGP Advised Private Bodyguard"
+    ]
+  },
+  "aiims-expansion-and-medical-research-gro-0222": {
+    "title": "AIIMS Expansion and Medical Research Growth in India",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] New AIIMS Institutes Show 84% Increase in Research Publications"
+    ]
+  },
+  "geminid-meteor-shower-and-astronomical-e-9d1a": {
+    "title": "Geminid Meteor Shower and Astronomical Events",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS3",
+    "headlines": [
+      "[2026-12-12] Geminid meteor shower 2026 to light up Indian skies"
+    ]
+  },
+  "cultural-heritage-education-and-state-sc-157b": {
+    "title": "Cultural Heritage Education and State School Initiatives",
+    "first": "2026-12-12",
+    "last": "2026-12-12",
+    "count": 1,
+    "section": "GS2",
+    "headlines": [
+      "[2026-12-12] Madhya Pradesh schools to host Gita Jayanti writing and recitation"
     ]
   }
 }
