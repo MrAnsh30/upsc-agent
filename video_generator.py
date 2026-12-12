@@ -566,7 +566,7 @@ def grad() -> np.ndarray:
     return _GRAD
 
 
-def scene_clip(bg: Image.Image, layer: Image.Image, dur: float, flip: bool):
+def scene_clip(bg: Image.Image, layer: Image.Image, dur: float, flip: bool, first: bool = False):
     bgarr = np.asarray(bg)
     BH, BW = bgarr.shape[:2]
     lay = np.asarray(layer)
@@ -580,9 +580,9 @@ def scene_clip(bg: Image.Image, layer: Image.Image, dur: float, flip: bool):
         x = int(mx * ((1 - p) if flip else p))
         y = int(my * (0.3 + 0.4 * p))
         out = bgarr[y:y + H, x:x + W].astype(np.float32) * (1 - g)
-        k = t_a * min(1.0, t / 0.5)                       # text fades in
+        k = t_a * (1.0 if first else min(1.0, t / 0.5))   # text fades in (already shown on the first frame: cover picture)
         out = out * (1 - k) + t_rgb * k
-        fade = min(1.0, t / 0.25, max(0.0, (dur - t) / 0.25))  # dip-to-black transition
+        fade = min(1.0 if first else t / 0.25, 1.0, max(0.0, (dur - t) / 0.25))  # dip-to-black; the video's FIRST frame is never black (it is the Instagram cover)
         return np.clip(out * fade, 0, 255).astype(np.uint8)
 
     return VideoClip(frame, duration=dur)
@@ -696,7 +696,7 @@ def build_video(video_no: int, group: list[dict]) -> dict:
             if cache[q][1]:
                 credits.append(cache[q][1])
         bg, _ = cache[q]
-        clip = scene_clip(bg, build_layer(sc), sc["dur"], flip=bool(k % 2))
+        clip = scene_clip(bg, build_layer(sc), sc["dur"], flip=bool(k % 2), first=(k == 0))
         a = AudioFileClip(str(sc["audio"]))
         audios.append(a)
         clips.append(with_audio(clip, a))
