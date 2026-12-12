@@ -192,6 +192,7 @@ def ig_publish(meta: dict, drive_url: str) -> tuple[str, str]:
     try:
         c = _graph("POST", f"{ig_id}/media", data={
             "media_type": "REELS", "video_url": video_url, "share_to_feed": "true",
+            "thumb_offset": env("IG_THUMB_MS", "1500"),          # cover = the picture 1.5 s in, never a black frame
             "caption": caption, "access_token": token})["id"]
         for _ in range(60):  # up to ~10 min of processing
             st = _graph("GET", c, params={"fields": "status_code,status", "access_token": token})
