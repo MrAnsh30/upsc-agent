@@ -123,7 +123,8 @@
       "image_query": "West Bengal Legislative Assembly",
       "priority": 6,
       "priority_why": "State assembly unanimous resolution on renaming has federal governance relevance.",
-      "video_hook": ""
+      "video_hook": "",
+      "featured": true
     },
     {
       "id": "ee3ff6ac8493",
@@ -212,7 +213,8 @@
       "image_query": "Pallikaranai marshland wetland Chennai",
       "priority": 6,
       "priority_why": "Highlights tension between urban property rights and wetland conservation mandates.",
-      "video_hook": ""
+      "video_hook": "",
+      "featured": true
     },
     {
       "id": "16442e6aa100",
@@ -241,7 +243,8 @@
       "image_query": "CCTV police control room security",
       "priority": 5,
       "priority_why": "Good administrative innovation in urban policing and crime prevention.",
-      "video_hook": ""
+      "video_hook": "",
+      "featured": true
     },
     {
       "id": "c6dc8bb664f7",
@@ -270,7 +273,8 @@
       "image_query": "Delhi Police crime branch office",
       "priority": 4,
       "priority_why": "Routine crime reporting on parole violation apprehension.",
-      "video_hook": ""
+      "video_hook": "",
+      "featured": true
     },
     {
       "id": "fca28b5397ab",
@@ -612,7 +616,8 @@
       "image_query": "film festival audience cinema",
       "priority": 4,
       "priority_why": "Cultural review of a prominent filmmaker's work at a film festival.",
-      "video_hook": ""
+      "video_hook": "",
+      "featured": true
     },
     {
       "id": "b1b1663603cd",
@@ -6569,6 +6574,172 @@
       "thread_id": "",
       "thread_title": "",
       "image_query": ""
+    },
+    {
+      "id": "608da8a0536b",
+      "date": "2026-12-13",
+      "added_at": "2026-12-13T06:01:09+05:30",
+      "source": "The Hindu",
+      "title": "It is a done deal: Goyal on conclusion of India-Canada trade pact",
+      "link": "https://www.thehindu.com/news/national/it-is-a-done-deal-goyal-on-conclusion-of-india-canada-trade-pact/article71809864.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "India and Canada Conclude CEPA Negotiations",
+      "ir": true,
+      "summary": "India and Canada have finalized negotiations for the Comprehensive Economic Partnership Agreement, aiming to provide zero-duty access for Indian industrial goods. Commerce Minister Piyush Goyal announced that the pact covers nearly all trade value and will benefit labor-intensive sectors like textiles, gems, and pharmaceuticals once legal vetting and approvals are complete.",
+      "key_points": [
+        "CEPA negotiations concluded during the Indian Prime Minister's visit to Ottawa.",
+        "Aims to grant zero-duty access to Indian industrial goods from day one of implementation.",
+        "Covers duty-free access for nearly 97.7% of India's exports and nearly 100% of trade value."
+      ],
+      "prelims_facts": [
+        "India-Canada Comprehensive Economic Partnership Agreement (CEPA) covers nearly 97.7% of India's exports."
+      ],
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations: India and Bilateral Relations",
+      "thread_id": "india-canada-bilateral-relations-and-tra-6396",
+      "thread_title": "India-Canada Bilateral Relations and Trade Pacts",
+      "image_query": "Prime Ministers meeting flags",
+      "priority": 8,
+      "priority_why": "Major bilateral trade agreement conclusion between India and Canada.",
+      "video_hook": "India and Canada have just sealed a landmark trade pact—find out what it means for Indian exports.",
+      "featured": true
+    },
+    {
+      "id": "7ad9e47c1786",
+      "date": "2026-12-13",
+      "added_at": "2026-12-13T06:01:09+05:30",
+      "source": "The Hindu",
+      "title": "Modi says India, Canada to work together against terrorism; backs Ottawa's Indo-Pacific role",
+      "link": "https://www.thehindu.com/news/national/modi-says-india-canada-to-work-together-against-terrorism-backs-ottawas-indo-pacific-role/article71809019.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "India and Canada Commit to Counter-Terrorism Collaboration",
+      "ir": true,
+      "summary": "Prime Minister Narendra Modi and Canadian counterpart Mark Carney agreed to work together against terrorism, extremism, and radicalisation during bilateral talks in Ottawa. Mr. Modi also expressed support for Canada's growing engagement in a free and open Indo-Pacific region, marking an important diplomatic engagement amidst historical concerns over separatist activities.",
+      "key_points": [
+        "Bilateral talks focused on concerted action against terrorism, extremism, and radicalisation.",
+        "India endorsed Canada's growing engagement in a free and open Indo-Pacific region.",
+        "Marked the first bilateral visit to Canada by an Indian Prime Minister since 2015."
+      ],
+      "prelims_facts": [],
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations: India and global groupings",
+      "thread_id": "india-canada-bilateral-relations-and-tra-6396",
+      "thread_title": "India-Canada Bilateral Relations and Trade Pacts",
+      "image_query": "Indian PM bilateral talks",
+      "priority": 7,
+      "priority_why": "Strengthens security cooperation and high-level diplomatic ties between India and Canada.",
+      "video_hook": "India and Canada reset security ties with a joint commitment to counter terrorism.",
+      "featured": true
+    },
+    {
+      "id": "b5446e0f445e",
+      "date": "2026-12-13",
+      "added_at": "2026-12-13T06:01:09+05:30",
+      "source": "The Hindu",
+      "title": "Modi says India, Canada to deepen energy partnership; eyes greater nuclear cooperation",
+      "link": "https://www.thehindu.com/news/national/modi-says-india-canada-to-deepen-energy-partnership-eyes-greater-nuclear-cooperation/article71809016.ece",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "India and Canada to Deepen Energy and Nuclear Partnership",
+      "ir": true,
+      "summary": "India and Canada have agreed to strengthen their long-term energy partnership, encompassing oil, gas, clean energy, and nuclear cooperation. Prime Minister Narendra Modi announced future collaboration in uranium supplies and small modular reactors, while elevating the Nuclear Cooperation Working Group to the level of National Security Advisers.",
+      "key_points": [
+        "Focus on long-term partnership in oil, gas, and clean energy transition.",
+        "Agreed to cooperate on uranium supplies and advanced small modular reactors.",
+        "Nuclear Cooperation Working Group elevated to the level of National Security Advisers."
+      ],
+      "prelims_facts": [
+        "Nuclear Cooperation Working Group between India and Canada elevated to NSA level."
+      ],
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations: Bilateral agreements involving India",
+      "thread_id": "india-canada-bilateral-relations-and-tra-6396",
+      "thread_title": "India-Canada Bilateral Relations and Trade Pacts",
+      "image_query": "Nuclear energy cooperation meeting",
+      "priority": 7,
+      "priority_why": "Expands strategic bilateral cooperation in clean and nuclear energy sectors.",
+      "video_hook": "India and Canada are expanding their energy partnership to include advanced small modular reactors.",
+      "featured": true
+    },
+    {
+      "id": "63f0d0628cc0",
+      "date": "2026-12-13",
+      "added_at": "2026-12-13T06:01:09+05:30",
+      "source": "The Hindu",
+      "title": "Tiger in the city",
+      "link": "https://www.thehindu.com/news/national/tamil-nadu/tiger-in-the-city/article71808807.ece",
+      "section": "GS3",
+      "status": "ok",
+      "headline": "Challenges in Recapturing Escaped Tiger in Tamil Nadu",
+      "ir": false,
+      "summary": "The Tamil Nadu Forest Department faces severe operational challenges in recapturing a 12-year-old male tiger that escaped from the Vandalur Rescue and Rehabilitation Centre. Originally captured for alleged livestock and human depredation in the Nilgiris and deemed unsuitable for the wild due to dental impairment, the ongoing search highlights complexities in captive wildlife management.",
+      "key_points": [
+        "Tiger GFD-22 escaped from the Vandalur Rescue and Rehabilitation Centre due to human error.",
+        "Animal was earlier removed from the wild following a NTCA committee assessment due to an impaired canine tooth.",
+        "Search operations involve extensive deployment of personnel, drones, camera traps, and trained elephants."
+      ],
+      "prelims_facts": [
+        "Vandalur Rescue and Rehabilitation Centre is located in Tamil Nadu.",
+        "National Tiger Conservation Authority (NTCA) oversees tiger relocation and management guidelines."
+      ],
+      "category": "Environment & Ecology",
+      "syllabus": "GS3 - Environment and Ecology: Conservation and Wildlife Protection",
+      "thread_id": "madras-high-court-questions-commando-dep-9b32",
+      "thread_title": "Madras High Court Questions Commando Deployment for Escaped Tiger",
+      "image_query": "Wildlife rescue operation forest",
+      "priority": 6,
+      "priority_why": "Highlights ongoing human-wildlife conflict and captive animal management challenges.",
+      "video_hook": "",
+      "featured": true
+    },
+    {
+      "id": "95399c90a09a",
+      "date": "2026-12-13",
+      "added_at": "2026-12-13T06:01:09+05:30",
+      "source": "Hindustan Times",
+      "title": "India, Canada conclude talks on bilateral trade deal that will eliminate tariffs on over 99% of products",
+      "link": "https://www.hindustantimes.com/india-news/india-canada-conclude-talks-on-bilateral-trade-deal-that-will-eliminate-tariffs-on-over-99-products-101797116976036.html",
+      "section": "GS2",
+      "status": "ok",
+      "headline": "India-Canada Trade Deal Eliminates Tariffs on Over 99% Goods",
+      "ir": true,
+      "summary": "India and Canada concluded negotiations on a comprehensive economic partnership agreement eliminating tariffs on 99.8% of Indian goods. Described as historic by both Prime Minister Narendra Modi and Canadian Prime Minister Mark Carney, the pact aims to significantly boost market access and bilateral economic ties following rapid negotiations.",
+      "key_points": [
+        "Bilateral trade agreement eliminates 99.8% of tariffs on Indian goods.",
+        "Negotiations concluded rapidly following initial engagement earlier in the year.",
+        "Pact signed in the presence of trade ministers and national leaders in Ottawa."
+      ],
+      "prelims_facts": [],
+      "category": "International Relations",
+      "syllabus": "GS2 - International Relations: Economic Diplomacy and Trade Pacts",
+      "thread_id": "india-canada-bilateral-relations-and-tra-6396",
+      "thread_title": "India-Canada Bilateral Relations and Trade Pacts",
+      "image_query": "Trade agreement document signing",
+      "priority": 7,
+      "priority_why": "Landmark tariff elimination pact significantly impacts bilateral trade volumes.",
+      "video_hook": "A new trade deal between India and Canada will eliminate tariffs on nearly all Indian goods.",
+      "featured": true
+    },
+    {
+      "id": "e17e2e7c2a41",
+      "date": "2026-12-13",
+      "added_at": "2026-12-13T06:01:09+05:30",
+      "source": "Times of India",
+      "title": "Colorado neighbours share fence costs, then face court battle over its replacement",
+      "link": "https://timesofindia.indiatimes.com/world/us/a-colorado-man-and-his-neighbours-split-the-cost-of-a-fence-in-2001-but-its-replacement-20-years-later-extended-an-extra-three-inches-onto-his-land-appeals-judges-upheld-an-order-to-move-parts-of-the-fence/articleshow/136649251.cms",
+      "section": "OTHER",
+      "status": "needs_summary",
+      "ir": false,
+      "summary": "",
+      "key_points": [],
+      "prelims_facts": [],
+      "category": "",
+      "syllabus": "",
+      "thread_id": "",
+      "thread_title": "",
+      "image_query": ""
     }
   ],
   "coverage": {
@@ -6577,27 +6748,27 @@
         "source": "The Hindu",
         "returned": 60,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 56,
         "stale": 0,
-        "filed": 59,
+        "filed": 4,
         "failed": false
       },
       "https://www.thehindu.com/news/international/feeder/default.rss": {
         "source": "The Hindu",
-        "returned": 39,
-        "dup_title": 1,
-        "dup_seen": 12,
+        "returned": 40,
+        "dup_title": 5,
+        "dup_seen": 35,
         "stale": 0,
-        "filed": 26,
+        "filed": 0,
         "failed": false
       },
       "https://www.thehindu.com/business/Economy/feeder/default.rss": {
         "source": "The Hindu",
         "returned": 2,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 2,
         "stale": 0,
-        "filed": 2,
+        "filed": 0,
         "failed": false
       },
       "https://www.thehindu.com/sci-tech/science/feeder/default.rss": {
@@ -6611,9 +6782,9 @@
       },
       "https://www.thehindu.com/opinion/editorial/feeder/default.rss": {
         "source": "The Hindu",
-        "returned": 2,
+        "returned": 1,
         "dup_title": 0,
-        "dup_seen": 2,
+        "dup_seen": 1,
         "stale": 0,
         "filed": 0,
         "failed": false
@@ -6638,65 +6809,65 @@
       },
       "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml": {
         "source": "Hindustan Times",
-        "returned": 87,
+        "returned": 88,
         "dup_title": 1,
-        "dup_seen": 1,
+        "dup_seen": 86,
         "stale": 0,
-        "filed": 85,
+        "filed": 1,
         "failed": false
       },
       "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml": {
         "source": "Hindustan Times",
-        "returned": 75,
+        "returned": 71,
         "dup_title": 1,
-        "dup_seen": 21,
+        "dup_seen": 70,
         "stale": 0,
-        "filed": 53,
+        "filed": 0,
         "failed": false
       },
       "https://www.hindustantimes.com/feeds/rss/editorials/rssfeed.xml": {
         "source": "Hindustan Times",
         "returned": 1,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 1,
         "stale": 0,
-        "filed": 1,
+        "filed": 0,
         "failed": false
       },
       "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms": {
         "source": "Times of India",
         "returned": 20,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 20,
         "stale": 0,
-        "filed": 20,
+        "filed": 0,
         "failed": false
       },
       "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms": {
         "source": "Times of India",
         "returned": 20,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 19,
         "stale": 0,
-        "filed": 20,
+        "filed": 1,
         "failed": false
       },
       "https://www.thehindubusinessline.com/economy/feeder/default.rss": {
         "source": "BusinessLine",
         "returned": 11,
         "dup_title": 0,
-        "dup_seen": 1,
+        "dup_seen": 11,
         "stale": 0,
-        "filed": 10,
+        "filed": 0,
         "failed": false
       },
       "https://www.livemint.com/rss/economy": {
         "source": "Mint",
         "returned": 3,
         "dup_title": 0,
-        "dup_seen": 0,
+        "dup_seen": 3,
         "stale": 0,
-        "filed": 3,
+        "filed": 0,
         "failed": false
       },
       "https://theprint.in/feed/": {
@@ -6710,15 +6881,15 @@
       },
       "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3": {
         "source": "PIB",
-        "returned": 0,
-        "dup_title": 0,
+        "returned": 20,
+        "dup_title": 14,
         "dup_seen": 0,
-        "stale": 0,
+        "stale": 6,
         "filed": 0,
         "failed": false
       }
     },
-    "added": 279,
-    "duplicates_skipped": 1
+    "added": 6,
+    "duplicates_skipped": 0
   }
 }
