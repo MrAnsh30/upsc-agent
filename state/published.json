@@ -1,85 +1,5 @@
 [
   {
-    "published_at": "2026-12-04T12:00:53+00:00",
-    "title": "LVPEI Award and LDF MP Rajya Sabha Letter",
-    "video_number": 1,
-    "file": "output/videos/video_01.mp4",
-    "news_ids": [
-      "a31c3c233ce4",
-      "9df9741ef9b4",
-      "07ad53b6b612"
-    ],
-    "thread_ids": [
-      "accessibility-and-welfare-measures-for-p-6330",
-      "delimitation-exercise-and-electoral-refo-0335",
-      "political-discourse-and-parliamentary-de-7eff"
-    ],
-    "youtube_id": "5Ym6UqVA0S4",
-    "youtube_url": "https://www.youtube.com/shorts/5Ym6UqVA0S4",
-    "instagram_id": "18122749538276954",
-    "instagram_url": "https://www.instagram.com/reel/DghqEuRTCSb/"
-  },
-  {
-    "published_at": "2026-12-04T12:02:51+00:00",
-    "title": "Telangana Transit & Industrial Policies, RBI Repo Rate Revision",
-    "video_number": 2,
-    "file": "output/videos/video_02.mp4",
-    "news_ids": [
-      "95760c0664aa",
-      "1641b24d8771",
-      "6be30f710974"
-    ],
-    "thread_ids": [
-      "inflation-and-consumer-price-trends-in-i-d0f6",
-      "state-level-economic-development-and-for-8c26",
-      "urban-mass-transit-and-metro-rail-projec-e356"
-    ],
-    "youtube_id": "HNmE4pLJ1Ho",
-    "youtube_url": "https://www.youtube.com/shorts/HNmE4pLJ1Ho",
-    "instagram_id": "18144940315721786",
-    "instagram_url": "https://www.instagram.com/reel/DghqRbZRfLT/"
-  },
-  {
-    "published_at": "2026-12-04T12:04:24+00:00",
-    "title": "Rahul Gandhi on Delimitation, Threats Over Diljit Concert, SAD-BJP Alliance",
-    "video_number": 3,
-    "file": "output/videos/video_03.mp4",
-    "news_ids": [
-      "e3d9b0eb682a",
-      "a51da40a7134",
-      "fa7f2ddca343"
-    ],
-    "thread_ids": [
-      "delimitation-exercise-and-electoral-refo-0335",
-      "electoral-politics-and-party-defections--549f",
-      "political-threats-and-security-measures--5e46"
-    ],
-    "youtube_id": "ItE9guVrhd8",
-    "youtube_url": "https://www.youtube.com/shorts/ItE9guVrhd8",
-    "instagram_id": "18015020252771506",
-    "instagram_url": "https://www.instagram.com/reel/DghqX7eSk7p/"
-  },
-  {
-    "published_at": "2026-12-04T12:05:27+00:00",
-    "title": "Operation Hardball Gangster Arrest and Nvidia US Senate Hearing",
-    "video_number": 4,
-    "file": "output/videos/video_04.mp4",
-    "news_ids": [
-      "41719f4804e0",
-      "4a94cc366a73",
-      "2743cc2bb590"
-    ],
-    "thread_ids": [
-      "myanmar-civil-conflict-and-international-a02a",
-      "transnational-organised-crime-and-intern-b593",
-      "us-congressional-oversight-and-corporate-c6ac"
-    ],
-    "youtube_id": "llJ-7StqZZ4",
-    "youtube_url": "https://www.youtube.com/shorts/llJ-7StqZZ4",
-    "instagram_id": "18102769958389163",
-    "instagram_url": "https://www.instagram.com/reel/Dghqj0FBXQm/"
-  },
-  {
     "published_at": "2026-12-05T02:34:07+00:00",
     "title": "UPSC Current Affairs Revision: Delimitation Bill and Kashmir Weather Updates",
     "video_number": 1,
@@ -1031,5 +951,101 @@
     "youtube_url": "https://www.youtube.com/shorts/G8N3VTw85V4",
     "instagram_id": "17916923010592087",
     "instagram_url": "https://www.instagram.com/reel/Dg6DRI1C4qs/"
+  },
+  {
+    "published_at": "2026-12-15T00:01:10+00:00",
+    "title": "UPSC GS2 Current Affairs: Supreme Court Petitions and Rajasthan UCC Bill | 15 Dec 2026",
+    "video_number": 1,
+    "file": "output/videos/video_01.mp4",
+    "news_ids": [
+      "7c9b519ba094",
+      "a96ebd009046",
+      "bc6682694d8f",
+      "8e0c9e29057f",
+      "5d47dd837794"
+    ],
+    "thread_ids": [
+      "neet-ug-examination-reforms-and-computer-0bf6",
+      "specialized-courts-and-judicial-infrastr-5a09",
+      "supreme-court-directives-on-student-suic-8243",
+      "uniform-civil-code-implementation-and-st-daf3",
+      "women-reservation-and-delimitation-frame-4fce"
+    ],
+    "youtube_id": "-sagykMsw60",
+    "youtube_url": "https://www.youtube.com/shorts/-sagykMsw60",
+    "instagram_id": "18144467170651168",
+    "instagram_url": "https://www.instagram.com/reel/Dg8sWnEucBs/"
+  },
+  {
+    "published_at": "2026-12-15T00:02:04+00:00",
+    "title": "Coal Mine Accident, Retail Inflation Spike, Azure Outage and G20 Growth | 15 Dec 2026",
+    "video_number": 2,
+    "file": "output/videos/video_02.mp4",
+    "news_ids": [
+      "f13839d9ab02",
+      "c35ce959180d",
+      "10741aa06790",
+      "c5e8cde1ed51",
+      "0e43abb48f54"
+    ],
+    "thread_ids": [
+      "industrial-explosions-and-workplace-safe-5ca3",
+      "inflation-and-consumer-price-trends-in-i-d0f6",
+      "microsoft-azure-outage-and-indigo-flight-73c3",
+      "mining-safety-accidents-and-workplace-re-ebe0",
+      "state-level-economic-development-and-for-8c26"
+    ],
+    "youtube_id": "f_H24iliw-o",
+    "youtube_url": "https://www.youtube.com/shorts/f_H24iliw-o",
+    "instagram_id": "18041314781851107",
+    "instagram_url": "https://www.instagram.com/reel/Dg8sdBUN1hY/"
+  },
+  {
+    "published_at": "2026-12-15T00:02:57+00:00",
+    "title": "India Canada CEPA, Israel Politics, Tiger GFD 22, AI Risks and UP Polls | 15 Dec 2026",
+    "video_number": 3,
+    "file": "output/videos/video_03.mp4",
+    "news_ids": [
+      "a0bc07f2d4d6",
+      "727f1530d6fa",
+      "9c0372db7e22",
+      "b95970307bb1",
+      "5f283de8724a"
+    ],
+    "thread_ids": [
+      "geopolitics-of-artificial-intelligence-a-4145",
+      "india-canada-bilateral-relations-and-tra-6396",
+      "israeli-political-landscape-and-governme-0ddd",
+      "uttar-pradesh-assembly-elections-and-pol-0f69",
+      "wildlife-conservation-and-human-wildlife-747c"
+    ],
+    "youtube_id": "IHeoItLHGH8",
+    "youtube_url": "https://www.youtube.com/shorts/IHeoItLHGH8",
+    "instagram_id": "18059458067811338",
+    "instagram_url": "https://www.instagram.com/reel/Dg8sjoIpkfl/"
+  },
+  {
+    "published_at": "2026-12-15T00:03:50+00:00",
+    "title": "India US Trade Deal And Canada Security Task Force UPSC Revision | 15 Dec 2026",
+    "video_number": 4,
+    "file": "output/videos/video_04.mp4",
+    "news_ids": [
+      "3be3d1e2a19c",
+      "1959a7429f1b",
+      "53fa49666a32",
+      "495d940c3349",
+      "9ce8b43eb909"
+    ],
+    "thread_ids": [
+      "geopolitics-of-artificial-intelligence-a-4145",
+      "india-canada-bilateral-relations-and-tra-6396",
+      "india-us-bilateral-relations-and-diploma-ea73",
+      "pm-modi-g20-summit-participation-and-bil-2b34",
+      "russia-ukraine-war-6889"
+    ],
+    "youtube_id": "aQR3AVbBJrU",
+    "youtube_url": "https://www.youtube.com/shorts/aQR3AVbBJrU",
+    "instagram_id": "18017778176765203",
+    "instagram_url": "https://www.instagram.com/reel/Dg8swgMTdJe/"
   }
 ]
