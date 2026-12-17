@@ -957,5 +957,53 @@
     "youtube_url": "",
     "instagram_id": "18136609615833115",
     "instagram_url": "https://www.instagram.com/reel/DhB7so7Bllh/"
+  },
+  {
+    "published_at": "2026-12-17T06:45:24+00:00",
+    "title": "India-EU Trade Pact, G20 Divergence and SAF Aviation Hub | 17 Dec 2026",
+    "video_number": 3,
+    "file": "output/videos/video_03.mp4",
+    "news_ids": [
+      "2b4c725d1647",
+      "8abe4410fa99",
+      "ba3788fb077d",
+      "f5ef040b0a13",
+      "ec9f36aadc97"
+    ],
+    "thread_ids": [
+      "gig-economy-labor-regulations-and-corpor-e401",
+      "india-eu-free-trade-agreement-and-strate-3e57",
+      "sustainable-aviation-fuel-and-green-avia-94b7",
+      "tribal-protests-legislative-security-and-a33d",
+      "us-g20-presidency-and-global-diplomatic--5bfa"
+    ],
+    "youtube_id": "sypplOfyfVc",
+    "youtube_url": "https://www.youtube.com/shorts/sypplOfyfVc",
+    "instagram_id": "",
+    "instagram_url": ""
+  },
+  {
+    "published_at": "2026-12-17T06:45:26+00:00",
+    "title": "India-EU Trade Pact and UN Peacekeeping Incident in Syria | 17 Dec 2026",
+    "video_number": 4,
+    "file": "output/videos/video_04.mp4",
+    "news_ids": [
+      "da6274138dc3",
+      "4e7001b17592",
+      "45bce11b80bd",
+      "75122668a903",
+      "af31b49ecd24"
+    ],
+    "thread_ids": [
+      "india-eu-free-trade-agreement-and-strate-3e57",
+      "maritime-security-threats-and-indian-sea-8058",
+      "middle-east-conflict-and-regional-securi-9eb1",
+      "russia-ukraine-war-6889",
+      "us-china-semiconductor-supply-chain-and--2ec4"
+    ],
+    "youtube_id": "di-5E16vdag",
+    "youtube_url": "https://www.youtube.com/shorts/di-5E16vdag",
+    "instagram_id": "",
+    "instagram_url": ""
   }
 ]
