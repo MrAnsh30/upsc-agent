@@ -1,6 +1,6 @@
 {
-  "cycle_start": "2026-12-20",
+  "cycle_start": "2026-12-25",
   "window_days": 5,
   "mode": "tumbling",
-  "last_run": "2026-12-24"
+  "last_run": "2026-12-25"
 }
